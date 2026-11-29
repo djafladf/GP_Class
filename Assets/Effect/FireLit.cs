@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.VFX;
 
 public class FireLit : InteractThing
@@ -66,22 +68,28 @@ public class FireLit : InteractThing
 
     public void RestSetting()
     {
-        GameManager.instance.Camera.CamSetting(0, 75);
+        GameManager.instance.Camera.CamSetting(0, 60);
         GameManager.instance.Camera.CamSetting(0, transform, transform);
         GameManager.instance.Camera.CamSetting(false);
+        GameManager.instance.Camera.ForceCameraMove(Places[2].position - transform.position);
+        GameManager.instance.UI.ToggleInUI(false);
+        GameManager.instance.UI.ToggleRest(true);
+        GameManager.instance.OnCutScene(false);
+        GameManager.instance.Data.Theresia.Appear(Places[1],TheLook);
+
+        GameManager.instance.UI.FadeInOut(1, 3);
         GameManager.instance.Player.position = Places[0].position;
         GameManager.instance.Player.forward = PLook;
-        GameManager.instance.Camera.ForceCameraMove(Places[2].position - transform.position);
-        GameManager.instance.UI.FadeInOut(1, 3);
-        GameManager.instance.UI.ToggleInUI(false);
-        GameManager.instance.Data.Theresia.Appear(Places[1],TheLook);
     }
+
 
     // 나중에 MapManager같은거 나오면 거따가 넣어야될거같은디?
     public override void IFunc(System.Object var)
     {
-        if (!OnFire) GameManager.instance.PlayerScript.LitStart(this);
-        else GameManager.instance.PlayerScript.OnRest(transform);
+        GameManager.instance.PlayerScript.OnRest(transform,this);
+
+        //if (!OnFire) GameManager.instance.PlayerScript.LitStart(this);
+        //else GameManager.instance.PlayerScript.OnRest(transform);
     }
 
     private void OnDestroy()

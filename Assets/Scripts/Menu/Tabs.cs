@@ -12,19 +12,21 @@ public class Tabs : MonoBehaviour
     [SerializeField] List<TMP_Text> TabText;
     [SerializeField] List<GameObject> TargetObjects;
     [SerializeField] Transform Selector;
-    [SerializeField] UnityEvent<GameObject> ToggleOnEvent;
-    [SerializeField] UnityEvent<GameObject> ToggleOffEvent;
+    [SerializeField] List<UnityEvent<GameObject>> ToggleOnEvent = new();
+    [SerializeField] List<UnityEvent<GameObject>> ToggleOffEvent = new();
     [SerializeField] int MaxTab;
 
     int CurOpen = -1;
 
-    Color One = new Color(0.5f, 0.4f, 0.4f);
-    Color Two = new Color(0.2f, 0.1f, 0.1f);
+    Color One = new Color(0.7f, 0.5f, 0.5f);
+    Color Two = new Color(0.5f, 0.4f, 0.4f);
 
     private void Awake()
     {
         if(TabImages.Count == 0)
         {
+            if (ToggleOnEvent.Count == 0) ToggleOnEvent.Add(null);
+            if (ToggleOffEvent.Count == 0) ToggleOffEvent.Add(null);
             for(int i = 0; i <MaxTab; i++)
             {
                 var t = transform.GetChild(i);
@@ -32,8 +34,12 @@ public class Tabs : MonoBehaviour
                 TabText.Add(t.GetChild(1).GetComponent<TMP_Text>());
                 if(!t.TryGetComponent<EventTrigger>(out var et)) { et = t.AddComponent<EventTrigger>(); }
                 EventUtil<int>.ButtonInit(et, PointOn, PointOff, Toggle,i);
+                if (ToggleOnEvent.Count <= i) ToggleOnEvent.Add(ToggleOnEvent[i - 1]);
+                if (ToggleOffEvent.Count <= i) ToggleOffEvent.Add(ToggleOffEvent[i - 1]);
             }
         }
+        CurOpen = -1;
+        for (int i = 0; i < MaxTab; i++) PointOff(null, i);
         //gameObject.SetActive(false);
     }
 
@@ -41,7 +47,7 @@ public class Tabs : MonoBehaviour
     {
         if (CurOpen != -1)
         {
-            if (TargetObjects[CurOpen] != null) ToggleOffEvent?.Invoke(TargetObjects[CurOpen]);
+            if (TargetObjects[CurOpen] != null) ToggleOffEvent[CurOpen]?.Invoke(TargetObjects[CurOpen]);
             TabImages[2 * CurOpen].raycastTarget = true; TabImages[2 * CurOpen].color = Color.gray; TabImages[2 * CurOpen + 1].color = Two; 
             TabText[CurOpen].color = Two;
         }
@@ -49,7 +55,7 @@ public class Tabs : MonoBehaviour
         if (TargetObjects[ind] != null)
         {
             //TargetObjects[ind].SetActive(true);
-            ToggleOnEvent?.Invoke(TargetObjects[ind]);
+            ToggleOnEvent[CurOpen]?.Invoke(TargetObjects[ind]);
         }
     }
     int Ons = -1;
@@ -67,11 +73,6 @@ public class Tabs : MonoBehaviour
        if (ind == CurOpen) return;
        TabImages[2 * ind].color = Color.gray; TabImages[2 * ind + 1].color = Two;
        if (TabText[ind] != null) TabText[ind].color = Two;
-    }
-
-    private void OnEnable()
-    {
-       
     }
     private void OnDisable()
     {

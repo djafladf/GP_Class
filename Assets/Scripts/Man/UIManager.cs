@@ -5,6 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+[DefaultExecutionOrder(-800)]
 public class UIManager : MonoBehaviour
 {
     [Header("Normal Setting")]
@@ -13,11 +14,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] Blurring AscendingOption;
 
     [SerializeField] GameObject PlayUI;
+    [SerializeField] GameObject RestUI;
 
     [HideInInspector] public int CurScore = 0;
     private void Awake()
     {
         GameManager.instance.UI = this;
+        InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
     }
 
     private void Start()
@@ -117,6 +120,11 @@ public class UIManager : MonoBehaviour
     {
         PlayUI.SetActive(OnOff);
     }
+    public void ToggleRest(bool OnOff)
+    {
+        RestUI.SetActive(OnOff);
+    }
+
     [SerializeField] List<Texture2D> BlackTexs;
     [SerializeField] Material BlackMat;
     [SerializeField] GameObject BlackImage;
@@ -203,6 +211,9 @@ public class UIManager : MonoBehaviour
         UpdateInteractText();
         act.Item1?.Invoke(T);
     }
+
+    string InteractKey;
+    public void UpdateInteractKey(string t) { InteractKey = t; }
     void UpdateInteractText()
     {
         if (!Interact.First(out var data) || data.Item2 == null)
@@ -212,7 +223,7 @@ public class UIManager : MonoBehaviour
         }
 
         InteractText.gameObject.SetActive(true);
-        InteractText.text = data.Item2;
+        InteractText.text = $"<sprite name={InteractKey}> {data.Item2}";
     }
     #endregion
     public void ShowAscending(string text, float time, Action act = null)

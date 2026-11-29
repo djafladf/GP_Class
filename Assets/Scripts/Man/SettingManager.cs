@@ -36,6 +36,8 @@ public class SettingManager : MonoBehaviour
 
     (InputAction action, int bindingIndex)[] KeyActions;
     Dictionary<string, string> Binded = new();
+
+    SettingStatus stat;
     void Awake()
     {
         if (GameManager.instance.Setting == null)
@@ -44,9 +46,12 @@ public class SettingManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Confined; Cursor.visible = false;
         }
         else { Destroy(gameObject); return; }
+        int i = 0, l = Keys.Count; stat = GameManager.GStat;
 
-        Root = new Node(gameObject); WindowSet.Add(Root); 
+        // Setting Window
+        Root = new Node(gameObject); WindowSet.Add(Root);
 
+        // Setting Key // 일단은 따로 저장은 안함
         var p = PlayerInput.FindActionMap("Player");
         var ui = PlayerInput.FindActionMap("UI");
 
@@ -69,7 +74,7 @@ public class SettingManager : MonoBehaviour
             (p.FindAction("Scroll"), 0), // 12
             (ui.FindAction("Cancel"), 0) // 13
             };
-        int i = 0, l = Keys.Count;
+        
 
 
         KeyImages = new Image[l]; KeyBinds = new TMP_Text[l]; ActionName = new TMP_Text[l];
@@ -84,6 +89,7 @@ public class SettingManager : MonoBehaviour
                 KeyActions[i].action.bindings[KeyActions[i].bindingIndex].effectivePath,
                         InputControlPath.HumanReadableStringOptions.OmitDevice
                     );
+            GameManager.GStat.KeyBindings[i] = nmm;
             KeyBinds[i].text = $"<sprite name=\"{nmm}\">";
 
             EventUtil<int>.ButtonInit(et, OnKey, OffKey, OnClick, i);
@@ -92,6 +98,17 @@ public class SettingManager : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        for (int i = 0; i < Sounds.Count; i++) Sounds[i].Init(stat.Sounds[i]);
+        Cams[0].Init(stat.FOV[0]); Cams[1].Init(stat.FOV[1]); Cams[2].Init(stat.CamDist[0]); Cams[3].Init(stat.CamDist[1]);
+        Cams[4].Init(stat.ScrollV); Cams[5].Init(stat.ScrollH); Cams[6].Init(stat.DampV[0]); Cams[7].Init(stat.DampV[1]);
+        Cams[8].Init(stat.DampH[0]); Cams[9].Init(stat.DampH[1]); Cams[10].Init(stat.Shake);
+
+        Systems1[0].Init(stat.LockDist); Systems1[1].Init(stat.CurveTime); Systems1[2].Init((float)stat.NextAble); Systems1[3].Init(stat.RunTime);
+        Systems2[0].Init(stat.AllowSameLock ? 1 : 0); Systems2[1].Init(stat.AutoLockChange ? 1 : 0);
+        Systems2[2].Init(stat.SameNext ? 0 : 1); Systems2[3].Init(stat.RunToggle ? 1 : 0);
+    }
 
     #region KeySetting
     InputActionRebindingExtensions.RebindingOperation rebind;
@@ -117,7 +134,7 @@ public class SettingManager : MonoBehaviour
         KeyImages[ind].color = KeyImageSet[0];
     }
 
-    string PathToHuman(ref string rt)
+    public string PathToHuman(ref string rt)
     {
         return InputControlPath.ToHumanReadableString(rt,
                         InputControlPath.HumanReadableStringOptions.OmitDevice);
@@ -129,6 +146,7 @@ public class SettingManager : MonoBehaviour
         OnKeyChange = true;
 
         bool Changed = true;
+        string nm = "";
         var (action, bindingIndex) = ActionSet;
         action.Disable();
         rebind = action.PerformInteractiveRebinding(bindingIndex)
@@ -137,17 +155,17 @@ public class SettingManager : MonoBehaviour
             .WithExpectedControlType<ButtonControl>()
             .OnApplyBinding((op, path)=>
             {
-                string name = PathToHuman(ref path);
+                nm = PathToHuman(ref path);
                 if (Binded.ContainsKey(path))
                 {
                     Changed = false;
                     GameManager.instance.FloatM.Init(
-                        $"입력된 키 <color=red>{name}</color>은 현재\n<color=blue>{Binded[path]}</color>에서 사용중 입니다.",
+                        $"입력된 키 <color=red>{nm}</color>은 현재\n<color=blue>{Binded[path]}</color>에서 사용중 입니다.",
                         closingTime: 2f
                         );
                     return;
                 }
-                KeyBinds[CurKeyChange].text = $"<sprite name=\"{name}\"";
+                KeyBinds[CurKeyChange].text = $"<sprite name=\"{nm}\"";
                 Binded.Remove(action.bindings[bindingIndex].effectivePath);
                 Binded.Add(path, ActionName[CurKeyChange].text);
                 action.ApplyBindingOverride(bindingIndex, path);
@@ -158,7 +176,7 @@ public class SettingManager : MonoBehaviour
                 rebind = null;
                 action.Enable();
                 OnKeyChange = false;
-                if (Changed) GameManager.instance.FloatM.Close(-1, true);
+                if (Changed) { if (CurKeyChange == 10) GameManager.instance.UI.UpdateInteractKey(nm); GameManager.instance.FloatM.Close(-1, true); }
             })
             .Start();
     }
@@ -207,8 +225,7 @@ public class SettingManager : MonoBehaviour
         WindowSet.Last(out var t);
         if (t == Root)
         {
-            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
-            GameManager.instance.PlayerScript.ToggleAction(true);
+            GameManager.instance.OnCutScene(false);
             GameManager.instance.Camera.CamSetting(false);
             AddWindow(MinMenu);
         }
@@ -218,8 +235,7 @@ public class SettingManager : MonoBehaviour
             t.RemoveNode(); WindowSet.Last(out t);
             if (t == Root)
             {
-                Cursor.lockState = CursorLockMode.Confined; Cursor.visible = false;
-                GameManager.instance.PlayerScript.ToggleAction(false);
+                GameManager.instance.OnCutScene();
                 GameManager.instance.Camera.CamSetting(true);
             }
             else t.self.SetActive(true);

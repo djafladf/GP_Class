@@ -20,8 +20,8 @@ public class SettingStatus
     public float[] CamDist;
     public float ScrollV;
     public float ScrollH;
-    public Vector2[] DampV;
-    public Vector2[] DampH;
+    public float[] DampV;
+    public float[] DampH;
     public float Shake;
 
     // GameSetting
@@ -38,7 +38,7 @@ public class SettingStatus
     // KeySetting
     public string[] KeyBindings;
 
-    // GameVar
+    // VideoVar
 
     public SettingStatus()
     {
@@ -46,13 +46,15 @@ public class SettingStatus
         FOV = new float[2] { 60, 40 };
         CamDist = new float[2] { 4, 4 };
         ScrollV = 1; ScrollH = 1; Shake = 5;
-        DampV = new Vector2[2] { Vector2.zero, Vector2.zero };
-        DampV = new Vector2[2] { Vector2.zero, Vector2.zero };
+        DampV = new float[2] { 0f,0f};
+        DampH = new float[2] { 0f,0f };
 
-        LockDist = 1f; RunTime = 0.2f;
+        LockDist = 1f; RunTime = 0.2f; CurveTime = 0.6f;
         AllowSameLock = false; SameNext = true;
         RunToggle = false; AutoLockChange = false;
         NextAble = 1; CurveChangeType = 0;
+
+        KeyBindings = new string[14];
     }
 }
 

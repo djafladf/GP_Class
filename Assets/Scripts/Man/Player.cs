@@ -21,6 +21,7 @@ public class Player : MonoBehaviour
 
     void OnAnimatorMove()
     {
+        if (!OnCurve) return;
         Vector3 delta = anim.deltaPosition;
         delta.y = 0;
 
@@ -385,6 +386,26 @@ public class Player : MonoBehaviour
         GameManager.instance.UI.FadeInOut(t:3);
         anim.SetTrigger("Rest");
     }
+    public void RestEndStart(GameObject v)
+    {
+        GameManager.instance.Data.Theresia.DisApeear();
+        GameManager.instance.UI.FadeInOut(t:3);
+        GameManager.instance.UI.ToggleRest(false);
+        anim.SetTrigger("Combo");
+    }
+
+    public void RestEnd()
+    {
+        GameManager.instance.OnCutScene();
+        GameManager.instance.UI.FadeInOut(1,1);
+        GameManager.instance.Camera.ResetSetting();
+        GameManager.instance.UI.ToggleInUI(true);
+        anim.SetLayerWeight(1, onDouble ? 0 : 1);
+        anim.SetLayerWeight(2, onDouble ? 1 : 0);
+        MoveAble = true;
+    }
+
+
     public void RestFader() { cFire.RestSetting(); }
 
     #endregion

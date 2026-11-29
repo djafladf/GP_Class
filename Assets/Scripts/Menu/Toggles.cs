@@ -7,12 +7,17 @@ public class Toggles : MonoBehaviour
 {
     [SerializeField] UnityEvent<int> toggleEvent;
     [SerializeField] List<Image> TIm;
-    int CurSelected = 0;
+    int CurSelected = -1;
+
+    public void Init(int ind)
+    {
+        Toggle(ind);
+    }
 
     public void Toggle(int ind)
     {
         if (ind == CurSelected) return;
-        TIm[CurSelected].sprite = GameManager.instance.Setting.TogImageSet[0];
+        if(CurSelected != -1) TIm[CurSelected].sprite = GameManager.instance.Setting.TogImageSet[0];
         TIm[ind].sprite = GameManager.instance.Setting.TogImageSet[1];
         CurSelected = ind;
     }

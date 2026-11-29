@@ -74,7 +74,7 @@ public sealed class FragmentAssembly : MonoBehaviour
     private void OnEnable()
     {
         if (First) { First = false; return; }
-        if (EffectCoroutine != null) StopCoroutine(EffectCoroutine);
+        if (EffectCoroutine != null) { StopCoroutine(EffectCoroutine); EffectCoroutine = null; }
         foreach (var s in surfaces)
         {
             if (!s.renderer) continue;
@@ -88,7 +88,7 @@ public sealed class FragmentAssembly : MonoBehaviour
     void OnDisable() 
     { 
         if (!initialized) return;
-        if (EffectCoroutine != null) StopCoroutine(EffectCoroutine);
+        if (EffectCoroutine != null) { StopCoroutine(EffectCoroutine); EffectCoroutine = null; }
         foreach (var s in surfaces)
         { 
             if (!s.renderer) continue; 
@@ -190,9 +190,6 @@ public sealed class FragmentAssembly : MonoBehaviour
         fragmentRenderer.enabled = true;
         Progress = 0; IsPlaying = true; UpdateEffect();
         var rd = 1f / Mathf.Max(duration, 0.1f);
-
-
-       
 
         while (Progress < 1 && IsPlaying)
         {

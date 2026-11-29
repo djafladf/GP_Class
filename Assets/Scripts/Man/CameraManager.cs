@@ -197,10 +197,10 @@ public class CameraManager : MonoBehaviour
     public void SensV(Vector3 value)  { Conts[1].Input.Gain = -2 * value.x; GameManager.GStat.ScrollH = value.x; }
     public void Dist1(Vector3 value)  { orbs[0].Radius = value.x; GameManager.GStat.CamDist[0] = value.x; }
     public void Dist2(Vector3 value)  { orbs[1].Radius = value.x; GameManager.GStat.CamDist[1] = value.x; }
-    public void DampV1(Vector3 value) { CRots[0].Damping.y = value.x; GameManager.GStat.DampV[0].y = value.x; }
-    public void DampV2(Vector3 value) { CRots[1].Damping.y = value.x; GameManager.GStat.DampV[1].y = value.x; }
-    public void DampH1(Vector3 value) { CRots[0].Damping.x = value.x; GameManager.GStat.DampH[0].x = value.x; }
-    public void DampH2(Vector3 value) { CRots[1].Damping.y = value.x; GameManager.GStat.DampH[1].x = value.x; }
+    public void DampV1(Vector3 value) { CRots[0].Damping.y = value.x; GameManager.GStat.DampV[0] = value.x; }
+    public void DampV2(Vector3 value) { CRots[1].Damping.y = value.x; GameManager.GStat.DampV[1] = value.x; }
+    public void DampH1(Vector3 value) { CRots[0].Damping.x = value.x; GameManager.GStat.DampH[0] = value.x; }
+    public void DampH2(Vector3 value) { CRots[1].Damping.y = value.x; GameManager.GStat.DampH[1] = value.x; }
     public void Shakee(Vector3 value) { }
     public void SetLockDist(Vector3 value) { LockDist = 20f * value.x; GameManager.GStat.LockDist = LockDist; }
     public void SetSameLock(int ll) { AllowSameLock = ll == 1; GameManager.GStat.AllowSameLock = AllowSameLock; }

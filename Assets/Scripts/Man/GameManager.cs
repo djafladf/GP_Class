@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public CameraManager Camera;
     [HideInInspector] public FloatMessage FloatM;
     [HideInInspector] public SettingManager Setting;
-    
+
     public Action<int> PlayerHealFunc;
 
 
@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
 
     public static void RandomIndex<T>(List<T> list)
     {
-        for(int i = list.Count-1; i > 0; i--)
+        for (int i = list.Count - 1; i > 0; i--)
         {
             int swapInd = rng.Next(i + 1);
             (list[i], list[swapInd]) = (list[swapInd], list[i]);
@@ -58,21 +58,30 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        if (instance == null) 
-        { 
+        if (instance == null)
+        {
             instance = this;
             GStat = new(); // Test
         }
         else Destroy(gameObject);
     }
 
-    //[SerializeField] float TimeVar = 1;
-    //[SerializeField] float Trig = -1;
-    //private void FixedUpdate()
-    //{
-    //    TimeVar += Time.deltaTime * Trig;
-    //    if (TimeVar >= 1 || TimeVar <= 0.5) Trig *= -1;
-    //}
+    public void OnCutScene(bool On = true)
+    {       
+        if(On)
+        {
+            Cursor.lockState = CursorLockMode.Confined; Cursor.visible = false;
+            PlayerScript.ToggleAction(false);
+            //GameManager.instance.Camera.CamSetting(true);
+        }
+        else
+        {
+            Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+            PlayerScript.ToggleAction(true);
+            //GameManager.instance.Camera.CamSetting(false);
+        }
+
+    }
 
     private readonly PriorityQueue<float> TimeSet = new((a,b) => a < b);
     public void SetTime(float var, bool IsRemove = false)

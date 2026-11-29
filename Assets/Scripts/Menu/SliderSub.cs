@@ -11,6 +11,12 @@ public class SliderSub : MonoBehaviour
     [SerializeField] Vector3 Multiplier;
     [SerializeField] float Multi = 1;
 
+    public void Init(float value)
+    {
+        slid.value = value / Multi;
+        valueSet();
+    }
+
     public void valueSet()
     {
         text.text = $"{slid.value * Multi}";
