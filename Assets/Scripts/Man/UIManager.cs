@@ -125,6 +125,13 @@ public class UIManager : MonoBehaviour
         RestUI.SetActive(OnOff);
     }
 
+    [SerializeField] GameObject LUui;
+    public void RevelUpSetting(GameObject n)
+    {
+        GameManager.instance.PlayerScript.Greating();
+        GameManager.instance.Data.Theresia.Greating();
+    }
+
     [SerializeField] List<Texture2D> BlackTexs;
     [SerializeField] Material BlackMat;
     [SerializeField] GameObject BlackImage;

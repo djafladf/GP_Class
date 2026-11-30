@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Theresia : MonoBehaviour
 {
+    [SerializeField] GameObject SoulObj;
     FragmentAssembly FA;
     Animator anim;
     Transform mTrans;
@@ -15,6 +16,21 @@ public class Theresia : MonoBehaviour
     private void Start()
     {
         mTrans.gameObject.SetActive(false);
+    }
+
+    public void OnLevelUp()
+    {
+
+    }
+
+    public void GreatFire(int i)
+    {
+        SoulObj.SetActive(i==0);
+    }
+
+    public void Greating()
+    {
+        anim.SetTrigger("Great");
     }
 
     public void Appear(Transform Pos = null, Vector3 Rot = default)

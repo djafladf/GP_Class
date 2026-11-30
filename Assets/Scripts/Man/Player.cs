@@ -404,9 +404,9 @@ public class Player : MonoBehaviour
         anim.SetLayerWeight(2, onDouble ? 1 : 0);
         MoveAble = true;
     }
-
-
     public void RestFader() { cFire.RestSetting(); }
+
+    public void Greating() { anim.SetTrigger("Great"); }
 
     #endregion
 
