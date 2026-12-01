@@ -16,6 +16,7 @@ public class GameManager : MonoBehaviour
     public static WaitForSeconds DotThree = new WaitForSeconds(0.3f);
     public static WaitForSeconds DotFive = new WaitForSeconds(0.5f);
     public static SettingStatus GStat;
+    public static PlayerStatus PStat;
 
     // Managers
     [HideInInspector] public Transform Player;
@@ -61,7 +62,9 @@ public class GameManager : MonoBehaviour
         if (instance == null)
         {
             instance = this;
+            // To NewtonReader
             GStat = new(); // Test
+            PStat = new();
         }
         else Destroy(gameObject);
     }

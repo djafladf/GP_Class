@@ -2,6 +2,11 @@ using System;
 using System.Collections.Generic;
 using UnityEngine.EventSystems;
 
+public static class MathUtil
+{
+    public static int Sign(int var) { return (var == 0 ? 0 : (var < 0 ? -1 : 1)); }
+}
+
 public static class EventUtil
 {
     static void AddButtonEvent(EventTrigger eventTrigger, EventTriggerType Type, Action<PointerEventData> Event)

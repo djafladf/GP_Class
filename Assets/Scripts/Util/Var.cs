@@ -10,6 +10,18 @@ using UnityEngine.UI;
 public class Event : UnityEvent<BaseEventData> { }
 
 [System.Serializable]
+public class PlayerStatus
+{
+    public int[] Stats;
+
+    public PlayerStatus()
+    {
+        Stats = new int[6] { 10, 10, 10, 10, 10, 10 };
+
+    }
+}
+
+[System.Serializable]
 public class SettingStatus
 {
     // Volume

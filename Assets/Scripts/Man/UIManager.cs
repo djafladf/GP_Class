@@ -21,11 +21,21 @@ public class UIManager : MonoBehaviour
     {
         GameManager.instance.UI = this;
         InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
+        
     }
 
     private void Start()
     {
         GameManager.instance.Player.gameObject.SetActive(true);
+
+        for (int i = 0; i < 6; i++)
+        {
+            StatTexts[2 * i].text = $"{GameManager.PStat.Stats[i]}"; StatTexts[2 * i + 1].text = $"{GameManager.PStat.Stats[i]}";
+            ChangeStat[i] = GameManager.PStat.Stats[i];
+            Hex[0].UpdateVert(i, ChangeStat[i]+1);
+            StatPins[i].localPosition = Hex[1].UpdateVert(i, ChangeStat[i]+1);
+        }
+        Hex[0].BuildMesh(); Hex[1].BuildMesh();
     }
 
     #region Weapon
@@ -125,11 +135,32 @@ public class UIManager : MonoBehaviour
         RestUI.SetActive(OnOff);
     }
 
+    [Header("About Level Up")]
     [SerializeField] GameObject LUui;
+    [SerializeField] RectTransform[] StatPins;
+    [SerializeField] HexMaker[] Hex;
+    [SerializeField] TMP_Text[] StatTexts;
+    // Norm, Min, Pl
+    [SerializeField] Color[] StatColor;
+
+    int[] ChangeStat = new int[6];
     public void RevelUpSetting(GameObject n)
     {
         GameManager.instance.PlayerScript.Greating();
         GameManager.instance.Data.Theresia.Greating();
+    }
+
+    public void StatLevelUp(int ids)
+    {
+        int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1;
+        ChangeStat[id1] = Mathf.Clamp(ChangeStat[id1] + MathUtil.Sign(ids), GameManager.PStat.Stats[id1], 99);
+        StatTexts[id2].text = $"{ChangeStat[id1]}";
+        int cgs = ChangeStat[id1] - GameManager.PStat.Stats[id1];
+        if (cgs == 1) StatTexts[id2].color = StatColor[1];
+        else if (cgs == -1) StatTexts[id2].color = StatColor[2];
+        else if (cgs == 0) StatTexts[id2].color = StatColor[0];
+        StatPins[id1].localPosition = Hex[1].UpdateVert(id1, ChangeStat[id1]+1);
+        Hex[1].BuildMesh();
     }
 
     [SerializeField] List<Texture2D> BlackTexs;
