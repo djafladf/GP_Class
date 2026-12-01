@@ -31,9 +31,9 @@ public class UIManager : MonoBehaviour
         for (int i = 0; i < 6; i++)
         {
             StatTexts[2 * i].text = $"{GameManager.PStat.Stats[i]}"; StatTexts[2 * i + 1].text = $"{GameManager.PStat.Stats[i]}";
-            ChangeStat[i] = GameManager.PStat.Stats[i];
-            Hex[0].UpdateVert(i, ChangeStat[i]+1);
-            StatPins[i].localPosition = Hex[1].UpdateVert(i, ChangeStat[i]+1);
+            AfStat.Stats[i] = GameManager.PStat.Stats[i];
+            Hex[0].UpdateVert(i, AfStat.Stats[i]+1);
+            StatPins[i].localPosition = Hex[1].UpdateVert(i, AfStat.Stats[i]+1);
         }
         Hex[0].BuildMesh(); Hex[1].BuildMesh();
     }
@@ -140,10 +140,13 @@ public class UIManager : MonoBehaviour
     [SerializeField] RectTransform[] StatPins;
     [SerializeField] HexMaker[] Hex;
     [SerializeField] TMP_Text[] StatTexts;
+    // HP, FP, Sta, Wei, Poi, Spee, AttackR12L12, Def
+    [SerializeField] TMP_Text[] AfterTexts;
+    [SerializeField] TMP_Text[] BeforeTexts;
     // Norm, Min, Pl
     [SerializeField] Color[] StatColor;
 
-    int[] ChangeStat = new int[6];
+    PlayerStatus AfStat = new();
     public void RevelUpSetting(GameObject n)
     {
         GameManager.instance.PlayerScript.Greating();
@@ -153,14 +156,22 @@ public class UIManager : MonoBehaviour
     public void StatLevelUp(int ids)
     {
         int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1;
-        ChangeStat[id1] = Mathf.Clamp(ChangeStat[id1] + MathUtil.Sign(ids), GameManager.PStat.Stats[id1], 99);
-        StatTexts[id2].text = $"{ChangeStat[id1]}";
-        int cgs = ChangeStat[id1] - GameManager.PStat.Stats[id1];
+        AfStat.Stats[id1] = Mathf.Clamp(AfStat.Stats[id1] + MathUtil.Sign(ids), GameManager.PStat.Stats[id1], 99);
+        StatTexts[id2].text = $"{AfStat.Stats[id1]}";
+        int cgs = AfStat.Stats[id1] - GameManager.PStat.Stats[id1];
         if (cgs == 1) StatTexts[id2].color = StatColor[1];
         else if (cgs == -1) StatTexts[id2].color = StatColor[2];
         else if (cgs == 0) StatTexts[id2].color = StatColor[0];
-        StatPins[id1].localPosition = Hex[1].UpdateVert(id1, ChangeStat[id1]+1);
+        StatPins[id1].localPosition = Hex[1].UpdateVert(id1, AfStat.Stats[id1]+1);
         Hex[1].BuildMesh();
+
+        AfStat.UpdateStat(id1);
+        foreach(var j in GameManager.PStat.Affect[id1])
+        {
+            if (j <= 5) AfterTexts[j].text = $"{Mathf.FloorToInt(AfStat.RealStat[j])}"; // Normal Field
+            else if (j <= 8) { } // Defense Field
+            else if (j <= 10) {  }  // Attack Field
+        }
     }
 
     [SerializeField] List<Texture2D> BlackTexs;

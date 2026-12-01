@@ -1911,6 +1911,24 @@ MonoBehaviour:
   - {fileID: 1069209369}
   - {fileID: 1478133603}
   - {fileID: 1392740634}
+  AfterTexts:
+  - {fileID: 1785332508}
+  - {fileID: 1449098329}
+  - {fileID: 70134388}
+  - {fileID: 340436055}
+  - {fileID: 538557932}
+  - {fileID: 585555822}
+  - {fileID: 1228882095}
+  - {fileID: 761817586}
+  - {fileID: 1444088057}
+  - {fileID: 228140814}
+  - {fileID: 1872102659}
+  - {fileID: 739459848}
+  - {fileID: 652033621}
+  - {fileID: 691767925}
+  - {fileID: 977587214}
+  - {fileID: 2055686409}
+  BeforeTexts: []
   StatColor:
   - {r: 1, g: 1, b: 1, a: 1}
   - {r: 0.6901961, g: 0.2901961, b: 0.33333334, a: 1}
@@ -4767,7 +4785,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1db2baa6f10c574faa94d5ea748176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexMaker
-  m_Material: {fileID: 1314839915}
+  m_Material: {fileID: 495732940}
   m_Color: {r: 0.6431373, g: 0.77254903, b: 0.74509805, a: 0.29803923}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -18041,6 +18059,37 @@ Transform:
   - {fileID: 26950540}
   m_Father: {fileID: 366325840}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!21 &495732940
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/HexRadarOutline
+  m_Shader: {fileID: 4800000, guid: 86574e9a6e1363f4a9f519a63be2ddc6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Thickness: 3
+    m_Colors:
+    - _FillColor: {r: 0.6431373, g: 0.77254903, b: 0.74509805, a: 0.3}
+    - _OutlineColor: {r: 0.6431373, g: 0.77254903, b: 0.74509805, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &496952493
 GameObject:
   m_ObjectHideFlags: 0
@@ -23081,7 +23130,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2123092728}
-  - {fileID: 1554166467}
   m_Father: {fileID: 818188291}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -29449,6 +29497,7 @@ RectTransform:
   - {fileID: 645360214}
   - {fileID: 1600900153}
   - {fileID: 562724257}
+  - {fileID: 1554166467}
   - {fileID: 1610321798}
   m_Father: {fileID: 1347232323}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -49895,37 +49944,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1308829585}
   m_CullTransparentMesh: 1
---- !u!21 &1314839915
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/HexRadarOutline
-  m_Shader: {fileID: 4800000, guid: 86574e9a6e1363f4a9f519a63be2ddc6, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs: []
-    m_Ints: []
-    m_Floats:
-    - _Thickness: 3
-    m_Colors:
-    - _FillColor: {r: 0.6431373, g: 0.77254903, b: 0.74509805, a: 0.3}
-    - _OutlineColor: {r: 0.6431373, g: 0.77254903, b: 0.74509805, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &1315254024
 GameObject:
   m_ObjectHideFlags: 0
@@ -52709,7 +52727,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1db2baa6f10c574faa94d5ea748176b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HexMaker
-  m_Material: {fileID: 1689121227}
+  m_Material: {fileID: 2046463691}
   m_Color: {r: 0.43137255, g: 0.5294118, b: 0.6117647, a: 0.29803923}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -58958,7 +58976,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1554166466}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -58970,7 +58988,7 @@ RectTransform:
   - {fileID: 101422079}
   - {fileID: 1763344053}
   - {fileID: 2056367899}
-  m_Father: {fileID: 645360214}
+  m_Father: {fileID: 818188291}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -64169,37 +64187,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1688897089}
   m_CullTransparentMesh: 1
---- !u!21 &1689121227
-Material:
-  serializedVersion: 8
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: UI/HexRadarOutline
-  m_Shader: {fileID: 4800000, guid: 86574e9a6e1363f4a9f519a63be2ddc6, type: 3}
-  m_Parent: {fileID: 0}
-  m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
-  m_InvalidKeywords: []
-  m_LightmapFlags: 4
-  m_EnableInstancingVariants: 0
-  m_DoubleSidedGI: 0
-  m_CustomRenderQueue: -1
-  stringTagMap: {}
-  disabledShaderPasses: []
-  m_LockedProperties: 
-  m_SavedProperties:
-    serializedVersion: 3
-    m_TexEnvs: []
-    m_Ints: []
-    m_Floats:
-    - _Thickness: 3
-    m_Colors:
-    - _FillColor: {r: 0.43137255, g: 0.5294118, b: 0.6117647, a: 0.3}
-    - _OutlineColor: {r: 0.43137255, g: 0.5294118, b: 0.6117647, a: 1}
-  m_BuildTextureStacks: []
-  m_AllowLocking: 1
 --- !u!1 &1695148001
 GameObject:
   m_ObjectHideFlags: 0
@@ -76945,6 +76932,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2043784667}
   m_CullTransparentMesh: 1
+--- !u!21 &2046463691
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UI/HexRadarOutline
+  m_Shader: {fileID: 4800000, guid: 86574e9a6e1363f4a9f519a63be2ddc6, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Thickness: 3
+    m_Colors:
+    - _FillColor: {r: 0.43137255, g: 0.5294118, b: 0.6117647, a: 0.3}
+    - _OutlineColor: {r: 0.43137255, g: 0.5294118, b: 0.6117647, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!1 &2046924380
 GameObject:
   m_ObjectHideFlags: 0

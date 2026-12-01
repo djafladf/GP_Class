@@ -8,17 +8,76 @@ using UnityEngine.UI;
 
 [System.Serializable]
 public class Event : UnityEvent<BaseEventData> { }
-
 [System.Serializable]
 public class PlayerStatus
 {
+    // 생, 지, 인, 민, 적, 근
     public int[] Stats;
+    public float[] RealStat;
+    public List<List<int>> Affect;
     
 
     public PlayerStatus()
     {
         Stats = new int[6] { 10, 10, 10, 10, 10, 10 };
+        RealStat = new float[11]; UpdateStat();
+        Affect = new List<List<int>>()
+        {
+            new() { 0, 2, 3 },              // 0 생명력
+            new() { 2, 3 },                 // 1 지구력
+            new() { 4, 6, 8 },             // 2 인내성
+            new() { 5 },                    // 3 민첩성
+            new() { 1, 7, 10 },              // 4 적응성
+            new() { 9 }                     // 5 근력
+        };
+    }
 
+    public void UpdateStat()
+    {
+        RealStat[0] = HP(); RealStat[1] = FP(); RealStat[2] = Stamina();
+        RealStat[3] = Weight(); RealStat[4] = Poise(); RealStat[5] = Speed();
+        RealStat[6] = Defense(); RealStat[7] = Defense(false); RealStat[8] = Tolerlance();
+        RealStat[9] = Attack(); RealStat[10] = Attack(false);
+        
+    }
+    public void UpdateStat(int id)
+    {
+        foreach (var j in Affect[id]) UpdateSpecStat(j);
+    }
+    public void UpdateSpecStat(int id)
+    {
+        switch (id)
+        {
+            case 0: RealStat[id] = HP(); break;
+            case 1: RealStat[id] = FP(); break;
+            case 2: RealStat[id] = Stamina(); break;
+            case 3: RealStat[id] = Weight(); break;
+            case 4: RealStat[id] = Poise(); break;
+            case 5: RealStat[id] = Speed(); break;
+            case 6: RealStat[id] = Defense(); break;
+            case 7: RealStat[id] = Defense(false); break;
+            case 8: RealStat[id] = Attack(); break;
+            case 9: RealStat[id] = Attack(false); break;
+            case 10: RealStat[id] = Tolerlance(); break;
+        }
+    }
+
+    public float HP() => 500f + 20f * F(0);
+    public float FP() => 50f + 4f * F(4);
+    public float Stamina() => 80 + 2.2f * (0.7f * F(1) + 0.3f * F(0));
+    public float Weight() => 50f + F(0) * 0.7f + F(1) * 0.3f;
+    public float Poise() => 10f + 0.65f * F(2);
+    public float Speed() { var t = F(3); return 1f + 0.25f * t /(t+30); }
+    public float Defense(bool IsPhysic = true) => Mathf.Max(0,2f * F(IsPhysic ? 2 : 4));
+    public float Attack(bool IsPhysic = true) => F(IsPhysic ? 5 : 4);
+    public float Tolerlance() => F(2);
+
+    float F(int ind)
+    {
+        int t = Stats[ind];
+        if (t <= 30) return t * 1f;
+        else if (t <= 60) return 30f + 0.55f * (t - 30);
+        else return 46.5f + 0.2f * (t - 60);
     }
 }
 
