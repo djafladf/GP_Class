@@ -13,6 +13,7 @@ public class Event : UnityEvent<BaseEventData> { }
 public class PlayerStatus
 {
     public int[] Stats;
+    
 
     public PlayerStatus()
     {
