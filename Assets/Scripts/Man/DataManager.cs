@@ -15,7 +15,8 @@ public class DataManager : MonoBehaviour
     [SerializeField] public Theresia Theresia;
 
     public Color[] RarityColor;
-    public List<WeaponInfo> Weapon;
+    public List<ItemInfo<Weapon>> Weapon;
+    public List<ItemInfo<Armor>> Armor;
     public List<AnimCurve> curves;
 
     List<int> norm, rare, epic,legd;

@@ -21,25 +21,34 @@ public class UIManager : MonoBehaviour
     {
         GameManager.instance.UI = this;
         InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
-        
+        RWeapon.Add(GameManager.instance.Data.Weapon[0]);
     }
 
     private void Start()
     {
+        
         GameManager.instance.Player.gameObject.SetActive(true);
-
-        for (int i = 0; i < 6; i++)
-        {
-            StatTexts[2 * i].text = $"{GameManager.PStat.Stats[i]}"; StatTexts[2 * i + 1].text = $"{GameManager.PStat.Stats[i]}";
-            AfStat.Stats[i] = GameManager.PStat.Stats[i];
-            Hex[0].UpdateVert(i, AfStat.Stats[i]+1);
-            StatPins[i].localPosition = Hex[1].UpdateVert(i, AfStat.Stats[i]+1);
-        }
+        GameManager.PStat.UpdateStat();
+        LevelUpSetting(true);
         Hex[0].BuildMesh(); Hex[1].BuildMesh();
+        
+        for(int i = 0; i < 3; i++)
+        {
+            RStat[i] = (i == 0 ? 500f : 100f) / GameManager.PStat.RealStat[i];
+            float x = (i == 0 ? 0.4f : 2f) * GameManager.PStat.RealStat[i];
+            BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
+            Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
+        }
     }
 
     #region Weapon
     [Header("Weapon Settings")]
+
+    [HideInInspector] public List<ItemInfo<Weapon>> RWeapon = new();
+    [HideInInspector] public List<ItemInfo<Weapon>> LWeapon = new();
+
+    #region slider
+    // 여기는 예전에 만들던거에서 가져온 슬라이더 시스템인대 수정해서 나중에 적용할꺼임
     public List<Sprite> WeaponIm;
     [SerializeField] RectTransform WeaponSet;
     [SerializeField] List<RectTransform> WeaponBacks;
@@ -108,6 +117,7 @@ public class UIManager : MonoBehaviour
         SliderCor = null;
     }
     #endregion
+    #endregion
     #region ETC
     [Header("ETC")]
     [SerializeField] GameObject Fader;
@@ -136,21 +146,115 @@ public class UIManager : MonoBehaviour
     }
 
     [Header("About Level Up")]
-    [SerializeField] GameObject LUui;
+    [SerializeField] GameObject StatUi;
+    [SerializeField] GameObject LuUi;
     [SerializeField] RectTransform[] StatPins;
     [SerializeField] HexMaker[] Hex;
     [SerializeField] TMP_Text[] StatTexts;
     // HP, FP, Sta, Wei, Poi, Spee, AttackR12L12, Def
     [SerializeField] TMP_Text[] AfterTexts;
     [SerializeField] TMP_Text[] BeforeTexts;
-    // Norm, Min, Pl
+    // Norm, pl, min
     [SerializeField] Color[] StatColor;
 
     PlayerStatus AfStat = new();
+
+    public void LevelUpSetting(bool IsInit = false)
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            StatTexts[2 * i].text = $"{GameManager.PStat.Stats[i]}"; StatTexts[2 * i + 1].text = $"{GameManager.PStat.Stats[i]}";
+            Hex[0].UpdateVert(i, AfStat.Stats[i] + 1);
+            StatPins[i].localPosition = Hex[1].UpdateVert(i, AfStat.Stats[i] + 1);
+        }
+        AfStat.Copy(ref GameManager.PStat);
+        for (int i = 0; i < 10; i++) UpdateStat(i, true);
+        AfterTexts[18].text = $"{GameManager.PStat.LConst}";
+        BeforeTexts[18].text = AfterTexts[19].text = $"{GameManager.PStat.Money}";
+        BeforeTexts[19].text = AfterTexts[20].text = $"{GameManager.PStat.lv}";
+
+        if (!IsInit) { StatUi.SetActive(true); LuUi.SetActive(true); }
+    }
+    public void OnStatUI()
+    {
+        for(int i = 0; i < 9; i++) { if (GameManager.PStat.RealStat[i] != AfStat.RealStat[i]) { AfStat.RealStat[i] = GameManager.PStat.RealStat[i]; UpdateStat(i); } }
+        AfterTexts[19].text = $"{GameManager.PStat.Money}";
+        UpdateStat(9); LuUi.SetActive(false);
+    }
+
     public void RevelUpSetting(GameObject n)
     {
         GameManager.instance.PlayerScript.Greating();
         GameManager.instance.Data.Theresia.Greating();
+    }
+
+    public void UpdateStat(int j, bool apply = false)
+    {
+        if (j <= 5)
+        {
+            string text = "";
+            if (j == 5) text = string.Format("{0:f2}",AfStat.RealStat[j]);
+            else text = $"{Mathf.FloorToInt(AfStat.RealStat[j])}"; // Normal Field
+
+            AfterTexts[j].text = text;
+            if (apply)
+            {
+                BeforeTexts[j].text = text;
+                AfterTexts[j].color = StatColor[0];
+            }
+            else
+            {
+                if (AfStat.RealStat[j] < GameManager.PStat.RealStat[j]) AfterTexts[j].color = StatColor[2];
+                else if (AfStat.RealStat[j] == GameManager.PStat.RealStat[j]) AfterTexts[j].color = StatColor[0];
+                else AfterTexts[j].color = StatColor[1];
+            }
+        }
+        // 공격 : 6,7,8,9,10,11 R1,R2,
+        // 방어 : 12,13,14,15,16,17
+        else if (j <= 8) // Defense Field
+        {
+        } 
+        else if (j <= 10) // Attack Field
+        {
+            int indt,i;
+            float a, b;
+            for(i = 0; i < RWeapon.Count; i++)
+            {
+                indt = 6 + i;
+                a = RWeapon[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], RWeapon[i].lv));
+                b = RWeapon[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], RWeapon[i].lv));
+                AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
+                if (apply)
+                {
+                    BeforeTexts[indt].text = AfterTexts[indt].text;
+                    AfterTexts[indt].color = StatColor[0];
+                }
+                else
+                {
+                    if (a > b) AfterTexts[indt].color = StatColor[1];
+                    else if (a < b) AfterTexts[indt].color = StatColor[2];
+                    else AfterTexts[indt].color = StatColor[0];
+                }
+            }
+            for (i = 0; i < LWeapon.Count; i++)
+            {
+                indt = 9 + i;
+                a = LWeapon[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], LWeapon[i].lv));
+                b = LWeapon[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], LWeapon[i].lv));
+                AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
+                if (apply)
+                {
+                    BeforeTexts[indt].text = AfterTexts[indt].text;
+                    AfterTexts[indt].color = StatColor[0];
+                }
+                else
+                {
+                    if (a > b) AfterTexts[indt].color = StatColor[1];
+                    else if (a < b) AfterTexts[indt].color = StatColor[2];
+                    else AfterTexts[indt].color = StatColor[0];
+                }
+            }
+        }
     }
 
     public void StatLevelUp(int ids)
@@ -166,12 +270,7 @@ public class UIManager : MonoBehaviour
         Hex[1].BuildMesh();
 
         AfStat.UpdateStat(id1);
-        foreach(var j in GameManager.PStat.Affect[id1])
-        {
-            if (j <= 5) AfterTexts[j].text = $"{Mathf.FloorToInt(AfStat.RealStat[j])}"; // Normal Field
-            else if (j <= 8) { } // Defense Field
-            else if (j <= 10) {  }  // Attack Field
-        }
+        foreach (var j in GameManager.PStat.Affect[id1]) UpdateStat(j);
     }
 
     [SerializeField] List<Texture2D> BlackTexs;
@@ -282,12 +381,14 @@ public class UIManager : MonoBehaviour
     }
 
     #region BarStat
-    // 일단은 Stat 자체 증감은 없다고 가정함.
-    [SerializeField] List<Image> Bars; // 0,1 : HP.  2,3 : Sta. 4,5 : Mana
+    [SerializeField] List<Image> BarBack;
+    [SerializeField] List<Image> Bars; // 0,1 : HP.  2,3 : FP. 4,5 : Sta
+    float[] RStat = new float[3];
     Coroutine[] BarCols = { null,null,null };
     float[] BarRefresh = { 0, 0, 0 };
     IEnumerator BarSet(int type)
     {
+        // 1.5초뒤 Setting
         while (BarRefresh[type] > 0)
         {
             BarRefresh[type] -= 0.1f; yield return GameManager.DotOne;
@@ -297,12 +398,12 @@ public class UIManager : MonoBehaviour
         int i = type * 2, ii = type * 2 + 1;
         while (Bars[i].fillAmount < Bars[ii].fillAmount)
         {
-            Bars[ii].fillAmount -= Time.deltaTime;
+            Bars[ii].fillAmount -= Time.deltaTime * RStat[type];
             yield return null;
         }
         Bars[ii].fillAmount = Bars[i].fillAmount;
         BarCols[type] = null;
-        if(type == 1)
+        if(type == 2)
         {
             if(StaFill != null) StopCoroutine(StaFill);
             StaFill = StartCoroutine(StaminaFill());
@@ -313,59 +414,30 @@ public class UIManager : MonoBehaviour
     {
         float cf = 0;
         yield return GameManager.OneSec;
-        while (Bars[2].fillAmount < 1)
+        while (Bars[4].fillAmount < 1)
         {
             yield return null;
-            cf = Time.fixedDeltaTime * 0.5f;
-            Bars[2].fillAmount += cf;
-            Bars[3].fillAmount += cf;
-            GameManager.instance.PlayerScript.HealSta(cf);
+            cf = Time.deltaTime * 0.5f;
+            GameManager.instance.PlayerScript.HealSta(cf * 100);
+            cf *= RStat[1];
+            Bars[4].fillAmount += cf;
+            Bars[5].fillAmount += cf;
+            
         }
-        Bars[2].fillAmount = Bars[3].fillAmount = 1;
-        GameManager.instance.PlayerScript.HealSta(1);
+        Bars[4].fillAmount = Bars[5].fillAmount = 1;
+        GameManager.instance.PlayerScript.HealSta(100);
         StaFill = null;
     }
 
 
     public void CharPoint(int type, float amount)
     {
+        amount = amount * RStat[type] * 0.01f;
         Bars[type * 2].fillAmount -= amount;
         BarRefresh[type] = 1.5f;
         if (BarCols[type] == null) BarCols[type] = StartCoroutine(BarSet(type));
-        if (type == 1 && StaFill != null) { StopCoroutine(StaFill); StaFill = null; }
+        if (type == 2 && StaFill != null) { StopCoroutine(StaFill); StaFill = null; }
     }
     #endregion
-    #endregion
-#region Buff
-    [Header("Buff")]
-    [SerializeField] List<Image> BuffImages;
-    [SerializeField] RectTransform BuffSet;
-    float[] MaxTime = { 0, 0, 0 };
-    float[] LeftTime = { 0, 0, 0 };
-    Coroutine BuffCor;
-
-    public void SetBuff(int type, int Last)
-    {
-        BuffImages[--type].gameObject.SetActive(true); MaxTime[type] = 1f / Last; LeftTime[type] = Last;
-        LayoutRebuilder.ForceRebuildLayoutImmediate(BuffSet);
-        if (BuffCor == null) BuffCor = StartCoroutine(BuffTimer());
-    }
-
-    IEnumerator BuffTimer()
-    {
-        yield return null;
-        //while (LeftTime[0] > 0 || LeftTime[1] > 0 || LeftTime[2] > 0)
-        //{
-        //    for (int i = 0; i < 3; i++) if (LeftTime[i] > 0) 
-        //        {
-        //            LeftTime[i]--; BuffImages[i].fillAmount = LeftTime[i] * MaxTime[i];
-        //            if (LeftTime[i] == 0) { BuffImages[i].gameObject.SetActive(false); GameManager.instance.PlayerScript.BuffOff(i+1); }
-        //        }
-        //    yield return GameManager.OneSec;
-        //}
-        //BuffCor = null;
-    }
-
-
     #endregion
 }

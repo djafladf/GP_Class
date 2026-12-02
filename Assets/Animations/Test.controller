@@ -1914,7 +1914,7 @@ AnimatorController:
       m_Motion: {fileID: 7400000, guid: 189db8dbc82f7194498b32e6265b9798, type: 2}
     - serializedVersion: 2
       m_State: {fileID: 0}
-      m_Motion: {fileID: 7400000, guid: fbee73241433fbf4bbb4a345da9e6a20, type: 2}
+      m_Motion: {fileID: 0}
     - serializedVersion: 2
       m_State: {fileID: 2277585757944192278}
       m_Motion: {fileID: 7400000, guid: 44743c924dc1df840bacb7c913a75e6b, type: 2}
@@ -1927,6 +1927,9 @@ AnimatorController:
     - serializedVersion: 2
       m_State: {fileID: 4842950531750541806}
       m_Motion: {fileID: 7400000, guid: 2bba67f8e51ace2419228f6382cf086c, type: 2}
+    - serializedVersion: 2
+      m_State: {fileID: 1317720166627495539}
+      m_Motion: {fileID: 7400000, guid: e0343f54e7d89a74caeb2e7c0c742945, type: 2}
     m_Behaviours:
     - m_State: {fileID: -7882845724918581747}
       m_StateMachineBehaviours: []

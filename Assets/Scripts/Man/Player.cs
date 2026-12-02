@@ -36,7 +36,6 @@ public class Player : MonoBehaviour
         GameManager.instance.PlayerScript = this;
         MoveAble = true;
         OnCurve = false;
-        RPos = RWeapon.localPosition; RSRot = RWeapon.localRotation;
         aoc = new AnimatorOverrideController(anim.runtimeAnimatorController);
         anim.runtimeAnimatorController = aoc;
 
@@ -46,7 +45,10 @@ public class Player : MonoBehaviour
 
     private void Start()
     {
-        CurWeapon = GameManager.instance.Data.Weapon[0];
+        CurWeapon = GameManager.instance.UI.RWeapon[0].Asset;
+
+        CurHP = GameManager.PStat.RealStat[0];
+        CurST = GameManager.PStat.RealStat[2];
     }
 
     float MoveSpeed = 2f;
@@ -67,8 +69,8 @@ public class Player : MonoBehaviour
 
             if(OnRunning) 
             {
-                if (CurST <= 0) { OnRunning = false; anim.SetBool("OnRun", false); IsDodge = false; }
-                else { GameManager.instance.UI.CharPoint(1, Time.deltaTime * 0.2f); CurST -= Time.fixedDeltaTime * 0.2f; }
+                if (CurST <= 0) { CurST = 0;  OnRunning = false; anim.SetBool("OnRun", false); IsDodge = false; }
+                else { var stuse = Time.fixedDeltaTime * 20f; GameManager.instance.UI.CharPoint(2, stuse); CurST -= stuse; }
             }
             float moveDist = Time.fixedDeltaTime * MoveSpeed  * (OnRunning ? 2.5f : 1); //* BuffAmount[2]
             var ray = Physics.Raycast(origin: mTrans.position + Vector3.up, direction: NextDir, maxDistance: moveDist + 0.3f, layerMask: MoveObstacleMask, queryTriggerInteraction: QueryTriggerInteraction.Ignore);
@@ -121,7 +123,7 @@ public class Player : MonoBehaviour
         OnCurve = true; curCurv = state;
         if (state == CurveState.rattack || state == CurveState.lattack) { trail.On(); VF.Play(); anim.SetInteger("AttackLevel", CurAttackLevel); }
         if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
-        GameManager.instance.UI.CharPoint(1, curStateInfo.StUsement);
+        GameManager.instance.UI.CharPoint(2, curStateInfo.StUsement);
         CurST -= curStateInfo.StUsement;
 
         Vector3 _nd = default;
@@ -349,9 +351,7 @@ public class Player : MonoBehaviour
         rigid.AddForce(Vector2.up * 5,ForceMode.Impulse);
     }
 
-    Vector3 RPos, LPos;
-    Quaternion RSRot, LSRot;
-    [SerializeField] Transform RWeapon, LWeapon;
+    [SerializeField] Transform RHolder, LHolder, BHolder;
 
     bool onDouble = false;
     void OnDouble(InputValue value)
@@ -415,8 +415,8 @@ public class Player : MonoBehaviour
     //bool CurRight = true;
     //bool _OnChangeWeapon = false;
 
-    WeaponInfo CurWeapon;
-    AttackClip CurAttack;
+    
+    Weapon CurWeapon;
 
     [SerializeField] TrailContainer trail;
     [SerializeField] VisualEffect VF;
@@ -513,10 +513,7 @@ public class Player : MonoBehaviour
     }
 
     #endregion 
-
-    // 이 밑 부분은 추후 상위 Class(Organic)로 뺄 예정. 현재 Test에는 사용하지 않음
-    bool HitAble = true;
-    float MaxHP = 10, CurHP = 10, MaxST = 1, CurST = 1;
+    float CurHP = 10, CurST = 1;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -530,51 +527,14 @@ public class Player : MonoBehaviour
 
     public void HealSta(float amount)
     {
-        CurST = Mathf.Min(MaxST, CurST + amount);
+        CurST = Mathf.Min(GameManager.PStat.RealStat[2], CurST + amount);
     }
 
     public void GetDamage(int amount)
     {
         if (Beatable) return;
-        HitAble = false; Invoke("HitGap", 0.5f);
+        Invoke("HitGap", 0.5f);
         CurHP -= amount;
         //GameManager.instance.UI.HPChange(CurHP / MaxHP);
     }
-
-
-    //[SerializeField] List<GameObject> BuffObjects;
-    //public float[] BuffAmount = { 1, 1, 1, 1, 1, 1 };  // 공, 체, 속, 범위, 재장속, 돈 + 경치
-    //public void HealFunction(int Count)
-    //{
-    //    BuffObjects[0].SetActive(true); GameManager.instance.Audio.PlayClip(2, 1, audioclips[4]);
-    //    CurHP = Mathf.Min(MaxHP, CurHP + Count);
-    //    //GameManager.instance.UI.HPChange(CurHP / MaxHP);
-    //}
-
-    //[SerializeField] Transform GainArea;
-    //public void SetBuffer(int type)
-    //{
-    //    BuffAmount[type] += type == 2 ? 0.05f : 0.1f;
-    //    if (type == 1) { MaxHP += 10; CurHP += 10; }
-    //    else if (type == 3) { GainArea.localScale = new Vector3(BuffAmount[3] * 1.25f, BuffAmount[3] * 1.25f, BuffAmount[3] * 1.25f); BuffObjects[4].SetActive(true); }
-    //    else if (type == 4) anim.SetFloat("ReloadTime", BuffAmount[4]);
-    //    GameManager.instance.UI.ApplyOnUI(type, BuffAmount[type] - 1);
-    //}
-    //float[] LastBuffAmount = { 0, 0, 0, 0, 0, 0 };
-    //public void BuffOn(int type, int Last, float Amount)
-    //{
-    //    if (Amount > LastBuffAmount[type - 1])
-    //    {
-    //        BuffAmount[type - 1] += Amount; LastBuffAmount[type - 1] = Amount;
-    //        BuffObjects[type].SetActive(true);
-    //        GameManager.instance.UI.SetBuff(type, Last);
-    //        GameManager.instance.UI.ApplyOnUI(type - 1, BuffAmount[type - 1] - 1);
-    //    }
-    //}
-
-    //public void BuffOff(int type)
-    //{
-    //    BuffAmount[type - 1] -= LastBuffAmount[type - 1]; LastBuffAmount[type - 1] = 0;
-    //    BuffObjects[type].SetActive(false); GameManager.instance.UI.ApplyOnUI(type - 1, BuffAmount[type - 1] - 1);
-    //}
 }
