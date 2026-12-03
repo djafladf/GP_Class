@@ -66,20 +66,38 @@ public class FireLit : InteractThing
         StartCoroutine(tt());
     }
 
+    
     public void RestSetting()
     {
-        GameManager.instance.Camera.CamSetting(0, 60);
         GameManager.instance.Camera.CamSetting(0, transform, transform);
         GameManager.instance.Camera.CamSetting(false);
-        GameManager.instance.Camera.ForceCameraMove(Places[2].position - transform.position);
+        
         GameManager.instance.UI.ToggleInUI(false);
-        GameManager.instance.UI.ToggleRest(true);
         GameManager.instance.OnCutScene(false);
         GameManager.instance.Data.Theresia.Appear(Places[1],TheLook);
 
         GameManager.instance.UI.FadeInOut(1, 3);
         GameManager.instance.Player.position = Places[0].position;
         GameManager.instance.Player.forward = PLook;
+        Invoke("LastSetting", 3);
+        NormalCamSetting();
+    }
+
+    public void NormalCamSetting()
+    {
+        GameManager.instance.Camera.CamSetting(0, 5,true);
+        GameManager.instance.Camera.ForceCameraMove(Places[2].position - transform.position);
+    }
+
+    public void LevelCamSetting()
+    {
+        GameManager.instance.Camera.CamSetting(0, 5,true);
+        GameManager.instance.Camera.ForceCameraMove(Places[3].position - transform.position);
+    }
+
+    void LastSetting()
+    {
+        GameManager.instance.UI.ToggleRest(true);
     }
 
 

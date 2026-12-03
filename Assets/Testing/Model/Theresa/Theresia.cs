@@ -20,7 +20,7 @@ public class Theresia : MonoBehaviour
 
     public void OnLevelUp()
     {
-
+        GameManager.instance.UI.LevelUpSetting();
     }
 
     public void GreatFire(int i)

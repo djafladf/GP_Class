@@ -18,7 +18,7 @@ public static class FixSpriteAlign
             glyph.metrics = new GlyphMetrics(
                 m.width,
                 m.height,
-                0,
+                -5,
                 m.height,
                 m.width
             );

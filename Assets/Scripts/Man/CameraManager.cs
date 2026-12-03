@@ -112,10 +112,12 @@ public class CameraManager : MonoBehaviour
         FC[cami].LookAt = Look;
 
     }
-    public void CamSetting(int cami = 0, float fov = 60)
+    public void CamSetting(int cami = 0, float fov = 60,bool IsDist = false)
     {
-        FC[cami].Lens.FieldOfView = fov;
+        if (IsDist) orbs[cami].Radius = fov;
+        else FC[cami].Lens.FieldOfView = fov;
     }
+
     public void CamSetting(bool AllowFollow)
     {
         inps[0].enabled = AllowFollow;
@@ -123,8 +125,8 @@ public class CameraManager : MonoBehaviour
 
     public void ResetSetting(int i = 0)
     {
-        if (i == 0) { CamSetting(0, LockOrbs[0], LockOrbs[0]); CamSetting(0, GameManager.GStat.FOV[0]); CamSetting(true); }
-        else { CamSetting(1, LockOrbs[0], LockOrbs[1]); CamSetting(1, GameManager.GStat.FOV[1]); }
+        if (i == 0) { CamSetting(0, LockOrbs[0], LockOrbs[0]); CamSetting(0, GameManager.GStat.FOV[0]); CamSetting(0, GameManager.GStat.CamDist[0], true); CamSetting(true); }
+        else { CamSetting(1, LockOrbs[0], LockOrbs[1]); CamSetting(1, GameManager.GStat.FOV[1]); CamSetting(1, GameManager.GStat.CamDist[1], true); }
     }
 
     public void ForceCameraMove(Vector3 dir, int cami = 0)

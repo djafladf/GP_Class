@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 [System.Serializable]
 public class Event : UnityEvent<BaseEventData> { }
@@ -41,6 +40,7 @@ public class PlayerStatus
         int i = 0;
         for (i = 0; i < 6; i++) Stats[i] = from.Stats[i];
         for (i = 0; i < 11; i++) RealStat[i] = from.RealStat[i];
+        lv = from.lv; Money = from.Money; LConst = from.LConst;
     }
 
     public void UpdateStat()
@@ -74,6 +74,7 @@ public class PlayerStatus
             case 9: RealStat[id] = Attack(); break;
             case 10: RealStat[id] = Attack(false); break;
         }
+        LConst = LevelConst(lv + 1);
     }
 
     public float HP() => 300f + 20f * F(0);
@@ -146,7 +147,7 @@ public class SettingStatus
         RunToggle = false; AutoLockChange = false;
         NextAble = 1; CurveChangeType = 0;
 
-        KeyBindings = new string[14];
+        KeyBindings = new string[15];
     }
 }
 
@@ -159,7 +160,7 @@ public class AnimCurve : ISerializationCallbackReceiver
     public float StUsement;
     [System.NonSerialized] public HashSet<CurveState> ComboAble;
     public bool UseInternalTime = false;
-    public ForTestFloat ComboTime;
+    public DoubleList<float> ComboTime;
     public List<CurveState> ComboAbleInspec;
 
     public void OnBeforeSerialize() { }
@@ -349,37 +350,9 @@ public class Surface
     }
 }
 
-
 [System.Serializable]
-public struct SpawnType
+public class DoubleList<T>
 {
     public string name;
-    public float SpawnGap;
-    public int EnemyID;
-    public int MinLevel;
-    public int MaxLevel;
-}
-
-[System.Serializable]
-public class ForTestV4
-{
-    public List<Vector4> List;
-}
-
-[System.Serializable]
-public class ForTestInt
-{
-    public List<int> List; 
-}
-[System.Serializable]
-public class ForTestFloat
-{
-    public List<float> List;
-}
-
-
-[System.Serializable]
-public class ForTestImage
-{
-    public List<Image> List;
+    public List<T> List;
 }

@@ -111,7 +111,7 @@ public class ReserveSystem<T>
         Nodes.Add(NextT, Reserve.AddLast(NextT));
         return NextT;
     }
-    public bool CancleInteract(int _ticket)
+    public bool CancleRegister(int _ticket)
     {
         if (!Content.Remove(_ticket)) return false;
         if (Nodes.Remove(_ticket, out var node)) Reserve.Remove(node);
@@ -121,14 +121,14 @@ public class ReserveSystem<T>
 
     /// <param name="Reuse"> 0 : Remove , 1 : Reuse(First), 2 : Reuse(Last)</param>
     /// <returns>Reserved Object</returns>
-    public T Use(int Reuse = 0)
+    public T Use(int Reuse = 0,bool FIFO = true)
     {
         if (Reserve.First == null) return default(T);
-        int curTicket = Reserve.First.Value;
+        int curTicket = FIFO ? Reserve.First.Value : Reserve.Last.Value;
         var some = Content[curTicket];
         switch (Reuse)
         {
-            case 0: CancleInteract(curTicket); break;
+            case 0: CancleRegister(curTicket); break;
             case 1: break;
             case 2: var node = Reserve.First; Reserve.RemoveFirst(); Reserve.AddLast(node); break;
         }
@@ -139,14 +139,14 @@ public class ReserveSystem<T>
     /// Use For Default != null;
     /// </summary>
     /// <param name="Reuse"> 0 : Remove , 1 : Reuse(First), 2 : Reuse(Last)</param>
-    public bool TryUse(out T some, int Reuse = 0)
+    public bool TryUse(out T some, int Reuse = 0, bool FIFO = true)
     {
         if (Reserve.First == null) { some = default; return false; }
-        int curTicket = Reserve.First.Value;
+        int curTicket = FIFO ? Reserve.First.Value : Reserve.Last.Value;
         some = Content[curTicket];
         switch (Reuse)
         {
-            case 0: CancleInteract(curTicket); break;
+            case 0: CancleRegister(curTicket); break;
             case 1: break;
             case 2: var node = Reserve.First; Reserve.RemoveFirst(); Reserve.AddLast(node); break;
         }

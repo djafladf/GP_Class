@@ -26,11 +26,9 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        
-        GameManager.instance.Player.gameObject.SetActive(true);
+        GameManager.PStat.Money = 10000000;
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
-        Hex[0].BuildMesh(); Hex[1].BuildMesh();
         
         for(int i = 0; i < 3; i++)
         {
@@ -39,6 +37,7 @@ public class UIManager : MonoBehaviour
             BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
             Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
         }
+        StatUi.SetActive(false);
     }
 
     #region Weapon
@@ -140,8 +139,11 @@ public class UIManager : MonoBehaviour
     {
         PlayUI.SetActive(OnOff);
     }
+    int RestKey = -1;
     public void ToggleRest(bool OnOff)
     {
+        if (OnOff) RestKey = GameManager.instance.CERegist(GameManager.instance.PlayerScript.RestEndStart);
+        else { GameManager.instance.CECancle(RestKey); RestKey = -1; }
         RestUI.SetActive(OnOff);
     }
 
@@ -154,26 +156,29 @@ public class UIManager : MonoBehaviour
     // HP, FP, Sta, Wei, Poi, Spee, AttackR12L12, Def
     [SerializeField] TMP_Text[] AfterTexts;
     [SerializeField] TMP_Text[] BeforeTexts;
-    // Norm, pl, min
-    [SerializeField] Color[] StatColor;
+    
+    // Down 6, Up 6
+    [SerializeField] GameObject[] LuButtons;
+    [SerializeField] EventButton[] ADb;
 
     PlayerStatus AfStat = new();
 
+    int LuKey = -1;
     public void LevelUpSetting(bool IsInit = false)
     {
-        for (int i = 0; i < 6; i++)
-        {
-            StatTexts[2 * i].text = $"{GameManager.PStat.Stats[i]}"; StatTexts[2 * i + 1].text = $"{GameManager.PStat.Stats[i]}";
-            Hex[0].UpdateVert(i, AfStat.Stats[i] + 1);
-            StatPins[i].localPosition = Hex[1].UpdateVert(i, AfStat.Stats[i] + 1);
-        }
         AfStat.Copy(ref GameManager.PStat);
-        for (int i = 0; i < 10; i++) UpdateStat(i, true);
-        AfterTexts[18].text = $"{GameManager.PStat.LConst}";
-        BeforeTexts[18].text = AfterTexts[19].text = $"{GameManager.PStat.Money}";
-        BeforeTexts[19].text = AfterTexts[20].text = $"{GameManager.PStat.lv}";
-
-        if (!IsInit) { StatUi.SetActive(true); LuUi.SetActive(true); }
+        if (IsInit)
+        {
+            int i;
+            SetHex(0); SetHex(1);
+            for (i = 0; i < 6; i ++) { StatTexts[2*i].text = StatTexts[2*i+1].text = $"{GameManager.PStat.Stats[i]}"; }
+            for (i = 0; i < 10; i++) UpdateStat(i, true);
+            AfterTexts[18].text = $"{GameManager.PStat.LConst}";
+            BeforeTexts[18].text = AfterTexts[19].text = $"{GameManager.PStat.Money}";
+            BeforeTexts[19].text = AfterTexts[20].text = $"{GameManager.PStat.lv}";
+            SetLBT();
+        }
+        else { StatUi.SetActive(true); LuUi.SetActive(true); LuKey = GameManager.instance.CERegist(RevelEnd); }
     }
     public void OnStatUI()
     {
@@ -182,11 +187,94 @@ public class UIManager : MonoBehaviour
         UpdateStat(9); LuUi.SetActive(false);
     }
 
+    public void ApplyLevelUp()
+    {
+        int i;
+        GameManager.PStat.Copy(ref AfStat);
+        for (i = 1; i < 12; i += 2) { StatTexts[i].color = GameManager.instance.Data.ProgressColor[0]; StatTexts[i-1].text = StatTexts[i].text; }
+        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = GameManager.instance.Data.ProgressColor[0]; BeforeTexts[i].text = AfterTexts[i].text; }
+        BeforeTexts[18].text =  $"{GameManager.PStat.Money}"; BeforeTexts[19].text =  $"{GameManager.PStat.lv}";
+        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0];
+        if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
+        SetHex(0);
+
+        for (i = 0; i < 3; i++)
+        {
+            RStat[i] = (i == 0 ? 500f : 100f) / GameManager.PStat.RealStat[i];
+            float x = (i == 0 ? 0.4f : 2f) * GameManager.PStat.RealStat[i];
+            BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
+            Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
+        }
+
+        SetLBT();
+    }
+    public void DenyLevelUp()
+    {
+        int i;
+        AfStat.Copy(ref GameManager.PStat);
+        for (i = 1; i < 12; i+=2) { StatTexts[i].color = GameManager.instance.Data.ProgressColor[0]; StatTexts[i].text = StatTexts[i - 1].text;  }
+        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = GameManager.instance.Data.ProgressColor[0]; AfterTexts[i].text = BeforeTexts[i].text; }
+        AfterTexts[18].text = $"{GameManager.PStat.LConst}"; AfterTexts[19].text = $"{GameManager.PStat.Money}"; AfterTexts[20].text = $"{GameManager.PStat.lv}";
+        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0];
+        if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
+        SetHex(1);
+        SetLBT();
+    }
+    public void RevelEnd()
+    {
+        StatUi.SetActive(false);
+        GameManager.instance.CECancle(LuKey); LuKey = -1;
+        GameManager.instance.PlayerScript.Greating(false);
+        GameManager.instance.Data.Theresia.Greating();
+    }
+
     public void RevelUpSetting(GameObject n)
     {
         GameManager.instance.PlayerScript.Greating();
         GameManager.instance.Data.Theresia.Greating();
     }
+
+    void SetHex(int l)
+    {
+        int i;
+        for (i = 0; i < 6; i++)
+        {
+            Hex[0].UpdateVert(i, AfStat.Stats[i] + 1);
+            StatPins[i].localPosition = Hex[l].UpdateVert(i, AfStat.Stats[i] + 1);
+        }
+        Hex[l].BuildMesh();
+    }
+
+    void SetLBT()
+    {
+        bool canUp = GameManager.PStat.LConst <= GameManager.PStat.Money;
+        for (int i = 0; i < 6; i++){LuButtons[i].SetActive(false);LuButtons[i + 6].SetActive(canUp && GameManager.PStat.Stats[i] < 99);}
+    }
+    void WpSet(bool IsR, bool apply)
+    {
+        int i, indt = IsR ? 6 : 9, _to = IsR ? RWeapon.Count : LWeapon.Count ;
+        var cLst = IsR ? RWeapon : LWeapon;
+        float a, b;
+        for (i = 0; i < _to; i++)
+        {
+            a = cLst[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].lv));
+            b = cLst[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].lv));
+            AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
+            if (apply)
+            {
+                BeforeTexts[indt].text = AfterTexts[indt].text;
+                AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[0];
+            }
+            else
+            {
+                if (a > b) AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[1];
+                else if (a < b) AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[2];
+                else AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[0];
+            }
+            indt++;
+        }
+    }
+    void ArSet() { }
 
     public void UpdateStat(int j, bool apply = false)
     {
@@ -200,13 +288,13 @@ public class UIManager : MonoBehaviour
             if (apply)
             {
                 BeforeTexts[j].text = text;
-                AfterTexts[j].color = StatColor[0];
+                AfterTexts[j].color = GameManager.instance.Data.ProgressColor[0];
             }
             else
             {
-                if (AfStat.RealStat[j] < GameManager.PStat.RealStat[j]) AfterTexts[j].color = StatColor[2];
-                else if (AfStat.RealStat[j] == GameManager.PStat.RealStat[j]) AfterTexts[j].color = StatColor[0];
-                else AfterTexts[j].color = StatColor[1];
+                if (AfStat.RealStat[j] < GameManager.PStat.RealStat[j]) AfterTexts[j].color = GameManager.instance.Data.ProgressColor[2];
+                else if (AfStat.RealStat[j] == GameManager.PStat.RealStat[j]) AfterTexts[j].color = GameManager.instance.Data.ProgressColor[0];
+                else AfterTexts[j].color = GameManager.instance.Data.ProgressColor[1];
             }
         }
         // 공격 : 6,7,8,9,10,11 R1,R2,
@@ -216,60 +304,45 @@ public class UIManager : MonoBehaviour
         } 
         else if (j <= 10) // Attack Field
         {
-            int indt,i;
-            float a, b;
-            for(i = 0; i < RWeapon.Count; i++)
-            {
-                indt = 6 + i;
-                a = RWeapon[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], RWeapon[i].lv));
-                b = RWeapon[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], RWeapon[i].lv));
-                AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
-                if (apply)
-                {
-                    BeforeTexts[indt].text = AfterTexts[indt].text;
-                    AfterTexts[indt].color = StatColor[0];
-                }
-                else
-                {
-                    if (a > b) AfterTexts[indt].color = StatColor[1];
-                    else if (a < b) AfterTexts[indt].color = StatColor[2];
-                    else AfterTexts[indt].color = StatColor[0];
-                }
-            }
-            for (i = 0; i < LWeapon.Count; i++)
-            {
-                indt = 9 + i;
-                a = LWeapon[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], LWeapon[i].lv));
-                b = LWeapon[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], LWeapon[i].lv));
-                AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
-                if (apply)
-                {
-                    BeforeTexts[indt].text = AfterTexts[indt].text;
-                    AfterTexts[indt].color = StatColor[0];
-                }
-                else
-                {
-                    if (a > b) AfterTexts[indt].color = StatColor[1];
-                    else if (a < b) AfterTexts[indt].color = StatColor[2];
-                    else AfterTexts[indt].color = StatColor[0];
-                }
-            }
+            WpSet(true, apply); WpSet(false,apply);
         }
     }
-
+    int ATicket = -1, CTicket = -1;
     public void StatLevelUp(int ids)
     {
-        int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1;
-        AfStat.Stats[id1] = Mathf.Clamp(AfStat.Stats[id1] + MathUtil.Sign(ids), GameManager.PStat.Stats[id1], 99);
+        int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1; int dr = MathUtil.Sign(ids);
+        AfStat.Stats[id1] = Mathf.Clamp(AfStat.Stats[id1] + dr, GameManager.PStat.Stats[id1], 99);
+        if (AfStat.Stats[id1] == 99) LuButtons[6 + id1].SetActive(false);
+        if (AfStat.Stats[id1] == 98 && dr == -1) LuButtons[6 + id1].SetActive(true);
         StatTexts[id2].text = $"{AfStat.Stats[id1]}";
         int cgs = AfStat.Stats[id1] - GameManager.PStat.Stats[id1];
-        if (cgs == 1) StatTexts[id2].color = StatColor[1];
-        else if (cgs == -1) StatTexts[id2].color = StatColor[2];
-        else if (cgs == 0) StatTexts[id2].color = StatColor[0];
+        if (cgs == 1) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[1]; LuButtons[id1].SetActive(true); }
+        else if (cgs == -1) StatTexts[id2].color = GameManager.instance.Data.ProgressColor[2];
+        else if (cgs == 0) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[0]; LuButtons[id1].SetActive(false); }
         StatPins[id1].localPosition = Hex[1].UpdateVert(id1, AfStat.Stats[id1]+1);
         Hex[1].BuildMesh();
 
-        AfStat.UpdateStat(id1);
+        AfStat.lv+=dr; if(dr > 0) AfStat.Money -= AfStat.LConst;
+        AfStat.UpdateStat(id1); if (dr < 0) AfStat.Money += AfStat.LConst;
+        AfterTexts[18].text = $"{AfStat.LConst}";AfterTexts[19].text = $"{AfStat.Money}"; AfterTexts[20].text = $"{AfStat.lv}";
+
+        int dr2 = AfStat.lv - GameManager.PStat.lv;
+        if (dr2 == 1) 
+        {
+            if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
+            AfterTexts[18].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[1]; AfterTexts[19].color = GameManager.instance.Data.ProgressColor[2]; 
+        }
+        else if (dr2 == 0) 
+        {
+            if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
+            AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0]; 
+        }
+        else if (dr2 == -1) 
+        {
+            if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
+            AfterTexts[18].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[2]; AfterTexts[19].color = GameManager.instance.Data.ProgressColor[1];
+        }
+        SetLBT();
         foreach (var j in GameManager.PStat.Affect[id1]) UpdateStat(j);
     }
 
@@ -348,7 +421,7 @@ public class UIManager : MonoBehaviour
     }
     public bool CancleInteract(int _ticket)
     {
-        if(!Interact.CancleInteract(_ticket)) return false;
+        if(!Interact.CancleRegister(_ticket)) return false;
         UpdateInteractText();
         return true;
     }
@@ -419,7 +492,7 @@ public class UIManager : MonoBehaviour
             yield return null;
             cf = Time.deltaTime * 0.5f;
             GameManager.instance.PlayerScript.HealSta(cf * 100);
-            cf *= RStat[1];
+            cf *= RStat[2];
             Bars[4].fillAmount += cf;
             Bars[5].fillAmount += cf;
             

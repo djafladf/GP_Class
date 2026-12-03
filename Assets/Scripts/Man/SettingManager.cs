@@ -46,6 +46,8 @@ public class SettingManager : MonoBehaviour
             Cursor.lockState = CursorLockMode.Confined; Cursor.visible = false;
         }
         else { Destroy(gameObject); return; }
+        WindowKey = GameManager.instance.CERegist(TogleWindow);
+
         int i = 0, l = Keys.Count; stat = GameManager.GStat;
 
         // Setting Window
@@ -72,7 +74,8 @@ public class SettingManager : MonoBehaviour
             (p.FindAction("Interact"), 0),// 10
             (p.FindAction("Special"), 0),// 11
             (p.FindAction("Scroll"), 0), // 12
-            (ui.FindAction("Cancel"), 0) // 13
+            (ui.FindAction("Cancel"), 0), // 13
+            (ui.FindAction("Select"),0) // 14
             };
         
 
@@ -140,9 +143,12 @@ public class SettingManager : MonoBehaviour
                         InputControlPath.HumanReadableStringOptions.OmitDevice);
     }
 
+    int KeyTicket = -1;
     public void ChangeKey((InputAction,int) ActionSet)
     {
-        GameManager.instance.FloatM.Init($"<color=red>{ActionName[CurKeyChange].text}</color> 입력 중");
+        GameManager.instance.FloatM.Init($"<size=150%><color=red>{ActionName[CurKeyChange].text}</color> 입력 중\n 할당 해제<Sprite name=\"delete\">  취소<Sprite name=\"backspace\"></size>");
+        GameManager.instance.ToggleET(false);
+        KeyTicket = GameManager.instance.CERegist(null);
         OnKeyChange = true;
 
         bool Changed = true;
@@ -153,6 +159,7 @@ public class SettingManager : MonoBehaviour
             .WithControlsHavingToMatchPath("<Keyboard>")
             .WithControlsHavingToMatchPath("<Mouse>")
             .WithExpectedControlType<ButtonControl>()
+            .WithCancelingThrough(Keyboard.current.backspaceKey)
             .OnApplyBinding((op, path)=>
             {
                 nm = PathToHuman(ref path);
@@ -160,12 +167,12 @@ public class SettingManager : MonoBehaviour
                 {
                     Changed = false;
                     GameManager.instance.FloatM.Init(
-                        $"입력된 키 <color=red>{nm}</color>은 현재\n<color=blue>{Binded[path]}</color>에서 사용중 입니다.",
+                        $"입력된 키 <color=#B04A55>{nm}</color>은 현재\n<color=#406A91>{Binded[path]}</color>에서 사용중 입니다.",
                         closingTime: 2f
                         );
                     return;
                 }
-                KeyBinds[CurKeyChange].text = $"<sprite name=\"{nm}\"";
+                KeyBinds[CurKeyChange].text = $"<sprite name=\"{nm}\">";
                 Binded.Remove(action.bindings[bindingIndex].effectivePath);
                 Binded.Add(path, ActionName[CurKeyChange].text);
                 action.ApplyBindingOverride(bindingIndex, path);
@@ -177,6 +184,14 @@ public class SettingManager : MonoBehaviour
                 action.Enable();
                 OnKeyChange = false;
                 if (Changed) { if (CurKeyChange == 10) GameManager.instance.UI.UpdateInteractKey(nm); GameManager.instance.FloatM.Close(-1, true); }
+                GameManager.instance.ToggleET(true); GameManager.instance.CECancle(KeyTicket); KeyTicket = -1;
+            }).OnCancel(op =>
+            {
+                op.Dispose();
+                rebind = null;
+                action.Enable();
+                GameManager.instance.FloatM.Close(-1, true);
+                OnKeyChange = false; GameManager.instance.ToggleET(true); GameManager.instance.CECancle(KeyTicket); KeyTicket = -1;
             })
             .Start();
     }
@@ -218,6 +233,8 @@ public class SettingManager : MonoBehaviour
 
     static LinkedSet<Node> WindowSet = new();  // Root 기본 탑재
     static Dictionary<GameObject, Node> WindowDict = new();
+
+    int WindowKey = -1;
     public void TogleWindow()
     {
         // Cur Root = Manager
@@ -259,7 +276,11 @@ public class SettingManager : MonoBehaviour
     {
         if(WindowDict.TryGetValue(window,out var t)) t.RemoveNode();
     }
-    
+
+    private void OnDestroy()
+    {
+        if (WindowKey != -1) GameManager.instance.CECancle(WindowKey);
+    }
 
     #endregion
 }

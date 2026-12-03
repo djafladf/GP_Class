@@ -18,8 +18,8 @@ public class Tabs : MonoBehaviour
 
     int CurOpen = -1;
 
-    Color One = new Color(0.7f, 0.5f, 0.5f);
-    Color Two = new Color(0.5f, 0.4f, 0.4f);
+    Color One;
+    Color Two;
 
     private void Awake()
     {
@@ -38,6 +38,7 @@ public class Tabs : MonoBehaviour
                 if (ToggleOffEvent.Count <= i) ToggleOffEvent.Add(ToggleOffEvent[i - 1]);
             }
         }
+        One = GameManager.instance.Data.ColorSet[0].List[0]; Two = GameManager.instance.Data.ColorSet[0].List[1];
         CurOpen = -1;
         for (int i = 0; i < MaxTab; i++) PointOff(null, i);
         //gameObject.SetActive(false);

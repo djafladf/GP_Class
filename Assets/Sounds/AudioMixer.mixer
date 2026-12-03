@@ -120,12 +120,18 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: 022fc2377098dc342968e2138f0ec037
+    name: Ambient
   - guid: f31fe6f1a6129ae46b771f42a13b80fd
     name: BGM
   - guid: b324cdfca0cd8f64aad308fab24f69c1
     name: Master
   - guid: 9ec9e2ebe391da14cbc25039a3e3a127
     name: SFX
+  - guid: e9d338224e8c97a46bf5ef4b07a8cfab
+    name: UI
+  - guid: df59e5228d6005648925c5e587f9410c
+    name: Voice
   m_AudioMixerGroupViews:
   - guids:
     - aa088f7d4c9b4b440b16232358d80d15

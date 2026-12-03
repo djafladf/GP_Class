@@ -29,6 +29,8 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public FloatMessage FloatM;
     [HideInInspector] public SettingManager Setting;
 
+    [SerializeField] UnityEngine.EventSystems.EventSystem GameET;
+
     public Action<int> PlayerHealFunc;
 
 
@@ -68,6 +70,16 @@ public class GameManager : MonoBehaviour
         }
         else Destroy(gameObject);
     }
+    public void ToggleET(bool On = true) => GameET.enabled = On;
+
+    ReserveSystem<Action> AcceptEvent = new();
+    public int AERegist(Action t) => AcceptEvent.Register(t);
+    public bool AECancle(int t) => AcceptEvent.CancleRegister(t);
+    public void OnAcceptEvent() => AcceptEvent.Use(1, false)?.Invoke();
+    ReserveSystem<Action> CancleEvent = new();
+    public int CERegist(Action t) => CancleEvent.Register(t);
+    public bool CECancle(int t) => CancleEvent.CancleRegister(t);
+    public void OnCancleEvent() => CancleEvent.Use(1,false)?.Invoke();
 
     public void OnCutScene(bool On = true)
     {       

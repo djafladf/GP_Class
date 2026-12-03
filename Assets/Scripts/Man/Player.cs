@@ -374,11 +374,19 @@ public class Player : MonoBehaviour
 
     public void OnCancel(InputValue value)
     {
-        if (value.isPressed && MoveAble) GameManager.instance.Setting.TogleWindow();
+        if (value.isPressed) GameManager.instance.OnCancleEvent();
     }
 
+    public void OnSelect(InputValue value)
+    {
+        if (value.isPressed) GameManager.instance.OnAcceptEvent();
+    }
+
+
+    int RestKey = -1;
     public void OnRest(Transform trans,FireLit f = null)
     {
+        RestKey = GameManager.instance.CERegist(null);
         if (cFire == null) cFire = f;
         GameManager.instance.Camera.CamSetting(AllowFollow: false);
         anim.SetLayerWeight(1, 0); anim.SetLayerWeight(2, 0);
@@ -386,7 +394,7 @@ public class Player : MonoBehaviour
         GameManager.instance.UI.FadeInOut(t:3);
         anim.SetTrigger("Rest");
     }
-    public void RestEndStart(GameObject v)
+    public void RestEndStart()
     {
         GameManager.instance.Data.Theresia.DisApeear();
         GameManager.instance.UI.FadeInOut(t:3);
@@ -396,6 +404,7 @@ public class Player : MonoBehaviour
 
     public void RestEnd()
     {
+        GameManager.instance.CECancle(RestKey);
         GameManager.instance.OnCutScene();
         GameManager.instance.UI.FadeInOut(1,1);
         GameManager.instance.Camera.ResetSetting();
@@ -406,7 +415,7 @@ public class Player : MonoBehaviour
     }
     public void RestFader() { cFire.RestSetting(); }
 
-    public void Greating() { anim.SetTrigger("Great"); }
+    public void Greating(bool t = true) { anim.SetTrigger("Great"); if (t) cFire.LevelCamSetting(); else cFire.NormalCamSetting(); }
 
     #endregion
 
