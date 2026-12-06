@@ -51,6 +51,12 @@ public class Player : MonoBehaviour
         CurST = GameManager.PStat.RealStat[2];
     }
 
+    public void UpdateState()
+    {
+        MoveSpeed = GameManager.PStat.RealStat[5] * 2;
+        anim.SetFloat("ActionSpeed", GameManager.PStat.RealStat[5]);
+    }
+
     float MoveSpeed = 2f;
     [SerializeField] bool OnCurve = true, Grounded = false, MoveAble = false;
     [SerializeField] LayerMask MoveObstacleMask;
@@ -121,7 +127,7 @@ public class Player : MonoBehaviour
         if (!CanPayCurve(state)) return 0;
         curStateInfo = GameManager.instance.Data.curves[(int)state - 1];
         OnCurve = true; curCurv = state;
-        if (state == CurveState.rattack || state == CurveState.lattack) { trail.On(); VF.Play(); anim.SetInteger("AttackLevel", CurAttackLevel); }
+        if (state == CurveState.rattack || state == CurveState.lattack) { trail.On(); VF.Play();  }
         if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
         GameManager.instance.UI.CharPoint(2, curStateInfo.StUsement);
         CurST -= curStateInfo.StUsement;
@@ -393,9 +399,11 @@ public class Player : MonoBehaviour
         MoveAble = false;
         GameManager.instance.UI.FadeInOut(t:3);
         anim.SetTrigger("Rest");
+        RHolder.gameObject.SetActive(false); LHolder.gameObject.SetActive(false);
     }
     public void RestEndStart()
     {
+        CurHP = GameManager.PStat.RealStat[0]; CurFP = GameManager.PStat.RealStat[1];  CurST = GameManager.PStat.RealStat[2];
         GameManager.instance.Data.Theresia.DisApeear();
         GameManager.instance.UI.FadeInOut(t:3);
         GameManager.instance.UI.ToggleRest(false);
@@ -404,6 +412,8 @@ public class Player : MonoBehaviour
 
     public void RestEnd()
     {
+        cFire = null;
+        RHolder.gameObject.SetActive(true); LHolder.gameObject.SetActive(true);
         GameManager.instance.CECancle(RestKey);
         GameManager.instance.OnCutScene();
         GameManager.instance.UI.FadeInOut(1,1);
@@ -439,6 +449,7 @@ public class Player : MonoBehaviour
             if(suc != 0 && OnRunning)    // 예약 성공 or 즉시 발동
             {
                 if(curCurv != CurveState.rattack) CurAttackLevel = CurWeapon.returnCount(onDouble) - 1;
+                //else if(CurAttackLevel == CurWeapon.returnCount(onDouble))
                 CurAttackLevel = (CurAttackLevel + 1) % CurWeapon.returnCount(onDouble);
             }
         }
@@ -522,7 +533,7 @@ public class Player : MonoBehaviour
     }
 
     #endregion 
-    float CurHP = 10, CurST = 1;
+    public float CurHP = 10, CurST = 1, CurFP = 1;
 
     private void OnTriggerEnter(Collider other)
     {

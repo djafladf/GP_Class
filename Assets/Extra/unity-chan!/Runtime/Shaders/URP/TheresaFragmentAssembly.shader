@@ -606,8 +606,6 @@ Shader "Toon/Theresa Fragment Assembly"{
         
     }
 
-    CustomEditor "UnityEditor.Rendering.Toon.UnityToon3Das2DGUI"
-
 }
 
 

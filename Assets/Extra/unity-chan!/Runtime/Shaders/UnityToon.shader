@@ -1196,7 +1196,16 @@ Shader "Toon/Toon" {
 #ifdef UNIVERSAL_PIPELINE_CORE_INCLUDED
             #include "URP/UniversalToonInput.hlsl"
             #include "URP/UniversalToonHead.hlsl"
+            #define frag ToonOutlineFragment
             #include "URP/UniversalToonOutline.hlsl"
+            #undef frag
+
+            float4 frag(VertexOutput input) : SV_Target
+            {
+                // Discard a zero-width color outline. Keep the transparent depth pass.
+                clip(_Outline_Width != 0.0 || _ZOverDrawMode > 0.99 ? 1.0 : -1.0);
+                return ToonOutlineFragment(input);
+            }
 #endif
             ENDHLSL
         }
@@ -1269,7 +1278,15 @@ Shader "Toon/Toon" {
             #pragma fragment ShadowPassFragment
 
             #include "URP/UniversalToonInput.hlsl"
+            #pragma shader_feature _ _IS_CLIPPING_MODE _IS_CLIPPING_TRANSMODE
+            #pragma shader_feature _ _IS_TRANSCLIPPING_ON
+            #include "ToonAuxiliaryClipping.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/ShadowCasterPass.hlsl"
+            #if defined(TOON_AUXILIARY_CLIPPING)
+                #undef Alpha
+                #undef _BaseMap_ST
+                #undef _ALPHATEST_ON
+            #endif
             ENDHLSL
         }
 
@@ -1307,7 +1324,15 @@ Shader "Toon/Toon" {
 
 
             #include "URP/UniversalToonInput.hlsl"
+            #pragma shader_feature _ _IS_CLIPPING_MODE _IS_CLIPPING_TRANSMODE
+            #pragma shader_feature _ _IS_TRANSCLIPPING_ON
+            #include "ToonAuxiliaryClipping.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthOnlyPass.hlsl"
+            #if defined(TOON_AUXILIARY_CLIPPING)
+                #undef Alpha
+                #undef _BaseMap_ST
+                #undef _ALPHATEST_ON
+            #endif
             ENDHLSL
         }
         // This pass is used when drawing to a _CameraNormalsTexture texture
@@ -1317,7 +1342,7 @@ Shader "Toon/Toon" {
             Tags{"LightMode" = "DepthNormals"}
 
             ZWrite On
-            Cull[_Cull]
+            Cull[_CullMode]
 
             HLSLPROGRAM
             #pragma target 2.0
@@ -1350,7 +1375,15 @@ Shader "Toon/Toon" {
         #endif
 
             #include "URP/UniversalToonInput.hlsl"
+            #pragma shader_feature _ _IS_CLIPPING_MODE _IS_CLIPPING_TRANSMODE
+            #pragma shader_feature _ _IS_TRANSCLIPPING_ON
+            #include "ToonAuxiliaryClipping.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/DepthNormalsPass.hlsl"
+            #if defined(TOON_AUXILIARY_CLIPPING)
+                #undef Alpha
+                #undef _BaseMap_ST
+                #undef _ALPHATEST_ON
+            #endif
 
             ENDHLSL
         }
@@ -1497,5 +1530,4 @@ Shader "Toon/Toon" {
 //ToonCoreEnd
     }
 
-    CustomEditor "UnityEditor.Rendering.Toon.UTS3GUI"
 }

@@ -26,7 +26,7 @@ public class UIManager : MonoBehaviour
 
     private void Start()
     {
-        GameManager.PStat.Money = 10000000;
+        GameManager.PStat.Money = 10000;
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
         
@@ -205,7 +205,7 @@ public class UIManager : MonoBehaviour
             BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
             Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
         }
-
+        GameManager.instance.PlayerScript.UpdateState();
         SetLBT();
     }
     public void DenyLevelUp()
@@ -230,6 +230,7 @@ public class UIManager : MonoBehaviour
 
     public void RevelUpSetting(GameObject n)
     {
+        RestUI.SetActive(false);
         GameManager.instance.PlayerScript.Greating();
         GameManager.instance.Data.Theresia.Greating();
     }
@@ -244,11 +245,12 @@ public class UIManager : MonoBehaviour
         }
         Hex[l].BuildMesh();
     }
-
+    
+    // Init용 or Up 버튼 설정용
     void SetLBT()
     {
         bool canUp = GameManager.PStat.LConst <= GameManager.PStat.Money;
-        for (int i = 0; i < 6; i++){LuButtons[i].SetActive(false);LuButtons[i + 6].SetActive(canUp && GameManager.PStat.Stats[i] < 99);}
+        for (int i = 0; i < 6; i++) { LuButtons[i].SetActive(false); LuButtons[i + 6].SetActive(canUp && GameManager.PStat.Stats[i] < 99); }
     }
     void WpSet(bool IsR, bool apply)
     {
@@ -274,7 +276,7 @@ public class UIManager : MonoBehaviour
             indt++;
         }
     }
-    void ArSet() { }
+    void ArmSet() { }
 
     public void UpdateStat(int j, bool apply = false)
     {
@@ -312,12 +314,13 @@ public class UIManager : MonoBehaviour
     {
         int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1; int dr = MathUtil.Sign(ids);
         AfStat.Stats[id1] = Mathf.Clamp(AfStat.Stats[id1] + dr, GameManager.PStat.Stats[id1], 99);
-        if (AfStat.Stats[id1] == 99) LuButtons[6 + id1].SetActive(false);
-        if (AfStat.Stats[id1] == 98 && dr == -1) LuButtons[6 + id1].SetActive(true);
         StatTexts[id2].text = $"{AfStat.Stats[id1]}";
         int cgs = AfStat.Stats[id1] - GameManager.PStat.Stats[id1];
+
+        // First Plus
         if (cgs == 1) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[1]; LuButtons[id1].SetActive(true); }
         else if (cgs == -1) StatTexts[id2].color = GameManager.instance.Data.ProgressColor[2];
+        // Plus -> Minus
         else if (cgs == 0) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[0]; LuButtons[id1].SetActive(false); }
         StatPins[id1].localPosition = Hex[1].UpdateVert(id1, AfStat.Stats[id1]+1);
         Hex[1].BuildMesh();
@@ -342,7 +345,9 @@ public class UIManager : MonoBehaviour
             if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
             AfterTexts[18].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[2]; AfterTexts[19].color = GameManager.instance.Data.ProgressColor[1];
         }
-        SetLBT();
+        bool canUp = AfStat.LConst <= AfStat.Money;
+        if (!canUp) { for (int i = 6; i < 12; i++) if (LuButtons[i].activeSelf) LuButtons[i].SetActive(false); }
+        else for (int i = 6; i < 12; i++) if (!LuButtons[i].activeSelf) LuButtons[i].SetActive(true);
         foreach (var j in GameManager.PStat.Affect[id1]) UpdateStat(j);
     }
 
@@ -490,7 +495,7 @@ public class UIManager : MonoBehaviour
         while (Bars[4].fillAmount < 1)
         {
             yield return null;
-            cf = Time.deltaTime * 0.5f;
+            cf = Time.deltaTime * 0.5f * GameManager.PStat.RealStat[5];
             GameManager.instance.PlayerScript.HealSta(cf * 100);
             cf *= RStat[2];
             Bars[4].fillAmount += cf;

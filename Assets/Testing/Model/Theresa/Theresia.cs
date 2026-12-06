@@ -18,6 +18,12 @@ public class Theresia : MonoBehaviour
         mTrans.gameObject.SetActive(false);
     }
 
+    public void ToggleRestUI(int l)
+    {
+        if (l == 0) GameManager.instance.UI.ToggleRest(false);
+        else GameManager.instance.UI.ToggleRest(true);
+    }
+
     public void OnLevelUp()
     {
         GameManager.instance.UI.LevelUpSetting();

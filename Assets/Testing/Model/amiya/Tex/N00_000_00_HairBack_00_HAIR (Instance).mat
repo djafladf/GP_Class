@@ -8,15 +8,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: N00_000_00_HairBack_00_HAIR (Instance)
-  m_Shader: {fileID: 4800000, guid: e8ef0386b663b69429de5c4fe9e8bf50, type: 3}
+  m_Shader: {fileID: 4800000, guid: 9fa6b7f19c3d30d4b9705a2b7fbdae45, type: 3}
   m_Parent: {fileID: 2100000, guid: 0d120121c8e3b044395f4903783db2db, type: 2}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords: []
+  m_ValidKeywords:
+  - _EMISSIVE_SIMPLE
+  - _OUTLINE_NML
   m_InvalidKeywords:
   - _EMISSION
-  - _EMISSIVE_SIMPLE
   - _NORMALMAP
-  - _OUTLINE_NML
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0

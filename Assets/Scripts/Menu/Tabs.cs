@@ -15,6 +15,7 @@ public class Tabs : MonoBehaviour
     [SerializeField] List<UnityEvent<GameObject>> ToggleOnEvent = new();
     [SerializeField] List<UnityEvent<GameObject>> ToggleOffEvent = new();
     [SerializeField] int MaxTab;
+    [SerializeField] bool ToggleType = true;
 
     int CurOpen = -1;
 
@@ -52,7 +53,9 @@ public class Tabs : MonoBehaviour
             TabImages[2 * CurOpen].raycastTarget = true; TabImages[2 * CurOpen].color = Color.gray; TabImages[2 * CurOpen + 1].color = Two; 
             TabText[CurOpen].color = Two;
         }
+        
         CurOpen = ind;
+        if (ToggleType) TabImages[2 * CurOpen].raycastTarget = false;
         if (TargetObjects[ind] != null)
         {
             //TargetObjects[ind].SetActive(true);
@@ -62,7 +65,7 @@ public class Tabs : MonoBehaviour
     int Ons = -1;
     public void PointOn(PointerEventData dt,int ind)
     {
-        if (ind == CurOpen) return;
+        if (ToggleType && ind == CurOpen) return;
         Ons = ind;
         if (Selector != null) { Selector.position = TabImages[2 * ind].transform.position; Selector.gameObject.SetActive(true); }
         TabImages[2 * ind].color = Color.white; TabImages[2 * ind + 1].color = One; 
@@ -71,7 +74,7 @@ public class Tabs : MonoBehaviour
 
     public void PointOff(PointerEventData dt,int ind)
     {
-       if (ind == CurOpen) return;
+       if (ToggleType && ind == CurOpen) return;
        TabImages[2 * ind].color = Color.gray; TabImages[2 * ind + 1].color = Two;
        if (TabText[ind] != null) TabText[ind].color = Two;
     }
@@ -79,7 +82,7 @@ public class Tabs : MonoBehaviour
     {
         Selector.gameObject.SetActive(false);
         int t = CurOpen; CurOpen = -1; Ons = -1;
-        if (t != -1) PointOff(null, t);
+        if (t != -1) { PointOff(null, t); TabImages[t * 2].raycastTarget = true; }
         if (Ons != -1) PointOff(null, Ons);
         
         //GameManager.instance.FloatM.Close(-1, true);

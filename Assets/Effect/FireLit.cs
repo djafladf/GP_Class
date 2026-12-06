@@ -79,7 +79,6 @@ public class FireLit : InteractThing
         GameManager.instance.UI.FadeInOut(1, 3);
         GameManager.instance.Player.position = Places[0].position;
         GameManager.instance.Player.forward = PLook;
-        Invoke("LastSetting", 3);
         NormalCamSetting();
     }
 
@@ -94,12 +93,6 @@ public class FireLit : InteractThing
         GameManager.instance.Camera.CamSetting(0, 5,true);
         GameManager.instance.Camera.ForceCameraMove(Places[3].position - transform.position);
     }
-
-    void LastSetting()
-    {
-        GameManager.instance.UI.ToggleRest(true);
-    }
-
 
     // 나중에 MapManager같은거 나오면 거따가 넣어야될거같은디?
     public override void IFunc(System.Object var)

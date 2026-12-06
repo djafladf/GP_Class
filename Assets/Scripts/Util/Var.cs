@@ -79,7 +79,7 @@ public class PlayerStatus
 
     public float HP() => 300f + 20f * F(0);
     public float FP() => 20f + 4 * F(4);
-    public float Stamina() => 40 + 2f * (0.7f * F(1) + 0.3f * F(0));
+    public float Stamina() => 40 + 2.5f * (0.7f * F(1) + 0.3f * F(0));
     public float Weight() => 50f + F(0) * 0.7f + F(1) * 0.3f;
     public float Poise() => 10f + 0.65f * F(2);
     public float Speed() { var t = F(3); return 1f + 0.25f * Mathf.Clamp01((t-10) / 39.8f); }
