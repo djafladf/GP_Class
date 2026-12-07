@@ -5,8 +5,8 @@ using UnityEngine.Rendering;
 internal static class ToonBaseAlphaCutout
 {
     private const string MenuPath = "Assets/Toon/Use Base Map Alpha as Opaque Cutout";
+    //private const string ShaderName = "Toon/Unity Toon Fragment Assembly";
     private const string ShaderName = "Toon/Toon";
-
     [MenuItem(MenuPath, true)]
     private static bool CanApply()
     {

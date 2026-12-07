@@ -1,11 +1,12 @@
+using UnityEditor.PackageManager;
 using UnityEngine;
 
 public class Theresia : MonoBehaviour
 {
     [SerializeField] GameObject SoulObj;
     FragmentAssembly FA;
-    Animator anim;
-    Transform mTrans;
+    [SerializeField]Animator anim;
+    [SerializeField]Transform mTrans;
 
     private void Awake()
     {
@@ -41,22 +42,28 @@ public class Theresia : MonoBehaviour
 
     public void Appear(Transform Pos = null, Vector3 Rot = default)
     {
-        
-        if (Pos != null)
+        try
         {
-            mTrans.position = Pos.position;
-            mTrans.forward = Rot;
-        }
-        if (!mTrans.gameObject.activeSelf) mTrans.gameObject.SetActive(true);
-        else FA.Begin(true);
+            if (Pos != null)
+            {
+                mTrans.position = Pos.position;
+                mTrans.forward = Rot;
+            }
+            if (!mTrans.gameObject.activeSelf) mTrans.gameObject.SetActive(true);
+            else FA.Begin(true);
 
-        var state = anim.GetCurrentAnimatorStateInfo(0);
-        if (state.IsName("Disappear"))
-        {
-            float p = Mathf.Clamp01(state.normalizedTime);
-            anim.Play("Appear", 0, 1f - p);
+            var state = anim.GetCurrentAnimatorStateInfo(0);
+            if (state.IsName("Disappear"))
+            {
+                float p = Mathf.Clamp01(state.normalizedTime);
+                anim.Play("Appear", 0, 1f - p);
+            }
+            else anim.SetTrigger("Appear");
         }
-        else anim.SetTrigger("Appear");
+        catch(System.Exception e)
+        {
+            print(e);
+        }
     }
 
     public void DisApeear()
