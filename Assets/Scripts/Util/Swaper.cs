@@ -10,8 +10,17 @@ public class Swaper : MonoBehaviour
     [SerializeField] List<Image> WeaponIms;
     [SerializeField] int SlideCount = 0;
     bool IsRightNow = false;
-    WaitForSeconds SlideWait = new WaitForSeconds(0.001f);
     List<int> CurOrder = new List<int>(new int[]{0, 1, 2, 3, 4});
+
+
+    Vector2[] SlotPos;
+    Vector2[] SlotSize;
+
+    private void Awake()
+    {
+        SlotPos = new Vector2[5]; for (int i = 0; i < 5; i++) SlotPos[i] = WeaponBacks[i].localPosition;
+        SlotSize = new Vector2[2] { WeaponBacks[0].sizeDelta, WeaponBacks[2].sizeDelta };
+    }
 
     public void AddImage(Sprite sp)
     {
@@ -21,52 +30,38 @@ public class Swaper : MonoBehaviour
     }
     public void SlideWeapon(bool IsUp)
     {
-        if (SlideCount != 0 && IsUp != IsRightNow) { SlideCount = 0; }
-        SlideCount++; IsRightNow = IsUp;
-        if (SliderCor == null) SliderCor = StartCoroutine(Slider());
+        SlideCount += IsUp ? 1 : -1;
+        if (SliderCor == null && SlideCount != 0) SliderCor = StartCoroutine(Slider());
     }
+
+    int Head = 0;
+    int At(int index) => (Head + index) % 5;
+    float t = 0;
 
     Coroutine SliderCor;
     IEnumerator Slider()
     {
-        int cnt;
-        while (SlideCount > 0)
+        IsRightNow = SlideCount > 0;
+        int m, mn;
+        int s, e, dir;
+        (s, e,dir) = IsRightNow ? (0,4,1) : (1,5,-1);
+        while (SlideCount != 0)
         {
-            if (IsRightNow)
+            t = 0;
+            (m, mn) = IsRightNow ? (At(1),At(2)) : (At(3),At(2));
+            while(t < 1)
             {
-                //WeaponIms[CurOrder[0]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd - 2 + WeaponIm.Count*2) % WeaponIm.Count];
-                cnt = CurOrder[4]; CurOrder.RemoveAt(4);
-                for (int i = 0; i < 20; i++)
-                {
-                    if (i == 10) WeaponBacks[CurOrder[1]].SetAsLastSibling();
-                    WeaponBacks[CurOrder[1]].sizeDelta = new Vector2(100 + i, 100 + i);
-                    WeaponBacks[CurOrder[2]].sizeDelta = new Vector2(120 - i, 120 - i);
-                    for (int l = 0; l < 4; l++) WeaponBacks[CurOrder[l]].anchoredPosition += new Vector2(5, 0);
-                    yield return SlideWait;
-                }
-                CurOrder.Insert(0, cnt); WeaponBacks[cnt].localPosition = new Vector2(-200, 0);
-                GameManager.instance.PlayerScript.ChangeWeapon(-1);
+                t += 0.05f;
+                if (t == 0.5f) WeaponBacks[CurOrder[1]].SetAsLastSibling();
+                WeaponBacks[m].sizeDelta = Vector2.Lerp(SlotSize[0], SlotSize[1], t);
+                WeaponBacks[mn].sizeDelta = Vector2.Lerp(SlotSize[1], SlotSize[0], t);
+                for (int l = s; l < e; l++) WeaponBacks[At(l)].localPosition = Vector2.Lerp(SlotPos[l], SlotPos[l + dir], t);
+                yield return null;
             }
-            else
-            {
-                //WeaponIms[CurOrder[4]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd + 2) % WeaponIm.Count];
-                cnt = CurOrder[0]; CurOrder.RemoveAt(0);
-                for (int i = 0; i < 20; i++)
-                {
-                    if (i == 10) WeaponBacks[CurOrder[2]].SetAsLastSibling();
-                    WeaponBacks[CurOrder[2]].sizeDelta = new Vector2(100 + i, 100 + i);
-                    WeaponBacks[CurOrder[1]].sizeDelta = new Vector2(120 - i, 120 - i);
-                    for (int l = 0; l < 4; l++) WeaponBacks[CurOrder[l]].anchoredPosition += new Vector2(-5, 0);
-
-                    yield return SlideWait;
-                }
-                CurOrder.Add(cnt); WeaponBacks[cnt].localPosition = new Vector2(200, 0);
-                GameManager.instance.PlayerScript.ChangeWeapon(1);
-            }
-
-            SlideCount--;
+            Head = (Head + (IsRightNow ? 4 : 1)) % 5;
+            SlideCount -=dir;
         }
-        GameManager.instance.PlayerScript.ChangeWeaponEnd();
+        //GameManager.instance.PlayerScript.ChangeWeaponEnd();
         SliderCor = null;
     }
 }

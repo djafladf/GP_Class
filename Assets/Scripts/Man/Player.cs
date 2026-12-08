@@ -434,9 +434,9 @@ public class Player : MonoBehaviour
     #endregion
     #endregion
     #region Weapon
-    //bool CatchScroll = true;
-    //bool CurRight = true;
-    //bool _OnChangeWeapon = false;
+    bool CatchScroll = true;
+    bool CurRight = true;
+    bool _OnChangeWeapon = false;
     int wi = 0;
     List<GameObject> RWeapon = new();
     List<GameObject> LWeapoon = new();
@@ -449,27 +449,22 @@ public class Player : MonoBehaviour
         //CurWeaponInd = (CurWeaponInd + dr + Weapons.Count) % Weapons.Count;
         //Weapons[CurWeaponInd].gameObject.SetActive(true);
     }
-    //void OnScroll(InputValue value)
-    //{
-    //    if (CatchScroll && !_onFire && MoveAble)
-    //    {
-    //        _OnChangeWeapon = true;
-    //        anim.SetBool("OnFire", false);
-    //        var scrollV = value.Get<float>();
-    //        if (scrollV > 0) CurRight = true;
-    //        else if(scrollV < 0) CurRight = false;
-    //        GameManager.instance.UI.SlideWeapon(CurRight);
-    //        CatchScroll = false;
-    //        Invoke("ChangeScroll",0.1f);
-    //    }
-    //}
+    void OnScroll(InputValue value)
+    {
+        if (!CatchScroll) return;
+        var scrollV = value.Get<float>();
+        if (scrollV == 0) return;
+        GameManager.instance.UI.swp.SlideWeapon(scrollV > 0);
+        CatchScroll = false;
+        Invoke("ChangeScroll", 0.1f);
+    }
     public void ChangeWeaponEnd()
     {
         // _OnChangeWeapon = false;
     }
     void ChangeScroll()
     {
-        // CatchScroll = true;
+        CatchScroll = true;
     }
 
     bool onDouble = false;

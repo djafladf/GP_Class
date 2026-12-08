@@ -45,6 +45,7 @@ public class UIManager : MonoBehaviour
     // 여기는 예전에 만들던거에서 가져온 슬라이더 시스템인대 수정해서 나중에 적용할꺼임
     [Header("Weapon Settings")]
     [SerializeField] public Swaper swp;
+
     #endregion
     #region direct
     [Header("ETC")]
