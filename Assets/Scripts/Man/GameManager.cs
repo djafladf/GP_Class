@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     // Managers
     [HideInInspector] public Transform Player;
     [HideInInspector] public Player PlayerScript;
-    [HideInInspector] public BulletManager bullet;
+    //[HideInInspector] public BulletManager bullet;
     [HideInInspector] public UIManager UI;
     [HideInInspector] public DataManager Data;
     [HideInInspector] public AudioManager Audio;

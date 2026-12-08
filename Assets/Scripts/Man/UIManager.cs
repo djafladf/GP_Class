@@ -15,15 +15,12 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] GameObject PlayUI;
     [SerializeField] GameObject RestUI;
-
-    [HideInInspector] public int CurScore = 0;
     private void Awake()
     {
         GameManager.instance.UI = this;
         InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
-        RWeapon.Add(GameManager.instance.Data.Weapon[0]);
+        RWeapon.AddRange(GameManager.instance.Data.Weapons);
     }
-
     private void Start()
     {
         GameManager.PStat.Money = 10000;
@@ -39,88 +36,41 @@ public class UIManager : MonoBehaviour
         }
         StatUi.SetActive(false);
     }
-
     #region Weapon
-    [Header("Weapon Settings")]
+    
 
     [HideInInspector] public List<ItemInfo<Weapon>> RWeapon = new();
     [HideInInspector] public List<ItemInfo<Weapon>> LWeapon = new();
 
-    #region slider
     // 여기는 예전에 만들던거에서 가져온 슬라이더 시스템인대 수정해서 나중에 적용할꺼임
-    public List<Sprite> WeaponIm;
-    [SerializeField] RectTransform WeaponSet;
-    [SerializeField] List<RectTransform> WeaponBacks;
-    [SerializeField] List<Image> WeaponIms;
-    [SerializeField] int SlideCount = 0;
-    bool IsRightNow = false;
-    WaitForSeconds SlideWait = new WaitForSeconds(0.001f);
-
-    [SerializeField] List<int> CurOrder = new List<int>(new int[]{ 0, 1, 2, 3, 4 });
-
-
-    public void AddWeaponImage(Sprite sp)
-    {
-        WeaponIm.Add(sp); if (WeaponIm.Count == 1) WeaponIms[CurOrder[2]].sprite = WeaponIm[0];
-        //WeaponIms[CurOrder[1]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd - 1 + WeaponIm.Count) % WeaponIm.Count];
-        //WeaponIms[CurOrder[3]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd + 1) % WeaponIm.Count];
-    }
-    public void SlideWeapon(bool IsUp)
-    {
-        if (SlideCount != 0 && IsUp != IsRightNow) { SlideCount = 0; }
-        SlideCount++; IsRightNow = IsUp;
-        if (SliderCor == null) SliderCor = StartCoroutine(Slider());
-    }
-
-    Coroutine SliderCor;
-    IEnumerator Slider()
-    {
-        int cnt;
-        while (SlideCount>0)
-        {
-            if (IsRightNow)
-            {
-                //WeaponIms[CurOrder[0]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd - 2 + WeaponIm.Count*2) % WeaponIm.Count];
-                cnt = CurOrder[4]; CurOrder.RemoveAt(4);
-                for (int i = 0; i < 20; i++)
-                {
-                    if (i == 10) WeaponBacks[CurOrder[1]].SetAsLastSibling();
-                    WeaponBacks[CurOrder[1]].sizeDelta = new Vector2(100 + i, 100 + i);
-                    WeaponBacks[CurOrder[2]].sizeDelta = new Vector2(120 - i, 120 - i);
-                    for (int l = 0; l < 4; l++) WeaponBacks[CurOrder[l]].anchoredPosition += new Vector2(5, 0);
-                    yield return SlideWait;
-                }
-                CurOrder.Insert(0, cnt); WeaponBacks[cnt].localPosition = new Vector2(-200, 0);
-                GameManager.instance.PlayerScript.ChangeWeapon(-1);
-            }
-            else
-            {
-                //WeaponIms[CurOrder[4]].sprite = WeaponIm[(GameManager.instance.PlayerScript.CurWeaponInd + 2) % WeaponIm.Count];
-                cnt = CurOrder[0]; CurOrder.RemoveAt(0);
-                for (int i = 0; i < 20; i++)
-                {
-                    if (i == 10) WeaponBacks[CurOrder[2]].SetAsLastSibling();
-                    WeaponBacks[CurOrder[2]].sizeDelta = new Vector2(100 + i, 100 + i);
-                    WeaponBacks[CurOrder[1]].sizeDelta = new Vector2(120 - i, 120 - i);
-                    for (int l = 0; l < 4; l++) WeaponBacks[CurOrder[l]].anchoredPosition += new Vector2(-5, 0);
-
-                    yield return SlideWait;
-                }
-                CurOrder.Add(cnt); WeaponBacks[cnt].localPosition = new Vector2(200, 0);
-                GameManager.instance.PlayerScript.ChangeWeapon(1);
-            }
-
-            SlideCount--;
-        }
-        GameManager.instance.PlayerScript.ChangeWeaponEnd();
-        SliderCor = null;
-    }
+    [Header("Weapon Settings")]
+    [SerializeField] public Swaper swp;
     #endregion
-    #endregion
-    #region ETC
+    #region direct
     [Header("ETC")]
     [SerializeField] GameObject Fader;
     [SerializeField] Material FaderMat;
+    [SerializeField] List<Texture2D> BlackTexs;
+    [SerializeField] Material BlackMat;
+    [SerializeField] GameObject BlackImage;
+    public void ShowBlackImage(int i, float AutoEnd = 7)
+    {
+        BlackImage.gameObject.SetActive(true);
+        BlackMat.SetFloat("_Start", Time.time);
+        BlackMat.SetFloat("_Fadeout", AutoEnd);
+        BlackMat.SetTexture("_Tex", BlackTexs[i]);
+    }
+    public void OffBlackImage()
+    {
+        BlackImage.gameObject.SetActive(false);
+    }
+
+    public void ShowAscending(string text, float time, Action act = null)
+    {
+        AscendingOption.Setting(time, text: text, AfterAction: act);
+        Ascending.gameObject.SetActive(true);
+    }
+    
     public void FadeInOut(int isin = 0,int t = 2)
     {
         FaderMat.SetFloat("_Start",Time.time);
@@ -146,7 +96,8 @@ public class UIManager : MonoBehaviour
         else { GameManager.instance.CECancle(RestKey); RestKey = -1; }
         RestUI.SetActive(OnOff);
     }
-
+    #endregion
+    #region Level
     [Header("About Level Up")]
     [SerializeField] GameObject StatUi;
     [SerializeField] GameObject LuUi;
@@ -350,22 +301,7 @@ public class UIManager : MonoBehaviour
         else for (int i = 6; i < 12; i++) if (!LuButtons[i].activeSelf) LuButtons[i].SetActive(true);
         foreach (var j in GameManager.PStat.Affect[id1]) UpdateStat(j);
     }
-
-    [SerializeField] List<Texture2D> BlackTexs;
-    [SerializeField] Material BlackMat;
-    [SerializeField] GameObject BlackImage;
-    public void ShowBlackImage(int i,float AutoEnd = 7)
-    {
-        BlackImage.gameObject.SetActive(true);
-        BlackMat.SetFloat("_Start", Time.time);
-        BlackMat.SetFloat("_Fadeout", AutoEnd);
-        BlackMat.SetTexture("_Tex", BlackTexs[i]);
-    }
-    public void OffBlackImage()
-    {
-        BlackImage.gameObject.SetActive(false);
-    }
-
+    #endregion
     #region Combo
     [SerializeField] TMP_Text[] ComboTex;
     [SerializeField] GameObject[] ComboObjs;
@@ -414,7 +350,6 @@ public class UIManager : MonoBehaviour
         ComboCor = null;
     }
     #endregion
-
     #region Interact
     ReserveSystem<(Action<System.Object>, String)> Interact = new();
 
@@ -452,12 +387,6 @@ public class UIManager : MonoBehaviour
         InteractText.text = $"<sprite name={InteractKey}> {data.Item2}";
     }
     #endregion
-    public void ShowAscending(string text, float time, Action act = null)
-    {
-        AscendingOption.Setting(time,text: text, AfterAction: act);
-        Ascending.gameObject.SetActive(true);
-    }
-
     #region BarStat
     [SerializeField] List<Image> BarBack;
     [SerializeField] List<Image> Bars; // 0,1 : HP.  2,3 : FP. 4,5 : Sta
@@ -516,6 +445,5 @@ public class UIManager : MonoBehaviour
         if (BarCols[type] == null) BarCols[type] = StartCoroutine(BarSet(type));
         if (type == 2 && StaFill != null) { StopCoroutine(StaFill); StaFill = null; }
     }
-    #endregion
     #endregion
 }

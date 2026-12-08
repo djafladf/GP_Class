@@ -4,10 +4,16 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Game/Weapon")]
 public class Weapon : Item, ISerializationCallbackReceiver
 {
+    public bool AllowTH = true;
+    
+    public List<CurveState> CanFrom;
+    public Vector3 InitRot;
+
     /// Clip Info
     // 점프는 현재 버그로 인해 잠시 보류
     public List<AttackClip> One;
     public List<AttackClip> Two;
+    public int[] RepeatLevel = { 0, 0 };
     public AttackClip OneDash;
     public AttackClip TwoDash;
     public AttackClip OneRoll;
@@ -49,6 +55,22 @@ public class Weapon : Item, ISerializationCallbackReceiver
         }
 
         return PD;
+    }
+
+    public AnimationClip GetNextClip(CurveState c, ref int Level, bool TH = false, bool ds = false)
+    {
+        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? Two.Count : One.Count)) Level = TH ? RepeatLevel[1] : RepeatLevel[0]; }
+        if (c == CurveState.roll) return TH ? TwoRoll.Clip : OneRoll.Clip;
+        else if (ds) return TH ? TwoDash.Clip : OneDash.Clip;
+        return TH ? Two[Level].Clip : One[Level].Clip;
+    }
+
+    public float GetStUse(CurveState c, int Level = 0, bool TH = false, bool ds = false)
+    {
+        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? Two.Count : One.Count)) Level = TH ? RepeatLevel[1] : RepeatLevel[0]; }
+        if (c == CurveState.roll) return TH ? TwoRoll.StUsement : OneRoll.StUsement;
+        else if (ds) return TH ? TwoDash.StUsement : OneDash.StUsement;
+        return TH ? Two[Level].StUsement : One[Level].StUsement;
     }
 
     public void OnBeforeSerialize() { }

@@ -15,8 +15,11 @@ MonoBehaviour:
   Name: "\uBAB0\uB77C"
   MaxCount: 1
   Describe: "\uBAB0\uB77C\uC789"
-  Obj: {fileID: 4053052812375458578, guid: 2fa50fe11cc9e6c4e903ef5706a64d61, type: 3}
-  Im: {fileID: -3980545163719025125, guid: 259018b47ed665f499de5120ed802a78, type: 3}
+  Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}
+  Im: {fileID: 21300000, guid: c7ed7bca11d30854f9db1180b65ec0b8, type: 3}
+  AllowTH: 0
+  CanFrom: 04000000
+  InitRot: {x: 0, y: -260, z: 160}
   One:
   - StUsement: 30
     StaggerRatio: 1
@@ -27,91 +30,59 @@ MonoBehaviour:
       - 1
       EType: 
       ERatio: []
-  Two:
-  - StUsement: 40
-    StaggerRatio: 1.1
-    Clip: {fileID: 7400000, guid: 44743c924dc1df840bacb7c913a75e6b, type: 2}
-    DType:
-      PType: 01000000
-      PRatio:
-      - 1.1
-      EType: 
-      ERatio: []
-  - StUsement: 40
-    StaggerRatio: 1.1
-    Clip: {fileID: 7400000, guid: 0301c4ff72f8ce142884b40dbda8dd52, type: 2}
-    DType:
-      PType: 01000000
-      PRatio:
-      - 1.1
-      EType: 
-      ERatio: []
-  - StUsement: 50
-    StaggerRatio: 1.2
-    Clip: {fileID: 7400000, guid: 55ec1cde657d7c04399388ac108df405, type: 2}
-    DType:
-      PType: 01000000
-      PRatio:
-      - 1.2
-      EType: 
-      ERatio: []
+  Two: []
+  RepeatLevel: 0100000000000000
   OneDash:
-    StUsement: 70
-    StaggerRatio: 1.4
-    Clip: {fileID: 7400000, guid: bb15c617976fee9438f51360b595ecd0, type: 2}
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
     DType:
-      PType: 01000000
-      PRatio:
-      - 1.3
+      PType: 
+      PRatio: []
       EType: 
       ERatio: []
   TwoDash:
-    StUsement: 70
-    StaggerRatio: 1.4
-    Clip: {fileID: 7400000, guid: 2bba67f8e51ace2419228f6382cf086c, type: 2}
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
     DType:
-      PType: 01000000
-      PRatio:
-      - 1.4
+      PType: 
+      PRatio: []
       EType: 
       ERatio: []
   OneRoll:
-    StUsement: 40
-    StaggerRatio: 1.1
-    Clip: {fileID: 7400000, guid: 4855169de5ac5e046859fb66085adb76, type: 2}
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
     DType:
-      PType: 03000000
-      PRatio:
-      - 1.1
+      PType: 
+      PRatio: []
       EType: 
       ERatio: []
   TwoRoll:
-    StUsement: 60
-    StaggerRatio: 1.3
-    Clip: {fileID: 7400000, guid: e0343f54e7d89a74caeb2e7c0c742945, type: 2}
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
     DType:
-      PType: 02000000
-      PRatio:
-      - 1.3
+      PType: 
+      PRatio: []
       EType: 
       ERatio: []
-  PType: 0100000003000000
+  PType: 00000000
   PDamage:
   - 110
-  - 110
   PConst:
-  - 0.35
   - 0.35
   EType: 
   EDamage: []
   EConst: []
   RequireStat:
-  - 10
   - 0
+  - 10
   Reduce:
   - 0.1
   - 0.3
   Stagger: 1
   LConst:
-  - 0.05
   - 0
+  - 0.05

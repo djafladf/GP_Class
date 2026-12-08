@@ -22,7 +22,7 @@ public class PlayerStatus
     public PlayerStatus()
     {
         lv = 1; Money = 0;
-        Stats = new int[6] { 10, 10, 10, 10, 10, 10 };
+        Stats = new int[6] { 10, 99, 10, 10, 10, 10 };
         RealStat = new float[11]; UpdateStat();
         Affect = new List<List<int>>()
         {
@@ -155,7 +155,7 @@ public class SettingStatus
 [System.Serializable]
 public class AnimCurve : ISerializationCallbackReceiver
 {
-    public string name;
+    public CurveState name;
     public string trigger;
     public float StUsement;
     [System.NonSerialized] public HashSet<CurveState> ComboAble;
@@ -173,6 +173,7 @@ public class AnimCurve : ISerializationCallbackReceiver
 public enum CurveState
 {
     none,
+    dash,
     roll,
     jump,
     rattack,
@@ -218,12 +219,21 @@ public class AttackClip
     public DamageType DType;
 }
 [System.Serializable]
-public class ItemInfo<T>
+public class ItemInfo<T> where T : Item
 {
     public string Name;
     public T Asset;
-    [HideInInspector] public int ID;
+    [HideInInspector] public GameObject obj; // obj를 GameId로 쓸 거임
+    [HideInInspector] public int ItemID; // DB에서 분류용
     [HideInInspector] public int lv;
+    [HideInInspector] public Vector2Int InventAt;
+    [HideInInspector] public ItemEffect effect;
+
+    public ItemInfo<T> Clone() => (ItemInfo<T>) MemberwiseClone();
+    //public static bool operator !=(ItemInfo<T> a, ItemInfo<T> b) => !a.Equals(b);
+    //public static bool operator ==(ItemInfo<T> a, ItemInfo<T> b) => a.Equals(b);
+    //public override bool Equals(object ot)=> ot is ItemInfo<T> other && obj == other.obj;
+    //public override int GetHashCode() => obj.GetHashCode();
 }
 
 

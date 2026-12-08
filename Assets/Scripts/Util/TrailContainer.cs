@@ -5,11 +5,13 @@ using UnityEngine;
 public class TrailContainer : MonoBehaviour
 {
     [SerializeField] GameObject InstObj;
+    public Transform B, T;
     List<Trailer> Trails = new();
     int PN = 3;
 
     Queue<int> UnUse = new();
     Queue<int> OnUse = new();
+
 
     private void Awake()
     {
@@ -21,9 +23,16 @@ public class TrailContainer : MonoBehaviour
         }
         for(int i = 0; i < PN; i++)
         {
-            Trails[i].id = i; Trails[i].UseEnd = UseEnd;
+            Trails[i].id = i; Trails[i].UseEnd = UseEnd; Trails[i].Conta = this;
         }
     }
+
+    public void Regis(Transform a, Transform b)
+    {
+        if (a == B || b == T) return;
+        (B, T) = (a, b);
+    }
+
     public void UseEnd(int i)
     {
         UnUse.Enqueue(i);

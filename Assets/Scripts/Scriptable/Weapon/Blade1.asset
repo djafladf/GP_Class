@@ -15,8 +15,11 @@ MonoBehaviour:
   Name: "\uBAB0\uB77C"
   MaxCount: 1
   Describe: "\uBAB0\uB77C\uC789"
-  Obj: {fileID: 919132149155446097, guid: 2e97b432aedcdf64a8142527695f9c00, type: 3}
-  Im: {fileID: -3980545163719025125, guid: 259018b47ed665f499de5120ed802a78, type: 3}
+  Obj: {fileID: 4543811772592312252, guid: 685843df82512d04b9aad51ddfde2ee2, type: 3}
+  Im: {fileID: 21300000, guid: ccabe2935e5e8404fa0bc46239b7ace0, type: 3}
+  AllowTH: 1
+  CanFrom: 020000000400000005000000
+  InitRot: {x: 20, y: -160, z: 90}
   One:
   - StUsement: 30
     StaggerRatio: 1
@@ -82,6 +85,7 @@ MonoBehaviour:
       - 1.2
       EType: 
       ERatio: []
+  RepeatLevel: 0000000000000000
   OneDash:
     StUsement: 70
     StaggerRatio: 1.4

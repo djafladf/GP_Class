@@ -1,9 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
+using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public struct TrailPoint
 {
@@ -19,9 +17,9 @@ public struct TrailPoint
 }
 public class Trailer : MonoBehaviour
 {
+    public TrailContainer Conta;
     public int id;
     public System.Action<int> UseEnd;
-    [SerializeField] Transform B, T;
     [SerializeField] float LifeTime = 0.2f,rLife;
     [SerializeField] float MinDistance = 0.005f;
     MeshRenderer mesh;
@@ -65,7 +63,7 @@ public class Trailer : MonoBehaviour
         {
             now = Time.time;
 
-            b = B.position; t = T.position;
+            b = Conta.B.position; t = Conta.T.position;
             if (points.Count == 0) { lst = new TrailPoint(b, t, now); points.Enqueue(lst); }
             else
             {

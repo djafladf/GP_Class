@@ -76,6 +76,21 @@ public class LinkedSet<T>
         if (value.First == null) { var = default; return false; }
         var = value.Last.Value; return true;
     }
+    public bool Swap(T a, T b)
+    {
+        if (!Nodes.TryGetValue(a, out var na) ||!Nodes.TryGetValue(b, out var nb) ||na == nb) return false;
+
+        (na.Value, nb.Value) = (nb.Value, na.Value); (Nodes[a], Nodes[b]) = (Nodes[b], Nodes[a]);
+        return true;
+    }
+
+    public bool At(int a, out T var)
+    {
+        var t = value.First;
+        while(a-->0 && t != null) t = t.Next;
+        if (t != null) var = t.Value; else var = default;
+        return t != null;
+    }
 }
 
 /// <summary>

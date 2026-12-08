@@ -17,7 +17,7 @@ public class RangeMonster : Monster
 
     void AttackMethod()
     {
-        bulet = Instantiate(bul, GameManager.instance.bullet.transform);
+        //bulet = Instantiate(bul, GameManager.instance.bullet.transform);
         bulet.transform.position = ShootPos.position;
         var Dir = (GameManager.instance.Player.position - ShootPos.position).normalized;
         bulet.transform.rotation = Quaternion.FromToRotation(Vector3.up, Dir);
