@@ -74,8 +74,9 @@ public class SettingManager : MonoBehaviour
             (p.FindAction("Interact"), 0),// 10
             (p.FindAction("Special"), 0),// 11
             (p.FindAction("Scroll"), 0), // 12
-            (ui.FindAction("Cancel"), 0), // 13
-            (ui.FindAction("Select"),0) // 14
+            (p.FindAction("Palet"),0), // 13
+            (ui.FindAction("Cancel"), 0), // 14
+            (ui.FindAction("Select"),0) // 15,
             };
         
 

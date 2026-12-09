@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,15 +16,15 @@ public class UIManager : MonoBehaviour
 
     [SerializeField] GameObject PlayUI;
     [SerializeField] GameObject RestUI;
+    DataManager data;
     private void Awake()
     {
-        GameManager.instance.UI = this;
+        GameManager.instance.UI = this; data = GameManager.instance.Data;
         InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
-        RWeapon.AddRange(GameManager.instance.Data.Weapons);
     }
     private void Start()
     {
-        GameManager.PStat.Money = 10000;
+        //swp.Init(MiniInven[2].transform,data.RWeapon.Select(x => x.Asset.Im).ToList(),0);
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
         
@@ -37,15 +38,34 @@ public class UIManager : MonoBehaviour
         StatUi.SetActive(false);
     }
     #region Weapon
-    
-
-    [HideInInspector] public List<ItemInfo<Weapon>> RWeapon = new();
-    [HideInInspector] public List<ItemInfo<Weapon>> LWeapon = new();
-
-    // 여기는 예전에 만들던거에서 가져온 슬라이더 시스템인대 수정해서 나중에 적용할꺼임
     [Header("Weapon Settings")]
     [SerializeField] public Swaper swp;
+    [SerializeField] public GameObject[] MiniInven; // Magic, L, Consume, R;
+    [SerializeField] Image[] MiniSpr;
+    [SerializeField] public Pallet plt;
 
+    public void TogglePalet(bool o)
+    {
+        if (swp.gameObject.activeSelf) return;
+        plt.gameObject.SetActive(o);
+        if(o == false && plt.curs != -1)
+        {
+            // 일단 Right만 실험( 나머지의 UI적 기능 자체는 되는건 확인함.)
+            if (plt.curs == 3)
+            {
+                for (int i = 0; i < 4; i++) if (i != plt.curs) MiniInven[i].SetActive(false);
+                swpLi = GameManager.instance.PlayerScript.wri;
+                swp.Init(MiniInven[plt.curs].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), swpLi, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini);
+            }
+        }
+    }
+    public void ApplyExetern(int id, Sprite sp) => MiniSpr[id].sprite = sp;
+    int swpLi;
+    public void ApplyMini(int id)
+    {
+        for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
+        MiniSpr[plt.curs].sprite = data.RWeapon[id].Asset.Im;
+    }
     #endregion
     #region direct
     [Header("ETC")]
@@ -143,10 +163,10 @@ public class UIManager : MonoBehaviour
     {
         int i;
         GameManager.PStat.Copy(ref AfStat);
-        for (i = 1; i < 12; i += 2) { StatTexts[i].color = GameManager.instance.Data.ProgressColor[0]; StatTexts[i-1].text = StatTexts[i].text; }
-        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = GameManager.instance.Data.ProgressColor[0]; BeforeTexts[i].text = AfterTexts[i].text; }
+        for (i = 1; i < 12; i += 2) { StatTexts[i].color = data.ProgressColor[0]; StatTexts[i-1].text = StatTexts[i].text; }
+        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = data.ProgressColor[0]; BeforeTexts[i].text = AfterTexts[i].text; }
         BeforeTexts[18].text =  $"{GameManager.PStat.Money}"; BeforeTexts[19].text =  $"{GameManager.PStat.lv}";
-        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0];
+        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0];
         if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
         SetHex(0);
 
@@ -164,10 +184,10 @@ public class UIManager : MonoBehaviour
     {
         int i;
         AfStat.Copy(ref GameManager.PStat);
-        for (i = 1; i < 12; i+=2) { StatTexts[i].color = GameManager.instance.Data.ProgressColor[0]; StatTexts[i].text = StatTexts[i - 1].text;  }
-        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = GameManager.instance.Data.ProgressColor[0]; AfterTexts[i].text = BeforeTexts[i].text; }
+        for (i = 1; i < 12; i+=2) { StatTexts[i].color = data.ProgressColor[0]; StatTexts[i].text = StatTexts[i - 1].text;  }
+        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = data.ProgressColor[0]; AfterTexts[i].text = BeforeTexts[i].text; }
         AfterTexts[18].text = $"{GameManager.PStat.LConst}"; AfterTexts[19].text = $"{GameManager.PStat.Money}"; AfterTexts[20].text = $"{GameManager.PStat.lv}";
-        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0];
+        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0];
         if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
         SetHex(1);
         SetLBT();
@@ -177,14 +197,14 @@ public class UIManager : MonoBehaviour
         StatUi.SetActive(false);
         GameManager.instance.CECancle(LuKey); LuKey = -1;
         GameManager.instance.PlayerScript.Greating(false);
-        GameManager.instance.Data.Theresia.Greating();
+        data.Theresia.Greating();
     }
 
     public void RevelUpSetting(GameObject n)
     {
         RestUI.SetActive(false);
         GameManager.instance.PlayerScript.Greating();
-        GameManager.instance.Data.Theresia.Greating();
+        data.Theresia.Greating();
     }
 
     void SetHex(int l)
@@ -206,8 +226,8 @@ public class UIManager : MonoBehaviour
     }
     void WpSet(bool IsR, bool apply)
     {
-        int i, indt = IsR ? 6 : 9, _to = IsR ? RWeapon.Count : LWeapon.Count ;
-        var cLst = IsR ? RWeapon : LWeapon;
+        int i, indt = IsR ? 6 : 9, _to = IsR ? data.RWeapon.Count : data.LWeapon.Count ;
+        var cLst = IsR ? data.RWeapon : data.LWeapon;
         float a, b;
         for (i = 0; i < _to; i++)
         {
@@ -217,13 +237,13 @@ public class UIManager : MonoBehaviour
             if (apply)
             {
                 BeforeTexts[indt].text = AfterTexts[indt].text;
-                AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[0];
+                AfterTexts[indt].color = data.ProgressColor[0];
             }
             else
             {
-                if (a > b) AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[1];
-                else if (a < b) AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[2];
-                else AfterTexts[indt].color = GameManager.instance.Data.ProgressColor[0];
+                if (a > b) AfterTexts[indt].color = data.ProgressColor[1];
+                else if (a < b) AfterTexts[indt].color = data.ProgressColor[2];
+                else AfterTexts[indt].color = data.ProgressColor[0];
             }
             indt++;
         }
@@ -242,13 +262,13 @@ public class UIManager : MonoBehaviour
             if (apply)
             {
                 BeforeTexts[j].text = text;
-                AfterTexts[j].color = GameManager.instance.Data.ProgressColor[0];
+                AfterTexts[j].color = data.ProgressColor[0];
             }
             else
             {
-                if (AfStat.RealStat[j] < GameManager.PStat.RealStat[j]) AfterTexts[j].color = GameManager.instance.Data.ProgressColor[2];
-                else if (AfStat.RealStat[j] == GameManager.PStat.RealStat[j]) AfterTexts[j].color = GameManager.instance.Data.ProgressColor[0];
-                else AfterTexts[j].color = GameManager.instance.Data.ProgressColor[1];
+                if (AfStat.RealStat[j] < GameManager.PStat.RealStat[j]) AfterTexts[j].color = data.ProgressColor[2];
+                else if (AfStat.RealStat[j] == GameManager.PStat.RealStat[j]) AfterTexts[j].color = data.ProgressColor[0];
+                else AfterTexts[j].color = data.ProgressColor[1];
             }
         }
         // 공격 : 6,7,8,9,10,11 R1,R2,
@@ -270,10 +290,10 @@ public class UIManager : MonoBehaviour
         int cgs = AfStat.Stats[id1] - GameManager.PStat.Stats[id1];
 
         // First Plus
-        if (cgs == 1) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[1]; LuButtons[id1].SetActive(true); }
-        else if (cgs == -1) StatTexts[id2].color = GameManager.instance.Data.ProgressColor[2];
+        if (cgs == 1) { StatTexts[id2].color = data.ProgressColor[1]; LuButtons[id1].SetActive(true); }
+        else if (cgs == -1) StatTexts[id2].color = data.ProgressColor[2];
         // Plus -> Minus
-        else if (cgs == 0) { StatTexts[id2].color = GameManager.instance.Data.ProgressColor[0]; LuButtons[id1].SetActive(false); }
+        else if (cgs == 0) { StatTexts[id2].color = data.ProgressColor[0]; LuButtons[id1].SetActive(false); }
         StatPins[id1].localPosition = Hex[1].UpdateVert(id1, AfStat.Stats[id1]+1);
         Hex[1].BuildMesh();
 
@@ -285,17 +305,17 @@ public class UIManager : MonoBehaviour
         if (dr2 == 1) 
         {
             if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
-            AfterTexts[18].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[1]; AfterTexts[19].color = GameManager.instance.Data.ProgressColor[2]; 
+            AfterTexts[18].color = AfterTexts[20].color = data.ProgressColor[1]; AfterTexts[19].color = data.ProgressColor[2]; 
         }
         else if (dr2 == 0) 
         {
             if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
-            AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[0]; 
+            AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0]; 
         }
         else if (dr2 == -1) 
         {
             if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
-            AfterTexts[18].color = AfterTexts[20].color = GameManager.instance.Data.ProgressColor[2]; AfterTexts[19].color = GameManager.instance.Data.ProgressColor[1];
+            AfterTexts[18].color = AfterTexts[20].color = data.ProgressColor[2]; AfterTexts[19].color = data.ProgressColor[1];
         }
         bool canUp = AfStat.LConst <= AfStat.Money;
         if (!canUp) { for (int i = 6; i < 12; i++) if (LuButtons[i].activeSelf) LuButtons[i].SetActive(false); }

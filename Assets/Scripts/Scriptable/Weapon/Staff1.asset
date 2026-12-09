@@ -16,7 +16,7 @@ MonoBehaviour:
   MaxCount: 1
   Describe: "\uBAB0\uB77C\uC789"
   Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}
-  Im: {fileID: 21300000, guid: c7ed7bca11d30854f9db1180b65ec0b8, type: 3}
+  Im: {fileID: 21300000, guid: 813d1c85f3345d24e98634169fd697bc, type: 3}
   AllowTH: 0
   CanFrom: 04000000
   InitRot: {x: 0, y: -260, z: 160}

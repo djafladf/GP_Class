@@ -1,8 +1,5 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using Random = UnityEngine.Random;
 [DefaultExecutionOrder(-999)]
 public class DataManager : MonoBehaviour
 {
@@ -15,6 +12,7 @@ public class DataManager : MonoBehaviour
     [Header("Inform")]
     [SerializeField] public Theresia Theresia;
     public Color[] RarityColor;
+    public ItemInfo<Weapon> NormalHand;
     public List<ItemInfo<Weapon>> Weapon;
     public List<ItemInfo<Armor>> Armor;
     public List<ItemInfo<Item>> item;
@@ -26,10 +24,13 @@ public class DataManager : MonoBehaviour
     Dictionary<CurveState, AnimCurve> cvDict = new();
 
     //Inventory
-
     [HideInInspector] public List<ItemInfo<Weapon>> Weapons = new();
     [HideInInspector] public List<ItemInfo<Armor>> Armors = new();
     [HideInInspector] public List<ItemInfo<Item>> Items = new();
+
+    [HideInInspector] public List<ItemInfo<Weapon>> RWeapon = new();
+    [HideInInspector] public List<ItemInfo<Weapon>> LWeapon = new();
+    [HideInInspector] public List<ItemInfo<Item>> Consume = new();
     
 
     private void Awake()
@@ -41,9 +42,17 @@ public class DataManager : MonoBehaviour
         foreach (var j in Weapon) j.ItemID = id++;
         foreach (var j in Armor) j.ItemID = id++;
         foreach (var j in item) j.ItemID = id++;
+        NormalHand.obj = Instantiate(NormalHand.Asset.Obj);
+        RWeapon.Add(MakeWeapon(0)); //RWeapon.Add(MakeWeapon(1));
+        RWeapon.Add(NormalHand);
+        GameManager.PStat.Money = 10000;
 
-        Weapons.Add(MakeWeapon(0)); Weapons.Add(MakeWeapon(1));
+    }
 
+    void Start()
+    {
+        for (int i = 0; i < RWeapon.Count; i++) GameManager.instance.PlayerScript.AddWeapon(i, RWeapon[i], true);
+        GameManager.instance.UI.ApplyExetern(3, RWeapon[0].Asset.Im);
     }
     public ItemInfo<Weapon> MakeWeapon(int code)
     {
