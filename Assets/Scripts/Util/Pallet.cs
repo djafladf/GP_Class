@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using TMPro;
-using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -80,6 +79,10 @@ public class Pallet : MonoBehaviour
     }
     private void OnEnable()
     {
-        transform.position = Input.mousePosition;
+        Cursor.visible = true;
+    }
+    private void OnDisable()
+    {
+        Cursor.visible = false;
     }
 }

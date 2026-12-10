@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b846492aeb50204cb8fca14704bf70b, type: 3}
+  m_Name: Normal
+  m_EditorClassIdentifier: Assembly-CSharp::AttackClips
+  One:
+  - StUsement: 11
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 6c6d590cdae356b4b94d0844cac797f8, type: 2}
+    DType:
+      PType: 02000000
+      PRatio:
+      - 1
+      EType: 
+      ERatio: []
+  Two: []
+  RepeatLevel: 0000000000000000
+  OneDash:
+    StUsement: 16
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: 03dae5bc919fb3d4883e90994ce9d754, type: 2}
+    DType:
+      PType: 02000000
+      PRatio:
+      - 0.9
+      EType: 
+      ERatio: []
+  TwoDash:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  OneRoll:
+    StUsement: 21
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 80803e8588dd17b4683586a6c7cfaec6, type: 2}
+    DType:
+      PType: 02000000
+      PRatio:
+      - 0.8
+      EType: 
+      ERatio: []
+  TwoRoll:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  Defense: {fileID: 0}

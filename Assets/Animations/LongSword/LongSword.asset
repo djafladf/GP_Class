@@ -1,0 +1,121 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b846492aeb50204cb8fca14704bf70b, type: 3}
+  m_Name: LongSword
+  m_EditorClassIdentifier: Assembly-CSharp::AttackClips
+  One:
+  - StUsement: 20
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 7d1ea9ebecc40374a8efee307bd47b7f, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1
+      EType: 
+      ERatio: []
+  - StUsement: 20
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: ca2cd3ae02745f34eab517f6273bddf7, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1
+      EType: 
+      ERatio: []
+  - StUsement: 20
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 4adb35fd5b389b045a2b3c9cd730d006, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1
+      EType: 
+      ERatio: []
+  - StUsement: 35
+    StaggerRatio: 1.25
+    Clip: {fileID: 7400000, guid: 8c3e28a924e756f4a8341bcb07a660be, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1.13
+      EType: 
+      ERatio: []
+  Two:
+  - StUsement: 25
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: 44743c924dc1df840bacb7c913a75e6b, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1.03
+      EType: 
+      ERatio: []
+  - StUsement: 25
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: 0301c4ff72f8ce142884b40dbda8dd52, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1.03
+      EType: 
+      ERatio: []
+  - StUsement: 38
+    StaggerRatio: 1.35
+    Clip: {fileID: 7400000, guid: 55ec1cde657d7c04399388ac108df405, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1.15
+      EType: 
+      ERatio: []
+  RepeatLevel: 0000000000000000
+  OneDash:
+    StUsement: 25
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: bb15c617976fee9438f51360b595ecd0, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 0.9
+      EType: 
+      ERatio: []
+  TwoDash:
+    StUsement: 28
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: 2bba67f8e51ace2419228f6382cf086c, type: 2}
+    DType:
+      PType: 01000000
+      PRatio:
+      - 1.05
+      EType: 
+      ERatio: []
+  OneRoll:
+    StUsement: 30
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 4855169de5ac5e046859fb66085adb76, type: 2}
+    DType:
+      PType: 03000000
+      PRatio:
+      - 0.8
+      EType: 
+      ERatio: []
+  TwoRoll:
+    StUsement: 33
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: e0343f54e7d89a74caeb2e7c0c742945, type: 2}
+    DType:
+      PType: 03000000
+      PRatio:
+      - 0.95
+      EType: 
+      ERatio: []
+  Defense: {fileID: 0}

@@ -4,6 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Weapon", menuName = "Game/Weapon")]
 public class Weapon : Item, ISerializationCallbackReceiver
 {
+    public Locomotion[] loco;
     public bool AllowTH = true;
     
     public List<CurveState> CanFrom;
@@ -11,13 +12,14 @@ public class Weapon : Item, ISerializationCallbackReceiver
 
     /// Clip Info
     // 점프는 현재 버그로 인해 잠시 보류
-    public List<AttackClip> One;
-    public List<AttackClip> Two;
-    public int[] RepeatLevel = { 0, 0 };
-    public AttackClip OneDash;
-    public AttackClip TwoDash;
-    public AttackClip OneRoll;
-    public AttackClip TwoRoll;
+    public AttackClips ac;
+    //public List<AttackClip> One;
+    //public List<AttackClip> Two;
+    //public int[] RepeatLevel = { 0, 0 };
+    //public AttackClip OneDash;
+    //public AttackClip TwoDash;
+    //public AttackClip OneRoll;
+    //public AttackClip TwoRoll;
 
     // 일단 이 Field는 표기용
     // 애초에 공격 시스템이 없으니 일단은 보류
@@ -39,7 +41,7 @@ public class Weapon : Item, ISerializationCallbackReceiver
     public float Stagger;
     public float[] LConst; // Level에 따른 (근,적) 보정치 상승량
     //
-    public int returnCount(bool IsTwo) { return IsTwo ? Two.Count : One.Count; }
+    public int returnCount(bool IsTwo) { return IsTwo ? ac.Two.Count : ac.One.Count; }
 
     public float Stat((float, float, float) stat)
     {
@@ -59,18 +61,18 @@ public class Weapon : Item, ISerializationCallbackReceiver
 
     public AnimationClip GetNextClip(CurveState c, ref int Level, bool TH = false, bool ds = false)
     {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? Two.Count : One.Count)) Level = TH ? RepeatLevel[1] : RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? TwoRoll.Clip : OneRoll.Clip;
-        else if (ds) return TH ? TwoDash.Clip : OneDash.Clip;
-        return TH ? Two[Level].Clip : One[Level].Clip;
+        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
+        if (c == CurveState.roll) return TH ? ac.TwoRoll.Clip : ac.OneRoll.Clip;
+        else if (ds) return TH ? ac.TwoDash.Clip : ac.OneDash.Clip;
+        return TH ? ac.Two[Level].Clip : ac.One[Level].Clip;
     }
 
     public float GetStUse(CurveState c, int Level = 0, bool TH = false, bool ds = false)
     {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? Two.Count : One.Count)) Level = TH ? RepeatLevel[1] : RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? TwoRoll.StUsement : OneRoll.StUsement;
-        else if (ds) return TH ? TwoDash.StUsement : OneDash.StUsement;
-        return TH ? Two[Level].StUsement : One[Level].StUsement;
+        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
+        if (c == CurveState.roll) return TH ? ac.TwoRoll.StUsement : ac.OneRoll.StUsement;
+        else if (ds) return TH ? ac.TwoDash.StUsement : ac.OneDash.StUsement;
+        return TH ? ac.Two[Level].StUsement : ac.One[Level].StUsement;
     }
 
     public void OnBeforeSerialize() { }

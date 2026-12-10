@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1dfaee7000c3b243bf76cde29b8ed59, type: 3}
+  m_Name: HandLoco
+  m_EditorClassIdentifier: Assembly-CSharp::Locomotion
+  Idle: {fileID: 7400000, guid: 48b22899d1b6a954496e67b97f3225f3, type: 2}
+  Walk:
+  - {fileID: 7400000, guid: 3554a3c61668d0d42b2be89ceb020230, type: 2}
+  - {fileID: 7400000, guid: 3554a3c61668d0d42b2be89ceb020230, type: 2}
+  - {fileID: 7400000, guid: a8badc468cedf09428c6b18f9ab2556e, type: 2}
+  - {fileID: 7400000, guid: c7a7eba04e4961742a8d10fafb597a34, type: 2}
+  - {fileID: 7400000, guid: ce4dd554c18ad514db527c6322e33ea9, type: 2}
+  Run: {fileID: 7400000, guid: 2b9586f58204bc146bd9413c3f1858dd, type: 2}
+  Roll:
+  - {fileID: 7400000, guid: 8ba8c5a4721234346bdff3b164465ff5, type: 2}
+  - {fileID: 7400000, guid: 6ce97986ab2d8564e9bbc5401cf636d7, type: 2}
+  - {fileID: 7400000, guid: a2e41a6baa9e37141a30fd2134088c61, type: 2}
+  - {fileID: 7400000, guid: dad92511a908f0449af4ee60c93f8e4a, type: 2}
+  - {fileID: 7400000, guid: de5df842d7ad61940840e4970ec9540e, type: 2}
+  - {fileID: 7400000, guid: 8175c65a78913db48a99e58f16c1c842, type: 2}
+  - {fileID: 7400000, guid: ec96c4e865d7f1a4d9a28a44f5b1e455, type: 2}
+  - {fileID: 7400000, guid: 0cabccdbb0b6c2c43b293d0c818979e6, type: 2}
+  Jump:
+  - {fileID: 7400000, guid: 9babe0ead4613da4abb315ec77cdd3dc, type: 2}
+  - {fileID: 7400000, guid: 103eb76dba359424d92d8c6544908966, type: 2}
+  - {fileID: 7400000, guid: d5a65e446213fa0468d129f74854e076, type: 2}
+  Crouch: []

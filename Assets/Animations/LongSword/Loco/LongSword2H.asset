@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1dfaee7000c3b243bf76cde29b8ed59, type: 3}
+  m_Name: LongSword2H
+  m_EditorClassIdentifier: Assembly-CSharp::Locomotion
+  Idle: {fileID: 7400000, guid: 32a63d132afa5dc48adcf3d1755d5c4b, type: 2}
+  Walk:
+  - {fileID: 7400000, guid: 41a862e7bbccad04d8ca36ac0913c056, type: 2}
+  - {fileID: 7400000, guid: 41a862e7bbccad04d8ca36ac0913c056, type: 2}
+  - {fileID: 7400000, guid: 320ca7cce85575d48a48d189c548fab0, type: 2}
+  - {fileID: 7400000, guid: f64e36697f256df47a73e83a305f7d86, type: 2}
+  - {fileID: 7400000, guid: eaa161f7cbebe3242897c866672f09e7, type: 2}
+  Run: {fileID: 7400000, guid: f5c681c7082e3d547a1a2fc6020ee25d, type: 2}
+  Roll:
+  - {fileID: 7400000, guid: 868bb59f4eb91334f9467b3bb655e8b4, type: 2}
+  - {fileID: 7400000, guid: 8cafa45fd24096c41b2cecac9b4f5538, type: 2}
+  - {fileID: 7400000, guid: a1cf890ccf78014458cf0db64aa44cbf, type: 2}
+  - {fileID: 7400000, guid: e07489bc1d72ce44aae67b5fd50c83a6, type: 2}
+  - {fileID: 7400000, guid: 9604fa57d07bfee4491dde67f14326c0, type: 2}
+  - {fileID: 7400000, guid: 04eeb93896911664b93502263b483139, type: 2}
+  - {fileID: 7400000, guid: 8b66002fc8c84de45b880080111c7c07, type: 2}
+  - {fileID: 7400000, guid: c5066cef0239ccf4ba7d7e17fcb7dd3d, type: 2}
+  Jump:
+  - {fileID: 7400000, guid: eead68e5c114e5049b94cfc87c2b6e3a, type: 2}
+  - {fileID: 7400000, guid: 37758fbe0b3b79745bb88ab3260b8518, type: 2}
+  - {fileID: 7400000, guid: 911f3941504b814479b011b7e6247de6, type: 2}
+  Crouch: []

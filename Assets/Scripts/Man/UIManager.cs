@@ -64,6 +64,7 @@ public class UIManager : MonoBehaviour
     public void ApplyMini(int id)
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
+        GameManager.instance.PlayerScript.RealChangeRWeapon();
         MiniSpr[plt.curs].sprite = data.RWeapon[id].Asset.Im;
     }
     #endregion

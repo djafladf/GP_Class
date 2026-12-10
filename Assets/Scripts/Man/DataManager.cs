@@ -17,6 +17,7 @@ public class DataManager : MonoBehaviour
     public List<ItemInfo<Armor>> Armor;
     public List<ItemInfo<Item>> item;
     [SerializeField] List<AnimCurve> curves;
+    [SerializeField] public List<Locomotion> LType, LTypeTH;
     public AnimCurve GetCurve(CurveState name) => cvDict[name];
 
 

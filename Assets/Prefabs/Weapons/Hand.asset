@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fc6451c36c5cbe48a84dae5cd41362c, type: 3}
+  m_Name: Hand
+  m_EditorClassIdentifier: Assembly-CSharp::Weapon
+  Name: "\uB9E8\uC190"
+  MaxCount: 1
+  Describe: "\uB9E8\uC190"
+  Obj: {fileID: 8177364107814721608, guid: a1bebd5789c96c74cbfa929af1fd3a23, type: 3}
+  Im: {fileID: 21300000, guid: c241e847af767d148b898393a975bb22, type: 3}
+  loco:
+  - {fileID: 11400000, guid: 26279e1efb5b4bf3a1b238cc5ff5ed10, type: 2}
+  AllowTH: 0
+  CanFrom: 020000000400000005000000
+  InitRot: {x: 0, y: 0, z: 0}
+  ac: {fileID: 11400000, guid: e50123bacb65cbd46ab60dd36c358c56, type: 2}
+  PType: 02000000
+  PDamage:
+  - 10
+  PConst:
+  - 0.1
+  EType: 
+  EDamage: []
+  EConst: []
+  RequireStat:
+  - 0
+  - 0
+  Reduce:
+  - 0.1
+  Stagger: 0.5
+  LConst:
+  - 0
+  - 0

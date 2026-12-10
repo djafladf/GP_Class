@@ -10,42 +10,31 @@ public class Player : MonoBehaviour
     [SerializeField] AudioClip[] audioclips;
 
     [SerializeField] Rigidbody rigid;
-    [SerializeField] Animator anim;
+    [SerializeField] Animator ani;
+    [SerializeField] Anima anim;
     [SerializeField] InputActionAsset Input;
 
     Transform mTrans;
     // Player, UI
     InputActionMap IMap,UMap;
-    AnimatorOverrideController aoc;
 
     void OnAnimatorMove()
     {
         if (!OnCurve) return;
-        Vector3 delta = anim.deltaPosition;
+        Vector3 delta = ani.deltaPosition;
         delta.y = 0;
 
         rigid.MovePosition(rigid.position + delta);
-
     }
 
     private void Awake()
     {
-        mTrans = transform.parent;
-        GameManager.instance.Player = mTrans;
-        GameManager.instance.PlayerScript = this;
-        MoveAble = true;
-        OnCurve = false;
-        aoc = new AnimatorOverrideController(anim.runtimeAnimatorController);
-        anim.runtimeAnimatorController = aoc;
+        anim = GetComponent<Anima>(); mTrans = transform.parent;GameManager.instance.Player = mTrans; GameManager.instance.PlayerScript = this;
+        MoveAble = true;OnCurve = false;
 
-        IMap = Input.FindActionMap("Player");
-        UMap = Input.FindActionMap("UI"); UMap.Enable();
-        data = GameManager.instance.Data;
-        cam = GameManager.instance.Camera;
-        ui = GameManager.instance.UI;
-
-        CurHP = GameManager.PStat.RealStat[0];
-        CurST = GameManager.PStat.RealStat[2];
+        IMap = Input.FindActionMap("Player");UMap = Input.FindActionMap("UI"); UMap.Enable();
+        data = GameManager.instance.Data;cam = GameManager.instance.Camera; ui = GameManager.instance.UI;
+        UpdateState();
     }
 
     DataManager data;
@@ -55,15 +44,14 @@ public class Player : MonoBehaviour
     {
         MoveSpeed = GameManager.PStat.RealStat[5] * 2;
         anim.SetFloat("ActionSpeed", GameManager.PStat.RealStat[5]);
+        CurHP = GameManager.PStat.RealStat[0]; CurST = GameManager.PStat.RealStat[2];
     }
 
     #region Transform
     float MoveSpeed = 2f;
     [SerializeField] bool OnCurve = true, Grounded = false, MoveAble = false;
     [SerializeField] LayerMask MoveObstacleMask;
-    Vector3 NextDir = Vector3.zero;
-    Vector3 camF = default, camR = default;
-    Vector3 Dir;
+    Vector3 NextDir = Vector3.zero, camF = default, camR = default,Dir;
     void OnMove(InputValue value)
     {
         Dir = value.Get<Vector2>();
@@ -100,11 +88,7 @@ public class Player : MonoBehaviour
     {
         if (NextDir.sqrMagnitude < 0.01f) return;
         rot = Quaternion.LookRotation(NextDir);
-        rigid.MoveRotation(Quaternion.RotateTowards(
-            rigid.rotation,
-            rot,
-            540f * Time.fixedDeltaTime
-        ));
+        rigid.MoveRotation(Quaternion.RotateTowards(rigid.rotation,rot, 540f * Time.fixedDeltaTime));
     }
     void OnLock(InputValue val)
     {
@@ -124,14 +108,13 @@ public class Player : MonoBehaviour
     /// </summary>
     int SetAnimCurve(CurveState state)
     {
-        if (!MoveAble || state == CurveState.none) return 0;
+        if (!MoveAble || state == CurveState.none|| _OnChangeWeapon) return 0;
         if (OnCurve) return ui.ComboAdd(ref curCurv,state);
         
         return StartCurve(state);
     }
 
     int[] AttackLevel = { 0,0 };
-    string[] AttackState = { "One1","One2","Two1","Two2" };
     int StateL = 1;
 
     int StartCurve(CurveState state,bool IsCombo = false)
@@ -142,7 +125,7 @@ public class Player : MonoBehaviour
             if (!CanPayCurve(state)) return 0;
         }
         OnCurve = true; curCurv = state;
-        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOff(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapoon[wli].effect?.EffectOff(AttackLevel[1]);
+        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOn(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapon[wli].effect?.EffectOn(AttackLevel[1]);
         if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
         ui.CharPoint(2, curStateInfo.StUsement);
         CurST -= curStateInfo.StUsement;
@@ -164,7 +147,7 @@ public class Player : MonoBehaviour
             }
         }
 
-        AnimatorStateInfo before = anim.GetCurrentAnimatorStateInfo(0);
+        AnimatorStateInfo before = ani.GetCurrentAnimatorStateInfo(0);
 
         string nextTrigger;
         if (state == CurveState.lattack || state == CurveState.rattack) nextTrigger = IsCombo ? "Combo" : curStateInfo.trigger;
@@ -179,14 +162,14 @@ public class Player : MonoBehaviour
         if (n == CurveState.rattack || n == CurveState.lattack)
         {
             var rol = n == CurveState.rattack ? 0 : 1;
-            var CurWeapon = n == CurveState.rattack ? RWeapon[wri] : LWeapoon[wli];
+            var CurWeapon = n == CurveState.rattack ? RWeapon[wri] : LWeapon[wli];
             var st = CurWeapon.Asset.GetStUse(curCurv,AttackLevel[rol],onDouble, curCurv == CurveState.none && OnRunning);
             if (CurST >= st)
             {
                 if (curCurv == CurveState.rattack ||curCurv == CurveState.lattack)StateL ^= 1;
                 else StateL = 0;
-
-                aoc[AttackState[StateL + (onDouble ? 2 : 0)]] = CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
+                anim.ChangeClip(CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning), $"Attack{StateL+1}");
+                //aoc[AttackState[StateL + (onDouble ? 2 : 0)]] = CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
                 curStateInfo = data.GetCurve(n); curStateInfo.StUsement = st;
                 return true;
             }
@@ -211,8 +194,8 @@ public class Player : MonoBehaviour
         while (true)
         {
             yield return null;
-            if (anim.IsInTransition(layer)) continue;
-            stt = anim.GetCurrentAnimatorStateInfo(layer);
+            if (ani.IsInTransition(layer)) continue;
+            stt = ani.GetCurrentAnimatorStateInfo(layer);
 
             if (!stt.IsTag("Curve")) continue;
 
@@ -229,14 +212,14 @@ public class Player : MonoBehaviour
         while (true)
         {
             yield return null;
-            stt = anim.GetCurrentAnimatorStateInfo(layer);
+            stt = ani.GetCurrentAnimatorStateInfo(layer);
             if (!stt.IsTag("Curve")) break;
-            if (anim.IsInTransition(layer))
+            if (ani.IsInTransition(layer))
             {
-                stt = anim.GetNextAnimatorStateInfo(layer);
+                stt = ani.GetNextAnimatorStateInfo(layer);
                 if (!stt.IsTag("Curve"))
                 {
-                    while (anim.IsInTransition(layer)) yield return null;
+                    while (ani.IsInTransition(layer)) yield return null;
                     break;
                 }
             }
@@ -269,7 +252,7 @@ public class Player : MonoBehaviour
     void EndCurve(bool startPending = true)
     {
         if (curCurv == CurveState.none) return;
-        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOff(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapoon[wli].effect?.EffectOff(AttackLevel[1]);
+        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOff(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapon[wli].effect?.EffectOff(AttackLevel[1]);
         FinishCurve(curCurv, startPending);
     }
 
@@ -382,10 +365,6 @@ public class Player : MonoBehaviour
     {
         if (value.isPressed) GameManager.instance.OnAcceptEvent();
     }
-    public void OnPalet(InputValue value)
-    {
-        ui.TogglePalet(value.isPressed);
-    }
     #endregion
     #region Rest
     int RestKey = -1;
@@ -394,7 +373,7 @@ public class Player : MonoBehaviour
         RestKey = GameManager.instance.CERegist(null);
         if (cFire == null) cFire = f;
         cam.CamSetting(AllowFollow: false);
-        anim.SetLayerWeight(1, 0); anim.SetLayerWeight(2, 0);
+        //anim.SetLayerWeight(1, 0); anim.SetLayerWeight(2, 0);
         MoveAble = false;
         ui.FadeInOut(t:3);
         anim.SetTrigger("Rest");
@@ -418,99 +397,17 @@ public class Player : MonoBehaviour
         ui.FadeInOut(1,1);
         cam.ResetSetting();
         ui.ToggleInUI(true);
-        anim.SetLayerWeight(1, onDouble ? 0 : 1);
-        anim.SetLayerWeight(2, onDouble ? 1 : 0);
+        //anim.SetLayerWeight(1, onDouble ? 0 : 1); anim.SetLayerWeight(2, onDouble ? 1 : 0);
         MoveAble = true;
     }
     public void RestFader() { cFire.RestSetting(); }
 
     public void Greating(bool t = true) { anim.SetTrigger("Great"); if (t) cFire.LevelCamSetting(); else cFire.NormalCamSetting(); }
     #endregion
-    #region Weapon
-    
-    bool CurRight = true;
-    bool _OnChangeWeapon = false;
-    [HideInInspector] public int wri = 0, wli = 0;
-    List<ItemInfo<Weapon>> RWeapon = new () { null,null,null};
-    List<ItemInfo<Weapon>> LWeapoon = new () { null, null, null };
-    public TrailContainer trail;
-    [SerializeField] Transform RHolder, LHolder, BHolder;
-
-    public void AddWeapon(int id, ItemInfo<Weapon> wt,bool R)
-    {
-        var cw = R ? RWeapon : LWeapoon;
-        var ch = R ? RHolder : LHolder;
-        cw[id] = wt; cw[id].obj.transform.parent = ch;
-        cw[id].obj.transform.localPosition = Vector3.zero;
-        cw[id].obj.transform.localEulerAngles = wt.Asset.InitRot;
-        cw[id].obj.SetActive(id == wri);
-    }
-
-    public void JustChangeRWeapon(int dr)
-    {
-        RWeapon[wri].obj.SetActive(false);
-        wri = dr;
-        RWeapon[wri].obj.SetActive(true);
-    }
-    public void RealChangeRWeapon(int dr)
-    {
-
-    }
-    float CatchScroll = -1f;
-    void OnScroll(InputValue value)
-    {
-        if (!ui.swp.gameObject.activeSelf) return;
-        if (Time.time - CatchScroll < 0.1f) return;
-        var scrollV = value.Get<float>();
-        if (scrollV == 0) return;
-        ui.swp.SlideWeapon(scrollV > 0);
-        CatchScroll = Time.time;
-    }
-    public void ChangeWeaponEnd()
-    {
-        // _OnChangeWeapon = false;
-    }
-    bool onDouble = false;
-    void OnDouble(InputValue value)
-    {
-        if (!value.isPressed || !MoveAble || OnCurve || Jumping || !RWeapon[wri].Asset.AllowTH) return;
-
-        AttackLevel[0] = AttackLevel[1] = 0;
-
-        anim.SetLayerWeight(1, onDouble ? 1 : 0);
-        anim.SetLayerWeight(2, onDouble ? 0 : 1);
-
-        onDouble = onDouble == false;
-    }
-
-    void OnRHand(InputValue value)
-    {
-        if (value.isPressed)  SetAnimCurve(CurveState.rattack);
-    }
-
-    void OnLHand(InputValue value)
-    {
-        //if (value.isPressed) SetAnimCurve(CurveState.lattack);
-    }
-    #endregion
-    #endregion
-    #region External
-
-    int OffCount = 0;
-    public void ToggleAction(bool off = true)
-    {
-        if (off) { IMap.Disable(); OffCount++; }
-        else
-        {
-            OffCount--; if (OffCount < 0) OffCount = 0;
-            if(OffCount == 0) IMap.Enable();
-        }
-    }
-
+    #region Lit
     FireLit cFire = null;
     public void LitStart(FireLit f)
     {
-        Beatable = true;
         cFire = f;
 
         ToggleAction();
@@ -524,33 +421,101 @@ public class Player : MonoBehaviour
 
     void StopCut()
     {
-        Beatable = false;
         ToggleAction(false);
     }
 
-    #endregion 
-    public float CurHP = 10, CurST = 1, CurFP = 1;
+    #endregion
+    #region Weapon
+    bool _OnChangeWeapon = false;
+    [HideInInspector] public int wri = 0, wli = 0;
+    List<ItemInfo<Weapon>> RWeapon = new () { null,null,null}, LWeapon = new () { null, null, null };
+    public TrailContainer trail;
+    [SerializeField] Transform RHolder, LHolder, BHolder;
+    public void AddWeapon(int id, ItemInfo<Weapon> wt,bool R)
+    {
+        var cw = R ? RWeapon : LWeapon; var ch = R ? RHolder : LHolder;
+        cw[id] = wt; wt.obj.transform.parent = ch; wt.obj.transform.localPosition = Vector3.zero; wt.obj.transform.localEulerAngles = wt.Asset.InitRot;
+        wt.obj.SetActive(id == (R ? wri : wli));
+        if (R)
+        {
+            anim.ChangeClip(id * 2, wt.Asset.loco[0]); if (wt.Asset.AllowTH) anim.ChangeClip(id * 2 + 1, wt.Asset.loco[1]);
+            if(id==wri)anim.ChangeWeapon(wri);
+        }
+    }
+    // 이거는 Slider나 Palet의 범용성을 위해서 구분해놔야됨.
+    // 효과용(무기 교체하는 효과만)
+    public void JustChangeRWeapon(int dr)
+    {
+        RWeapon[wri].obj.SetActive(false); wri = dr; RWeapon[wri].obj.SetActive(true);
+        anim.SetWeight(2,1); anim.SetTrigger("RSwap");
+    }
+    public void JustChangeLWeapon(int dr)
+    {
+        LWeapon[wli].obj.SetActive(false); wli = dr; LWeapon[wli].obj.SetActive(true);
+    }
+    // 진짜 변경용
+    public void RealChangeRWeapon()
+    {
+        onDouble = false;anim.SetWeight(2, 0);
+        RWeapon[wri].obj.SetActive(true);
+        anim.ChangeWeapon(wri);
+        _OnChangeWeapon = false;
+    }
+    public void RealChangeLWeapon()
+    {
+    }
+    float CatchScroll = -1f;
+
+    public void OnPalet(InputValue value)
+    {
+        if (!MoveAble || OnCurve) return;
+        ui.TogglePalet(value.isPressed);
+    }
+    void OnScroll(InputValue value)
+    {
+        if (!ui.swp.gameObject.activeSelf || Time.time - CatchScroll < 0.1f || OnCurve) return;
+        var scrollV = value.Get<float>(); if (scrollV == 0) return;
+        ui.swp.SlideWeapon(scrollV > 0); CatchScroll = Time.time; _OnChangeWeapon = true;
+    }
+    bool onDouble = false;
+    void OnDouble(InputValue value)
+    {
+        if (!value.isPressed || !MoveAble || OnCurve || Jumping || !RWeapon[wri].Asset.AllowTH) return;
+        AttackLevel[0] = AttackLevel[1] = 0;
+        onDouble = onDouble == false;
+        anim.ChangeWeapon(wri,onDouble?1:0);
+        //anim.SetLayerWeight(1, onDouble ? 1 : 0); anim.SetLayerWeight(2, onDouble ? 0 : 1);
+    }
+    void OnRHand(InputValue value)
+    {
+        if (value.isPressed)  SetAnimCurve(CurveState.rattack);
+    }
+    void OnLHand(InputValue value)
+    {
+        //if (value.isPressed) SetAnimCurve(CurveState.lattack);
+    }
+    #endregion
+    #endregion
+    #region External
+    int OffCount = 0;
+    public void ToggleAction(bool off = true)
+    {
+        if (off) { IMap.Disable(); OffCount++; }
+        else
+        {
+            OffCount--; if (OffCount < 0) OffCount = 0;
+            if(OffCount == 0) IMap.Enable();
+        }
+    }
+    #endregion
+    public float CurHP = 10, CurST = 1, CurFP = 1, LastHit = -100f, HitAble = -100f;
 
     private void OnTriggerEnter(Collider other)
     {
     }
 
-    bool Beatable = false;
-    void SetBeatable(int type)
-    {
-        Beatable = type == 1;
-    }
-
     public void HealSta(float amount)
     {
         CurST = Mathf.Min(GameManager.PStat.RealStat[2], CurST + amount);
-    }
-
-    public void GetDamage(int amount)
-    {
-        if (Beatable) return;
-        Invoke("HitGap", 0.5f);
-        CurHP -= amount;
-        //ui.HPChange(CurHP / MaxHP);
     }
 }
