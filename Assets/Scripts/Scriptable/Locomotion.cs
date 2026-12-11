@@ -20,5 +20,6 @@ public class Locomotion : ScriptableObject, ISerializationCallbackReceiver
         AllClips.Add(Idle); AllClips.AddRange(Walk); AllClips.Add(Run);
         if (Roll.Length != 0) AllClips.AddRange(Roll);
         if(Jump.Length != 0) AllClips.AddRange(Jump);
+        if (Crouch.Length != 0) AllClips.AddRange(Crouch);
     }
 }

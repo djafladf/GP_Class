@@ -34,6 +34,9 @@ public class Player : MonoBehaviour
 
         IMap = Input.FindActionMap("Player");UMap = Input.FindActionMap("UI"); UMap.Enable();
         data = GameManager.instance.Data;cam = GameManager.instance.Camera; ui = GameManager.instance.UI;
+    }
+    private void Start()
+    {
         UpdateState();
     }
 
@@ -58,6 +61,12 @@ public class Player : MonoBehaviour
         anim.SetBool("OnMove", !Dir.Equals(Vector2.zero) && Grounded);
         if (!OnCurve) { anim.SetFloat("dx", Dir.x); anim.SetFloat("dy", Dir.y); }
     }
+
+    void OnCrouch(InputValue value)
+    {
+        anim.SetFloat("Crouch",value.isPressed ? 1 : 0);
+    }
+
     private void FixedUpdate()
     {
         UpdateGrounded();
@@ -446,11 +455,13 @@ public class Player : MonoBehaviour
     // 효과용(무기 교체하는 효과만)
     public void JustChangeRWeapon(int dr)
     {
+        if (wri == dr) return;
         RWeapon[wri].obj.SetActive(false); wri = dr; RWeapon[wri].obj.SetActive(true);
         anim.SetWeight(2,1); anim.SetTrigger("RSwap");
     }
     public void JustChangeLWeapon(int dr)
     {
+        if (wli == dr) return;
         LWeapon[wli].obj.SetActive(false); wli = dr; LWeapon[wli].obj.SetActive(true);
     }
     // 진짜 변경용
@@ -466,16 +477,20 @@ public class Player : MonoBehaviour
     }
     float CatchScroll = -1f;
 
+    bool opv = false;
     public void OnPalet(InputValue value)
     {
         if (!MoveAble || OnCurve) return;
-        ui.TogglePalet(value.isPressed);
+        if (opv & value.isPressed) return;
+        _OnChangeWeapon = true;
+        opv = value.isPressed;
+        ui.TogglePalet(opv);
     }
     void OnScroll(InputValue value)
     {
         if (!ui.swp.gameObject.activeSelf || Time.time - CatchScroll < 0.1f || OnCurve) return;
         var scrollV = value.Get<float>(); if (scrollV == 0) return;
-        ui.swp.SlideWeapon(scrollV > 0); CatchScroll = Time.time; _OnChangeWeapon = true;
+        ui.swp.SlideWeapon(scrollV > 0); CatchScroll = Time.time; 
     }
     bool onDouble = false;
     void OnDouble(InputValue value)
@@ -496,7 +511,6 @@ public class Player : MonoBehaviour
     }
     #endregion
     #endregion
-    #region External
     int OffCount = 0;
     public void ToggleAction(bool off = true)
     {
@@ -507,15 +521,12 @@ public class Player : MonoBehaviour
             if(OffCount == 0) IMap.Enable();
         }
     }
-    #endregion
+
+    #region stat
     public float CurHP = 10, CurST = 1, CurFP = 1, LastHit = -100f, HitAble = -100f;
-
-    private void OnTriggerEnter(Collider other)
-    {
-    }
-
     public void HealSta(float amount)
     {
         CurST = Mathf.Min(GameManager.PStat.RealStat[2], CurST + amount);
     }
+#endregion
 }

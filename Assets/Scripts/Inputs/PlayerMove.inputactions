@@ -97,6 +97,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Crouch",
+                    "type": "Value",
+                    "id": "03a3a58a-30e5-42de-abe9-072cbabbdd44",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true,
+                    "priority": 0
+                },
+                {
                     "name": "Scroll",
                     "type": "Value",
                     "id": "402c2ab0-4322-4df6-8f01-a07b48340efc",
@@ -379,6 +389,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Palet",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a604e465-2461-43e0-a4b9-ddcbf44c721c",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Crouch",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

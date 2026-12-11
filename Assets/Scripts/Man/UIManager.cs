@@ -47,7 +47,7 @@ public class UIManager : MonoBehaviour
     public void TogglePalet(bool o)
     {
         if (swp.gameObject.activeSelf) return;
-        plt.gameObject.SetActive(o);
+        if (o) plt.On(); else plt.Off();
         if(o == false && plt.curs != -1)
         {
             // 일단 Right만 실험( 나머지의 UI적 기능 자체는 되는건 확인함.)

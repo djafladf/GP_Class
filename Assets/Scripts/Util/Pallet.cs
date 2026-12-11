@@ -27,8 +27,10 @@ public class Pallet : MonoBehaviour
     float oPrad;
     float ofset;
 
+    RectTransform rct;
     private void Awake()
     {
+        rct = GetComponent<RectTransform>();
         TxPos = new Vector2[Tiles,2]; ImPos = new Vector2[Tiles,2];
         Piece = new Image[Tiles]; Texts = new TMP_Text[Tiles]; Mini = new Image[Tiles]; Selected = new Action[Tiles]; 
         for(int i = 0; i < Tiles; i++)
@@ -41,7 +43,9 @@ public class Pallet : MonoBehaviour
         }
         rad = Mid.sizeDelta.x * 0.15f;  mrad = rad * rad;
         oPrad = 360f / Tiles; ofset = oPrad * 0.5f;
-        gameObject.SetActive(false);
+        gameObject.SetActive(false); 
+        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetEase(Ease.OutBack).SetLink(gameObject, LinkType.Disable).SetComplete(()=>tt=-1);
+        fr = new TOne<Vector3>(0.2f, TChange, Vector3.one, Vector3.zero).SetEase(Ease.InQuad).SetLink(gameObject, LinkType.Disable).SetComplete(() => { ft = -1; gameObject.SetActive(false); });
     }
 
     public void Init(List<string> ta, List<Action> sa)
@@ -77,12 +81,26 @@ public class Pallet : MonoBehaviour
             }
         }
     }
-    private void OnEnable()
+
+    public void TChange(Vector3 t)
     {
-        Cursor.visible = true;
+        rct.localScale = t;
     }
-    private void OnDisable()
+    TOne<Vector3> to,fr;
+    int tt, ft;
+    public void On()
     {
+        GameManager.instance.tick.Cancle<Vector3>(tt);
+        GameManager.instance.tick.Cancle<Vector3>(ft);
+        to.Reset(); tt = GameManager.instance.tick.Regist(to);
+        Cursor.visible = true;
+        gameObject.SetActive(true);
+    }
+    public void Off()
+    {
+        GameManager.instance.tick.Cancle<Vector3>(tt);
+        GameManager.instance.tick.Cancle<Vector3>(ft);
+        fr.Reset(); ft = GameManager.instance.tick.Regist(fr);
         Cursor.visible = false;
     }
 }

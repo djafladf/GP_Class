@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -73,6 +71,7 @@ public class SettingManager : MonoBehaviour
             (p.FindAction("Double"), 0), // 9
             (p.FindAction("Interact"), 0),// 10
             (p.FindAction("Special"), 0),// 11
+            (p.FindAction("Crouch"),0),
             (p.FindAction("Scroll"), 0), // 12
             (p.FindAction("Palet"),0), // 13
             (ui.FindAction("Cancel"), 0), // 14

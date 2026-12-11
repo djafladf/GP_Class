@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e1dfaee7000c3b243bf76cde29b8ed59, type: 3}
+  m_Name: LongSword1H
+  m_EditorClassIdentifier: Assembly-CSharp::Locomotion
+  Idle: {fileID: 7400000, guid: 57973fa2255cc8c4bae6b442f49757f4, type: 2}
+  Walk:
+  - {fileID: 7400000, guid: 2a268066a8e28884e8ed85e8080c9f07, type: 2}
+  - {fileID: 7400000, guid: 2a268066a8e28884e8ed85e8080c9f07, type: 2}
+  - {fileID: 7400000, guid: aab88ee6734aa204dbfc3d9660cdce10, type: 2}
+  - {fileID: 7400000, guid: b133fa6373cac2a478b313d09cf09a41, type: 2}
+  - {fileID: 7400000, guid: b6596a705d4248a4485fba16e0dd97ce, type: 2}
+  Run: {fileID: 7400000, guid: f16b19815755e7c4d9fcace98d753716, type: 2}
+  Roll:
+  - {fileID: 7400000, guid: 82ff04a1414e67d4f9797b50bc8d4c06, type: 2}
+  - {fileID: 7400000, guid: 06f5b022f1a3acb47943fe5aa0c60b8d, type: 2}
+  - {fileID: 7400000, guid: d28e74716a1cdf54a9bbfb73276250cb, type: 2}
+  - {fileID: 7400000, guid: e4f3c58dcf7f1144bb3e70c079212908, type: 2}
+  - {fileID: 7400000, guid: bbf290116708df54ca3fa76e93316483, type: 2}
+  - {fileID: 7400000, guid: e44f7e03aee6207498adefba88926fca, type: 2}
+  - {fileID: 7400000, guid: d2474784be75fa34f9ea2f83536146e8, type: 2}
+  - {fileID: 7400000, guid: f2e0c2bebb371ec45a3f6c69ade89322, type: 2}
+  Jump:
+  - {fileID: 7400000, guid: eead68e5c114e5049b94cfc87c2b6e3a, type: 2}
+  - {fileID: 7400000, guid: 37758fbe0b3b79745bb88ab3260b8518, type: 2}
+  - {fileID: 7400000, guid: 911f3941504b814479b011b7e6247de6, type: 2}
+  Crouch:
+  - {fileID: 7400000, guid: 081b23b5d33071e4ab7762d5e44982c8, type: 2}
+  - {fileID: 7400000, guid: 0ea5b9ff6a04df941bce270fba7673fb, type: 2}
+  - {fileID: 7400000, guid: 0ea5b9ff6a04df941bce270fba7673fb, type: 2}
+  - {fileID: 7400000, guid: d9193bb4f8be98f4fba07bc3fc7ea2e6, type: 2}
+  - {fileID: 7400000, guid: 1f2c36f0d9918e248b4d69658d3d4069, type: 2}
+  - {fileID: 7400000, guid: e1a54863093c9dd47b9eaedb5725154c, type: 2}

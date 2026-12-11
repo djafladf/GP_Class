@@ -12,7 +12,7 @@ public class AttackClips : ScriptableObject
     public AttackClip TwoDash;
     public AttackClip OneRoll;
     public AttackClip TwoRoll;
-    public AnimationClip Defense;
+    public AnimationClip[] Defense;
 
     [System.NonSerialized]
     public List<AnimationClip> AllClips;
@@ -21,6 +21,10 @@ public class AttackClips : ScriptableObject
     {
         AllClips = new List<AnimationClip>();
         AllClips.AddRange(One.Select(x => x.Clip)); AllClips.Add(OneDash.Clip); AllClips.Add(OneRoll.Clip);
-        if (Two.Count > 0) { AllClips.AddRange(Two.Select(x => x.Clip)); AllClips.Add(TwoDash.Clip); AllClips.Add(TwoRoll.Clip); }
+        if (Two.Count > 0) 
+        { 
+            AllClips.AddRange(Two.Select(x => x.Clip)); AllClips.Add(TwoDash.Clip); AllClips.Add(TwoRoll.Clip);
+            AllClips.AddRange(Defense);
+        }
     }
 }

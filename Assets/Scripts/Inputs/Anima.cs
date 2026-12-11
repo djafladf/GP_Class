@@ -14,9 +14,9 @@ public class Anima : MonoBehaviour
         "Idle","Walk","WalkF", "WalkB", "WalkL", "WalkR", "Run",
         "RollF", "RollB", "RollL", "RollR",
         "RollFL", "RollFR", "RollBL", "RollBR",
-        "Jump", "Falling", "Landing"
+        "Jump", "Falling", "Landing",
+        "CIdle", "CWalk","CWalkF", "CWalkB", "CWalkL", "CWalkR"
     };
-    string[] CLoco = { "CIdle", "CWalkF", "CWalkB", "CWalkL", "CWalkR", "CRun" };
     string[] Attack = { "Attack1", "Attack2" };
     Dictionary<string, (int,AnimationClip)> idx = new();
 
@@ -35,10 +35,10 @@ public class Anima : MonoBehaviour
         }
 
         for (int i = 0; i < overrides[0].Count; i++) idx[overrides[0][i].Key.name] = (i,overrides[0][i].Key);
-        ln = Loco.Length; lc = CLoco.Length;
+        ln = Loco.Length;
     }
 
-    int ln, lc;
+    int ln;
     /// <summary>
     /// Change Locos
     /// </summary>
@@ -47,10 +47,14 @@ public class Anima : MonoBehaviour
         if (locos[id] == loco) return;
         locos[id] = loco;
         int i = 0;
-        if(loco != null)for (i = 0; i < ln; i++)
+        if (loco != null)
         {
-            var t = idx[Loco[i]];
-            overrides[id][t.Item1] = new KeyValuePair<AnimationClip, AnimationClip>(t.Item2, loco.AllClips[i]);
+            for (i = 0; i < ln; i++)
+            {
+                var t = idx[Loco[i]];
+                var clip = i < loco.AllClips.Count ? loco.AllClips[i] : null;
+                overrides[id][t.Item1] = new KeyValuePair<AnimationClip, AnimationClip>(t.Item2, clip);
+            }
         }
         if(i!=0)aocs[id].ApplyOverrides(overrides[id]);
     }
@@ -71,10 +75,6 @@ public class Anima : MonoBehaviour
         int next = 2 * id + IsTH;
         if (cid == next) return;
         bool needChange = locos[cid] != locos[next];
-        if(cid != 6)
-        {
-            print($"{locos[cid].name} -> {locos[next]}");
-        }
         if (needChange)
         {
             cid = next; anim.runtimeAnimatorController = aocs[cid];

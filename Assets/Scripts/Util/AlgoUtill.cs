@@ -1,10 +1,170 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.EventSystems;
 
 public static class MathUtil
 {
     public static int Sign(int var) { return (var == 0 ? 0 : (var < 0 ? -1 : 1)); }
+    public static float Evaluate(Ease ease, float t)
+    {
+        return ease switch
+        {
+            Ease.Linear => t,
+            Ease.InQuad => t * t,
+            Ease.OutQuad => t * (2f - t),
+            Ease.InOutQuad => t < 0.5f ? 2f * t * t : 1f - 2f * (1f - t) * (1f - t),
+            Ease.InCubic => t * t * t,
+            Ease.OutCubic => 1f - (1f - t) * (1f - t) * (1f - t),
+            Ease.InOutCubic => t < 0.5f ? 4f * t * t * t : 1f - 4f * (1f - t) * (1f - t) * (1f - t),
+            Ease.InSine => 1f - Mathf.Cos(t * Mathf.PI * 0.5f),
+            Ease.OutSine => Mathf.Sin(t * Mathf.PI * 0.5f),
+            Ease.InOutSine => (1f - Mathf.Cos(t * Mathf.PI)) * 0.5f,
+            Ease.InBack => t * t * (2.70158f * t - 1.70158f),
+            Ease.OutBack => 1f + (t - 1f) * (t - 1f) * (2.70158f * (t - 1f) + 1.70158f),
+            Ease.InOutBack => t < 0.5f ? 2f * t * t * (7.189819f * t - 2.5949095f) : 1f + 2f * (t - 1f) * (t - 1f) * (7.189819f * (t - 1f) + 2.5949095f),
+            _ => t
+        };
+    }
+}
+public enum Ease
+{
+    Linear,
+
+    InQuad, OutQuad, InOutQuad,
+    InCubic, OutCubic, InOutCubic,
+    InSine, OutSine, InOutSine,
+    InBack, OutBack, InOutBack,
+
+    Custom
+}
+public enum LinkType
+{
+    None,
+    Disable,
+    Destroy
+}
+public enum OneType
+{
+    flt,
+    v3,
+    cl,
+    qt
+}
+
+public class TickManager
+{
+    readonly Dictionary<Type, ITick> ticks = new();
+
+    public void Update() { foreach (var j in ticks.Values) j.Update(); }
+
+    public TickManager()
+    {
+        Add<float>(Mathf.LerpUnclamped); Add<Vector3>(Vector3.LerpUnclamped);
+        Add<Color>(Color.LerpUnclamped); Add<Quaternion>(Quaternion.SlerpUnclamped);
+    }
+
+    void Add<T>(Func<T, T, float, T> lerp)
+    {
+        ticks.Add(typeof(T), new Notone<T>(lerp));
+    }
+
+    public Notone<T> Get<T>()
+    {
+        return (Notone<T>)ticks[typeof(T)];
+    }
+
+    public int Regist<T>(TOne<T> t)
+    {
+        if (!ticks.ContainsKey(typeof(T))) return -1;
+        return Get<T>().Regist(t);
+    }
+
+    public bool Cancle<T>(int id)
+    {
+        return Get<T>().Cancle(id);
+    }
+}
+
+public class TOne<T>
+{
+    Action End;
+    Action<T> action;
+    [SerializeField] AnimationCurve cv;
+    [SerializeField] T a, b;
+    [SerializeField] float st, dp;
+    [SerializeField] bool type; // Update, EndCall
+    [SerializeField] Ease es;
+    [HideInInspector] public int id;
+    GameObject link;
+    LinkType lkType = 0; // def, dis, dis a des
+
+    public TOne(float to, Action<T> act, T aa, T bb)
+    {
+        st = 0; dp = 1f / to; action = act; a = aa; b = bb; type = true;
+    }
+    public TOne<T> SetEase(Ease ease) { es = ease; cv = null; return this; }
+    public TOne<T> SetEase(AnimationCurve ac) { es = Ease.Custom; cv = ac; return this; }
+    public TOne<T> SetLink(GameObject obj, LinkType lt) { link = obj; lkType = lt; return this; }
+    public TOne<T> SetType(bool t) { type = t; return this; }
+    public TOne<T> SetAction(Action<T> t) { action = t; return this; }
+    public TOne<T> SetComplete(Action t) { End = t; return this; }
+    public void Reset() => st = 0;
+
+    public bool Update(float t, Func<T, T, float, T> lerp)
+    {
+        if ((link == null & lkType == LinkType.Destroy) || (!link.activeInHierarchy & lkType == LinkType.Disable)) return true;
+        st += t * dp;
+        if (st >= 1f)
+        {
+            action?.Invoke(b);
+            return true;
+        }
+        if (type)
+        {
+            float p = es == Ease.Custom ? cv.Evaluate(st) : MathUtil.Evaluate(es, st);
+            action?.Invoke(lerp(a, b, p));
+        }
+        return false;
+    }
+}
+
+public interface ITick
+{
+    void Update();
+}
+public class Notone<T> : ITick
+{
+    float t = 0;
+    public ReserveSystem<TOne<T>> pool;
+    List<int> comp = new();
+    public int Regist(TOne<T> cont)
+    {
+        cont.id = pool.Register(cont);
+        return cont.id;
+    }
+
+    public bool Cancle(int tick) 
+    {
+        return pool.CancleRegister(tick);
+    }
+    float cf;
+    public void Update()
+    {
+        cf = Time.time - t;t = Time.time;
+        if (pool.Count == 0) return;
+        comp.Clear();
+
+        foreach (var id in pool.Content) if(id.Value.Update(cf,lerp)) comp.Add(id.Key);
+        foreach (var id in comp) Cancle(id);
+    }
+
+    Func<T, T, float, T> lerp;
+    public Notone(Func<T, T, float, T> lerp)
+    {
+        this.lerp = lerp;
+        pool = new(); t = Time.time;
+    }
 }
 
 public static class EventUtil
@@ -99,7 +259,7 @@ public class LinkedSet<T>
 /// <typeparam name="T"> </typeparam>
 public class ReserveSystem<T>
 {
-    Dictionary<int, T> Content = new();
+    public Dictionary<int, T> Content = new();
     Queue<int> ITicket = new();
     LinkedList<int> Reserve = new();
     Dictionary<int, LinkedListNode<int>> Nodes = new();

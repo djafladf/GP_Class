@@ -62,4 +62,6 @@ MonoBehaviour:
       PRatio: []
       EType: 
       ERatio: []
-  Defense: {fileID: 0}
+  Defense:
+  - {fileID: 7400000, guid: a732b0acc9db04941a13a20ef36be427, type: 2}
+  - {fileID: 7400000, guid: 96a4305e682ca2c47aa0b0b79f16434f, type: 2}

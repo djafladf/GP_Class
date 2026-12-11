@@ -68206,8 +68206,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6f62313b9e006b544a920d81fe7ff70c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  WeaponHolder: {fileID: 0}
-  FirePos: {fileID: 0}
+  WeaponHolder:
+  - {fileID: 0}
   audioclips:
   - {fileID: 8300000, guid: 3988c7241ff434c2a900f22726ee7a08, type: 3}
   - {fileID: 0}
@@ -68217,184 +68217,35 @@ MonoBehaviour:
   - {fileID: 8300000, guid: eed2451bbd4264da8b6c27c92df62faf, type: 3}
   - {fileID: 0}
   - {fileID: 0}
-  FolllowOffset: {x: 0.2, y: 1.8, z: -1.5}
-  FollowOffset_Z: {x: 0.1, y: 1.6, z: 0.1}
   rigid: {fileID: 0}
-  anim: {fileID: 2476139696114819918}
+  ani: {fileID: 0}
+  anim: {fileID: 0}
+  Input: {fileID: 0}
   OnCurve: 0
-  MoveAble: 0
   Grounded: 0
+  MoveAble: 0
   MoveObstacleMask:
     serializedVersion: 2
     m_Bits: 4288
-  curves:
-  - name: Rolling
-    ac:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 2
-        outSlope: 2
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 0.2
-        value: 0
-        inSlope: Infinity
-        outSlope: 3.2848015
-        tangentMode: 7
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.043448977
-      - serializedVersion: 3
-        time: 0.98
-        value: 1
-        inSlope: 0.09629668
-        outSlope: Infinity
-        tangentMode: 97
-        weightedMode: 0
-        inWeight: 0.10134027
-        outWeight: 0.17877525
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: -0.018760731
-        outSlope: -0.018760731
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0.41142997
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    trigger: Dodge
-    clip: {fileID: 7400000, guid: edabc1a8abb0adf4a95e90f57d4c85c1, type: 2}
-    speed: 1.2
-    dist: 3
-  - name: Jumping
-    ac:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.05
-        value: 0
-        inSlope: -0
-        outSlope: 1.1764706
-        tangentMode: 69
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.9
-        value: 1
-        inSlope: 1.1764706
-        outSlope: Infinity
-        tangentMode: 101
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    trigger: Jump
-    clip: {fileID: 7400000, guid: 524d50fe7c6563c4d953b8200a981722, type: 2}
-    speed: 1
-    dist: 0
-  - name: Attack
-    ac:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.05
-        value: 0
-        inSlope: -0
-        outSlope: 1.1764706
-        tangentMode: 69
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 0.9
-        value: 1
-        inSlope: 1.1764706
-        outSlope: Infinity
-        tangentMode: 101
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0.33333334
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 34
-        weightedMode: 0
-        inWeight: 0.33333334
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    trigger: Attack
-    clip: {fileID: 7400000, guid: ee58cff62ecf8a14293b788e043042aa, type: 2}
-    speed: 0.6
-    dist: 0
+  curCurv: 0
+  PInp: 0
+  Jumping: 0
+  LeftGround: 0
   GroundMask:
     serializedVersion: 2
     m_Bits: 4096
-  Aim: {fileID: 8271927715025141321}
-  CurAttack:
-    DamageRatio: 01000000010000000100000001000000
-    Clips:
-    - {fileID: 7400000, guid: 6bd50891fc326b3419c35e128cc50b0f, type: 2}
-    - {fileID: 7400000, guid: 6c447ba43280cdb43baf5e2cfe802aae, type: 2}
-    - {fileID: 7400000, guid: 3b46175df60b4c2499f57871107aca38, type: 2}
-    - {fileID: 7400000, guid: 6727351fd3fbcce43b84230a994c0366, type: 2}
-  CurAttackLevel: 0
-  BuffObjects:
-  - {fileID: 5876289325578715875}
-  - {fileID: 504630952490610784}
-  - {fileID: 5347903153965139212}
-  - {fileID: 8552517002212502028}
-  - {fileID: 2489517032475919882}
-  BuffAmount:
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  - 1
-  GainArea: {fileID: 6938383826065414764}
+  GroundCheck: {fileID: 0}
+  wri: 0
+  wli: 0
+  trail: {fileID: 0}
+  RHolder: {fileID: 0}
+  LHolder: {fileID: 0}
+  BHolder: {fileID: 0}
+  CurHP: 10
+  CurST: 1
+  CurFP: 1
+  LastHit: -100
+  HitAble: -100
 --- !u!114 &6315598289168972295
 MonoBehaviour:
   m_ObjectHideFlags: 0

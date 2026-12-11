@@ -67,6 +67,7 @@ public class GameManager : MonoBehaviour
             // To NewtonReader
             GStat = new(); // Test
             PStat = new();
+            tick = new();
         }
         else Destroy(gameObject);
     }
@@ -95,8 +96,14 @@ public class GameManager : MonoBehaviour
             PlayerScript.ToggleAction(true);
             //GameManager.instance.Camera.CamSetting(false);
         }
-
     }
+    [HideInInspector] public TickManager tick;
+
+    void Update()
+    {
+        tick.Update();
+    }
+
 
     private readonly PriorityQueue<float> TimeSet = new((a,b) => a < b);
     public void SetTime(float var, bool IsRemove = false)
