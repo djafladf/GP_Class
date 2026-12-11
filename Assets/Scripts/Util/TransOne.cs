@@ -21,12 +21,14 @@ public class TransOne : MonoBehaviour
         }
         [SerializeField] TT tp;
         [SerializeField] bool UseInitial, UseLocal;
-        [Header("a->b->a")][SerializeField] Vector3 a, b;
+        [Header("a->b. If Local, b Is Dir")]
+        [SerializeField] Vector3 a;
+        [SerializeField] Vector3 b;
         [SerializeField] float time;
         [Header("EndCall, Update")][SerializeField] bool type;
         [SerializeField] LinkType lt;
-        [SerializeField] Ease es;
-        [SerializeField] AnimationCurve cv;
+        [SerializeField] Ease[] es;
+        [SerializeField] AnimationCurve[] cv;
         [SerializeField] GameObject gameObject;
         [SerializeField] Transform transform;
         Action<Vector3> act;
@@ -40,13 +42,14 @@ public class TransOne : MonoBehaviour
                 TT.Rotation => UseLocal ? transform.localEulerAngles : transform.eulerAngles,
                 _ => UseLocal ? transform.localPosition : transform.position,
             };
+            if (UseLocal) b = a + b;
             act = tp switch { TT.Scale => UpdateScale, TT.Rotation => UpdateRot, _ => UpdatePos };
             one = new TOne<Vector3>(time, act, a, b)
                 .SetLink(gameObject, lt).SetType(type).SetComplete(OEnd);
-            if (es == Ease.Custom) one = one.SetEase(cv); else one = one.SetEase(es);
+            if (es[0] == Ease.Custom) one = one.SetEase(cv[0]); else one = one.SetEase(es[0]);
             Two = new TOne<Vector3>(time, act, b, a).SetLink(gameObject, lt).SetType(type)
-                .SetLink(gameObject, lt).SetType(type).SetComplete(CEnd); ;
-            if (es == Ease.Custom) Two = Two.SetEase(cv); else Two = Two.SetEase(es);
+                .SetLink(gameObject, lt).SetType(type).SetComplete(CEnd);
+            if (es[1] == Ease.Custom) Two = Two.SetEase(cv[1]); else Two = Two.SetEase(es[1]);
         }
 
         public void UpdatePos(Vector3 pos) { if (UseLocal) transform.localPosition = pos; else transform.position = pos; }
@@ -92,7 +95,7 @@ public class TransOne : MonoBehaviour
     int ot = 0;
     public virtual void Open()
     {
-        gameObject.SetActive (true);
+        gameObject.SetActive(true);
         foreach (var j in Sets) j.Open();
     }
     public virtual void Close()

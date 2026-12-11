@@ -118,6 +118,7 @@ public class TOne<T>
         if (st >= 1f)
         {
             action?.Invoke(b);
+            End?.Invoke();
             return true;
         }
         if (type)

@@ -205,21 +205,48 @@ public class SettingManager : MonoBehaviour
     {
         public Node parent;
         public GameObject self;
+        public TransOne Oner;
         public LinkedSet<Node> child;
 
         public Node(GameObject _self, Node _parent = null)
         {
             parent = _parent; self = _self; child = new();
             if(_parent != null) _parent.child.Add(this);
+            Oner = self.GetComponent<TransOne>();
             WindowDict.Add(_self, this);
+        }
+
+        public void Open()
+        {
+            if (!self) return;
+            self.SetActive(true);
+            if (Oner != null) Oner.Open();
+        }
+        public void Close()
+        {
+            if (!self) return;
+            if (Oner != null) Oner.Close();
+            else if(self) self.SetActive(false);
+        }
+        public void Hide()
+        {
+            if (!self) return;
+            if (Oner != null) Oner.Hide();
+            else if (self) self.SetActive(false);
+        }
+        public void Show()
+        {
+            if (!self) return;
+            if (Oner != null) Oner.Show();
+            else if (self) self.SetActive(true);
         }
 
         public void RemoveNode()
         {
             parent?.Removechild(this); parent = null;
-            if(self) self.SetActive(false);
+            while (child.Last(out var T)) T.RemoveNode();
             WindowSet.Remove(this); WindowDict.Remove(self);
-            while(child.Last(out var T)) T.RemoveNode();
+            Close();
         }
         public void Removechild(Node node)
         {
@@ -255,7 +282,7 @@ public class SettingManager : MonoBehaviour
                 GameManager.instance.OnCutScene();
                 GameManager.instance.Camera.CamSetting(true);
             }
-            else t.self.SetActive(true);
+            else t.Open();
         }
     }
 
@@ -263,10 +290,10 @@ public class SettingManager : MonoBehaviour
     // 일단은 Root 하위에 다 있다고 생각읋..?
     public void AddWindow(GameObject window)
     {
-        WindowSet.Last(out var et); var t = et.self;
-        if (t.transform != window.transform.parent) t.SetActive(false);
-        WindowSet.Add(new Node(window, WindowDict[window.transform.parent.gameObject]));
-        window.SetActive(true);
+        WindowSet.Last(out var et); var t = et;
+        if (t.self.transform != window.transform.parent) t.Close();
+        var wt = new Node(window, WindowDict[window.transform.parent.gameObject]);
+        WindowSet.Add(wt); wt.Open();
     }
 
     /// <summary>

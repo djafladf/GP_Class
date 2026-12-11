@@ -16,6 +16,7 @@ public class Tabs : MonoBehaviour
     [SerializeField] List<UnityEvent<GameObject>> ToggleOffEvent = new();
     [SerializeField] int MaxTab;
     [SerializeField] bool ToggleType = true;
+    [SerializeField] bool NeedQuit = false;
 
     int CurOpen = -1;
 
@@ -42,7 +43,7 @@ public class Tabs : MonoBehaviour
         One = GameManager.instance.Data.ColorSet[0].List[0]; Two = GameManager.instance.Data.ColorSet[0].List[1];
         CurOpen = -1;
         for (int i = 0; i < MaxTab; i++) PointOff(null, i);
-        //gameObject.SetActive(false);
+        if(NeedQuit)gameObject.SetActive(false);
     }
 
     public void Toggle(PointerEventData dt,int ind)
