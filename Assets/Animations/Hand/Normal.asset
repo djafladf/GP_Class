@@ -22,7 +22,23 @@ MonoBehaviour:
       - 1
       EType: 
       ERatio: []
-  Two: []
+  Two:
+  - StUsement: 11
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 6c6d590cdae356b4b94d0844cac797f8, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 11
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 87374b468fc1c5f419840437886bb3ec, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
   RepeatLevel: 0000000000000000
   OneDash:
     StUsement: 16
@@ -35,12 +51,13 @@ MonoBehaviour:
       EType: 
       ERatio: []
   TwoDash:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
+    StUsement: 16
+    StaggerRatio: 1.1
+    Clip: {fileID: 7400000, guid: 8720ed8664dddb24cbd983c41a5d3d25, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      PType: 02000000
+      PRatio:
+      - 0.9
       EType: 
       ERatio: []
   OneRoll:
@@ -54,9 +71,9 @@ MonoBehaviour:
       EType: 
       ERatio: []
   TwoRoll:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
+    StUsement: 21
+    StaggerRatio: 1
+    Clip: {fileID: 7400000, guid: 80803e8588dd17b4683586a6c7cfaec6, type: 2}
     DType:
       PType: 
       PRatio: []

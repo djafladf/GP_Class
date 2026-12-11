@@ -50,6 +50,7 @@ public class UIManager : MonoBehaviour
         if (o) plt.On(); else plt.Off();
         if(o == false && plt.curs != -1)
         {
+            swpLi = plt.curs;
             // 일단 Right만 실험( 나머지의 UI적 기능 자체는 되는건 확인함.)
             if (plt.curs == 3)
             {
@@ -65,7 +66,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
         GameManager.instance.PlayerScript.RealChangeRWeapon();
-        MiniSpr[plt.curs].sprite = data.RWeapon[id].Asset.Im;
+        MiniSpr[swpLi].sprite = data.RWeapon[id].Asset.Im;
     }
     #endregion
     #region direct

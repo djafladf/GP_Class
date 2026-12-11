@@ -33,4 +33,10 @@ MonoBehaviour:
   - {fileID: 7400000, guid: 9babe0ead4613da4abb315ec77cdd3dc, type: 2}
   - {fileID: 7400000, guid: 103eb76dba359424d92d8c6544908966, type: 2}
   - {fileID: 7400000, guid: d5a65e446213fa0468d129f74854e076, type: 2}
-  Crouch: []
+  Crouch:
+  - {fileID: 7400000, guid: d1541094d9c4a3743863dfc757f9307b, type: 2}
+  - {fileID: 7400000, guid: 4772c65e48721a748a86f2a3cd3b4adf, type: 2}
+  - {fileID: 7400000, guid: 4772c65e48721a748a86f2a3cd3b4adf, type: 2}
+  - {fileID: 7400000, guid: 8c901bbb6ebc0a5468ee400c8d096f13, type: 2}
+  - {fileID: 7400000, guid: bac620b8df759f6449b28ae9c5e4ec13, type: 2}
+  - {fileID: 7400000, guid: 9743f915f1f37ba4a9b2e0a3254e3f05, type: 2}

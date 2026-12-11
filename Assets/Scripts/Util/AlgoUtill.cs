@@ -77,6 +77,7 @@ public class TickManager
     public int Regist<T>(TOne<T> t)
     {
         if (!ticks.ContainsKey(typeof(T))) return -1;
+        t.Reset();
         return Get<T>().Regist(t);
     }
 
@@ -97,12 +98,13 @@ public class TOne<T>
     [SerializeField] Ease es;
     [HideInInspector] public int id;
     GameObject link;
-    LinkType lkType = 0; // def, dis, dis a des
+    LinkType lkType = LinkType.None; // def, dis, dis a des
 
     public TOne(float to, Action<T> act, T aa, T bb)
     {
         st = 0; dp = 1f / to; action = act; a = aa; b = bb; type = true;
     }
+    public TOne<T> SetAB(T A, T B) { a = A; b = B; return this; }
     public TOne<T> SetEase(Ease ease) { es = ease; cv = null; return this; }
     public TOne<T> SetEase(AnimationCurve ac) { es = Ease.Custom; cv = ac; return this; }
     public TOne<T> SetLink(GameObject obj, LinkType lt) { link = obj; lkType = lt; return this; }
@@ -113,7 +115,7 @@ public class TOne<T>
 
     public bool Update(float t, Func<T, T, float, T> lerp)
     {
-        if ((link == null & lkType == LinkType.Destroy) || (!link.activeInHierarchy & lkType == LinkType.Disable)) return true;
+        if(lkType != LinkType.None)if ((link == null & lkType == LinkType.Destroy) || (!link.activeInHierarchy & lkType == LinkType.Disable)) return true;
         st += t * dp;
         if (st >= 1f)
         {
@@ -128,6 +130,7 @@ public class TOne<T>
         }
         return false;
     }
+    public void Quit() { action?.Invoke(b); End?.Invoke(); }
 }
 
 public interface ITick
@@ -147,6 +150,7 @@ public class Notone<T> : ITick
 
     public bool Cancle(int tick) 
     {
+        //if (pool.Content.ContainsKey(tick)) pool.Content[tick].Quit();
         return pool.CancleRegister(tick);
     }
     float cf;

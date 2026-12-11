@@ -45,7 +45,6 @@ public class Pallet : MonoBehaviour
         oPrad = 360f / Tiles; ofset = oPrad * 0.5f;
         gameObject.SetActive(false); 
         to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetEase(Ease.OutBack).SetLink(gameObject, LinkType.Disable).SetComplete(()=>tt=-1);
-        fr = new TOne<Vector3>(0.2f, TChange, Vector3.one, Vector3.zero).SetEase(Ease.InQuad).SetLink(gameObject, LinkType.Disable).SetComplete(() => { ft = -1; gameObject.SetActive(false); });
     }
 
     public void Init(List<string> ta, List<Action> sa)
@@ -86,21 +85,21 @@ public class Pallet : MonoBehaviour
     {
         rct.localScale = t;
     }
-    TOne<Vector3> to,fr;
-    int tt, ft;
+    TOne<Vector3> to;
+    int tt;
     public void On()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt);
-        GameManager.instance.tick.Cancle<Vector3>(ft);
-        to.Reset(); tt = GameManager.instance.tick.Regist(to);
+        to.SetAB(transform.localScale,Vector3.one);
+        tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = true;
         gameObject.SetActive(true);
     }
     public void Off()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt);
-        GameManager.instance.tick.Cancle<Vector3>(ft);
-        fr.Reset(); ft = GameManager.instance.tick.Regist(fr);
+        to.SetAB(transform.localScale,Vector3.zero);
+        tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = false;
     }
 }

@@ -62,14 +62,12 @@ public class TransOne : MonoBehaviour
         public void Open()
         {
             CancleAll();
-            one.Reset();
             ot = GameManager.instance.tick.Regist(one);
         }
         public void OEnd() { ot = -1;  }
         public void Close()
         {
             CancleAll();
-            Two.Reset();
             ct = GameManager.instance.tick.Regist(Two);
         }
         public void CEnd() { ct = -1; cM?.Invoke(); }

@@ -19,7 +19,8 @@ MonoBehaviour:
   Im: {fileID: 21300000, guid: c241e847af767d148b898393a975bb22, type: 3}
   loco:
   - {fileID: 11400000, guid: 26279e1efb5b4bf3a1b238cc5ff5ed10, type: 2}
-  AllowTH: 0
+  - {fileID: 11400000, guid: 26279e1efb5b4bf3a1b238cc5ff5ed10, type: 2}
+  AllowTH: 1
   CanFrom: 020000000400000005000000
   InitRot: {x: 0, y: 0, z: 0}
   ac: {fileID: 11400000, guid: e50123bacb65cbd46ab60dd36c358c56, type: 2}
@@ -36,6 +37,7 @@ MonoBehaviour:
   - 0
   Reduce:
   - 0.1
+  - 0.2
   Stagger: 0.5
   LConst:
   - 0

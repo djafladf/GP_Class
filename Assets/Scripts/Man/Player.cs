@@ -34,6 +34,8 @@ public class Player : MonoBehaviour
 
         IMap = Input.FindActionMap("Player");UMap = Input.FindActionMap("UI"); UMap.Enable();
         data = GameManager.instance.Data;cam = GameManager.instance.Camera; ui = GameManager.instance.UI;
+        mf = new TOne<Vector3>(0.05f, SmoothMove, Vector3.zero,Vector3.one).SetEase(Ease.OutQuad).SetType(true);
+        cf = new TOne<float>(0.1f, SmothCrouch, 0, 1).SetEase(Ease.OutQuad).SetType(true);
     }
     private void Start()
     {
@@ -55,16 +57,36 @@ public class Player : MonoBehaviour
     [SerializeField] bool OnCurve = true, Grounded = false, MoveAble = false;
     [SerializeField] LayerMask MoveObstacleMask;
     Vector3 NextDir = Vector3.zero, camF = default, camR = default,Dir;
-    void OnMove(InputValue value)
+    int mKey = -1; TOne<Vector3> mf;
+    Vector3 DirSub;
+
+    void SmoothMove(Vector3 pos)
     {
-        Dir = value.Get<Vector2>();
-        anim.SetBool("OnMove", !Dir.Equals(Vector2.zero) && Grounded);
+        Dir = pos;
         if (!OnCurve) { anim.SetFloat("dx", Dir.x); anim.SetFloat("dy", Dir.y); }
     }
-
+    void OnMove(InputValue value)
+    {
+        DirSub = value.Get<Vector2>();
+        anim.SetBool("OnMove", !DirSub.Equals(Vector2.zero) && Grounded);
+        if (Dir == DirSub) return;
+        GameManager.instance.tick.Cancle<Vector3>(mKey); mKey = -1;
+        mf = mf.SetAB(Dir,DirSub);
+        mKey = GameManager.instance.tick.Regist(mf);
+    }
+    void SmothCrouch(float t)
+    {
+        onCrouch = t;
+        anim.SetFloat("Crouch", onCrouch);
+    }
+    bool oc = false;
+    int cKey = -1; float onCrouch = 0; TOne<float> cf;
     void OnCrouch(InputValue value)
     {
-        anim.SetFloat("Crouch",value.isPressed ? 1 : 0);
+        oc = oc == false;
+        GameManager.instance.tick.Cancle<float>(cKey); cKey = -1;
+        cf = cf.SetAB(onCrouch,oc?1:0);
+        cKey = GameManager.instance.tick.Regist(cf);
     }
 
     private void FixedUpdate()
