@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b846492aeb50204cb8fca14704bf70b, type: 3}
+  m_Name: DefStaff
+  m_EditorClassIdentifier: Assembly-CSharp::AttackClips
+  One:
+  - StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 7400000, guid: af59c9eaed87b0142bed1df5e5c990e7, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 7400000, guid: 6801e3d3aec636b47b7fa320012c3784, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 7400000, guid: 026151729c5aa0d40840bfe1a87dea68, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  Two: []
+  RepeatLevel: 0100000000000000
+  OneDash:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  TwoDash:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  OneRoll:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  TwoRoll:
+    StUsement: 0
+    StaggerRatio: 0
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  Defense:
+  - {fileID: 0}
+  - {fileID: 0}

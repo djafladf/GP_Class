@@ -44,7 +44,7 @@ public class Pallet : MonoBehaviour
         rad = Mid.sizeDelta.x * 0.15f;  mrad = rad * rad;
         oPrad = 360f / Tiles; ofset = oPrad * 0.5f;
         gameObject.SetActive(false); 
-        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetEase(Ease.OutBack).SetLink(gameObject, LinkType.Disable).SetComplete(()=>tt=-1);
+        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetLink(gameObject, LinkType.Disable).SetComplete(()=>tt=-1).SetQuitLerp(true);
     }
 
     public void Init(List<string> ta, List<Action> sa)
@@ -90,7 +90,7 @@ public class Pallet : MonoBehaviour
     public void On()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt);
-        to.SetAB(transform.localScale,Vector3.one);
+        to.SetAB(transform.localScale,Vector3.one).SetEase(Ease.OutBack);
         tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = true;
         gameObject.SetActive(true);
@@ -98,7 +98,7 @@ public class Pallet : MonoBehaviour
     public void Off()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt);
-        to.SetAB(transform.localScale,Vector3.zero);
+        to.SetAB(transform.localScale,Vector3.zero).SetEase(Ease.OutQuad);
         tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = false;
     }

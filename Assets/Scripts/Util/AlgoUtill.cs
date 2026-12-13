@@ -95,6 +95,7 @@ public class TOne<T>
     [SerializeField] T a, b;
     [SerializeField] float st, dp;
     [SerializeField] bool type; // Update, EndCall
+    [SerializeField] bool QuitToEnd = false;
     [SerializeField] Ease es;
     [HideInInspector] public int id;
     GameObject link;
@@ -111,6 +112,7 @@ public class TOne<T>
     public TOne<T> SetType(bool t) { type = t; return this; }
     public TOne<T> SetAction(Action<T> t) { action = t; return this; }
     public TOne<T> SetComplete(Action t) { End = t; return this; }
+    public TOne<T> SetQuitLerp(bool t) { QuitToEnd = t; return this; }
     public void Reset() => st = 0;
 
     public bool Update(float t, Func<T, T, float, T> lerp)
@@ -130,7 +132,7 @@ public class TOne<T>
         }
         return false;
     }
-    public void Quit() { action?.Invoke(b); End?.Invoke(); }
+    public void Quit() { if (!QuitToEnd) return; action?.Invoke(b); End?.Invoke(); }
 }
 
 public interface ITick
@@ -150,7 +152,7 @@ public class Notone<T> : ITick
 
     public bool Cancle(int tick) 
     {
-        //if (pool.Content.ContainsKey(tick)) pool.Content[tick].Quit();
+        if (pool.Content.ContainsKey(tick)) pool.Content[tick].Quit();
         return pool.CancleRegister(tick);
     }
     float cf;

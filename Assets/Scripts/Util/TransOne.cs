@@ -31,6 +31,7 @@ public class TransOne : MonoBehaviour
         [SerializeField] AnimationCurve[] cv;
         [SerializeField] GameObject gameObject;
         [SerializeField] Transform transform;
+        [SerializeField] bool QuitIsEnd = false;
         Action<Vector3> act;
         TOne<Vector3> one, Two;
 

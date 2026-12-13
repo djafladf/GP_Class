@@ -200,7 +200,6 @@ public class Player : MonoBehaviour
                 if (curCurv == CurveState.rattack ||curCurv == CurveState.lattack)StateL ^= 1;
                 else StateL = 0;
                 anim.ChangeClip(CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning), $"Attack{StateL+1}");
-                //aoc[AttackState[StateL + (onDouble ? 2 : 0)]] = CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
                 curStateInfo = data.GetCurve(n); curStateInfo.StUsement = st;
                 return true;
             }

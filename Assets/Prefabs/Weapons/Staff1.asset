@@ -17,57 +17,13 @@ MonoBehaviour:
   Describe: "\uBAB0\uB77C\uC789"
   Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}
   Im: {fileID: 21300000, guid: 813d1c85f3345d24e98634169fd697bc, type: 3}
+  loco:
+  - {fileID: 11400000, guid: 3fb6948141590d04c85fe6dfc155a547, type: 2}
+  - {fileID: 11400000, guid: 3fb6948141590d04c85fe6dfc155a547, type: 2}
   AllowTH: 0
   CanFrom: 04000000
   InitRot: {x: 0, y: -260, z: 160}
-  One:
-  - StUsement: 30
-    StaggerRatio: 1
-    Clip: {fileID: 7400000, guid: 7d1ea9ebecc40374a8efee307bd47b7f, type: 2}
-    DType:
-      PType: 01000000
-      PRatio:
-      - 1
-      EType: 
-      ERatio: []
-  Two: []
-  RepeatLevel: 0100000000000000
-  OneDash:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
-    DType:
-      PType: 
-      PRatio: []
-      EType: 
-      ERatio: []
-  TwoDash:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
-    DType:
-      PType: 
-      PRatio: []
-      EType: 
-      ERatio: []
-  OneRoll:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
-    DType:
-      PType: 
-      PRatio: []
-      EType: 
-      ERatio: []
-  TwoRoll:
-    StUsement: 0
-    StaggerRatio: 0
-    Clip: {fileID: 0}
-    DType:
-      PType: 
-      PRatio: []
-      EType: 
-      ERatio: []
+  ac: {fileID: 11400000, guid: 31d8447c0b923b44b852a3bc6a2b22e8, type: 2}
   PType: 00000000
   PDamage:
   - 110

@@ -55,8 +55,7 @@ public class UIManager : MonoBehaviour
             if (plt.curs == 3)
             {
                 for (int i = 0; i < 4; i++) if (i != plt.curs) MiniInven[i].SetActive(false);
-                swpLi = GameManager.instance.PlayerScript.wri;
-                swp.Init(MiniInven[plt.curs].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), swpLi, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini);
+                swp.Init(MiniInven[plt.curs].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini);
             }
         }
     }
