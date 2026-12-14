@@ -87,6 +87,7 @@ public class TickManager
     }
 }
 
+// Tween 반대 유희임 이상한거 아님;
 public class TOne<T>
 {
     Action End;

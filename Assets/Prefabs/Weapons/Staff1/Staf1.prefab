@@ -138,8 +138,14 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b0ea9a2061f4153408bcb1db1983a15b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::StaffSpin
+  m_EditorClassIdentifier: Assembly-CSharp::Staff1
   RSpeed: 1
+  lattice: {fileID: 4800000, guid: c098744f696e49068eb01ca1398c70d8, type: 3}
+  dial: {fileID: 2800000, guid: f49c2983d1fe900459a7d5e3d29317a3, type: 3}
+  flare: {fileID: 2800000, guid: 96a713cc4a0aa464caab5d8fad5911e5, type: 3}
+  glow: {fileID: 2800000, guid: 1981381fdd7d3db47b18a6c0fe80ec5f, type: 3}
+  brightness: 1
+  releaseSeconds: {x: 1.4, y: 0.46666667, z: 0.8}
 --- !u!1 &4314116178854318206
 GameObject:
   m_ObjectHideFlags: 0

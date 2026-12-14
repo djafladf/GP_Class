@@ -194,13 +194,13 @@ public class Player : MonoBehaviour
         {
             var rol = n == CurveState.rattack ? 0 : 1;
             var CurWeapon = n == CurveState.rattack ? RWeapon[wri] : LWeapon[wli];
-            var st = CurWeapon.Asset.GetStUse(curCurv,AttackLevel[rol],onDouble, curCurv == CurveState.none && OnRunning);
-            if (CurST >= st)
+            CAI = CurWeapon.Asset.GetNextInfo(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
+            if (CurST >= CAI.StUsement)
             {
                 if (curCurv == CurveState.rattack ||curCurv == CurveState.lattack)StateL ^= 1;
                 else StateL = 0;
-                anim.ChangeClip(CurWeapon.Asset.GetNextClip(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning), $"Attack{StateL+1}");
-                curStateInfo = data.GetCurve(n); curStateInfo.StUsement = st;
+                anim.ChangeClip(CAI.Clip, $"Attack{StateL + 1}");
+                curStateInfo = data.GetCurve(n); curStateInfo.StUsement = CAI.StUsement;
                 return true;
             }
             else return false;
@@ -213,6 +213,7 @@ public class Player : MonoBehaviour
         }
     }
 
+    AttackClip CAI;
     public void SetComboStartTime(Vector3 var) { ComboStartTime = var.x; GameManager.GStat.CurveTime = var.x; }
     float ComboStartTime = 0.6f;
     Coroutine CheckCurState = null;
@@ -235,42 +236,38 @@ public class Player : MonoBehaviour
 
         float t = 0,st,ed;
         bool cc;
-        if (curStateInfo.UseInternalTime) { st = curStateInfo.ComboTime.List[0]; ed = curStateInfo.ComboTime.List[1]; }
-        else { st = ComboStartTime; ed = 0.9f; }
-        
-        // 행동 중 감시
-        while (true)
+        if(curCurv == CurveState.rattack || curCurv == CurveState.lattack)
+        {
+            st = CAI.PlayTime[0]; ed = st + (CAI.PlayTime[1] - st) * ComboStartTime;
+        }
+        else if (curStateInfo.UseInternalTime) { st = curStateInfo.ComboTime.List[0]; ed = curStateInfo.ComboTime.List[1]; }
+        else { st = 0.6f; ed = 0.6f + (1 - ComboStartTime) * 0.3f; }
+
+        // 선딜 구간
+        while (stt.normalizedTime < st) { yield return null; stt = ani.GetCurrentAnimatorStateInfo(layer); }
+
+        // 콤보 가능 구간
+        do
         {
             yield return null;
             stt = ani.GetCurrentAnimatorStateInfo(layer);
-            if (!stt.IsTag("Curve")) break;
-            if (ani.IsInTransition(layer))
+            PInp = ui.GetNextCombo();
+            cc = curStateInfo.ComboAble.Contains(PInp);
+            if (PInp == CurveState.none || !cc) continue;
+            if (CanPayCurve(PInp))
             {
-                stt = ani.GetNextAnimatorStateInfo(layer);
-                if (!stt.IsTag("Curve"))
-                {
-                    while (ani.IsInTransition(layer)) yield return null;
-                    break;
-                }
+                var nt = PInp;
+                PInp = ui.ComboConsume();
+                CheckCurState = null;
+                EndCurve(false);
+                StartCurve(nt, true);
+                yield break;
             }
-            else  // 연계 가능 시간 화긴
-            {
-                PInp = ui.GetNextCombo();
-                cc = curStateInfo.ComboAble.Contains(PInp);
-                if(PInp == CurveState.none || !cc) continue;
-                t = stt.normalizedTime;
-                if (st > t || t > ed) continue;
-                if (CanPayCurve(PInp))
-                {
-                    var nt = PInp;
-                    PInp = ui.ComboConsume();
-                    CheckCurState = null;
-                    EndCurve(false);
-                    StartCurve(nt, true);
-                    yield break;
-                }
-            }
-        }
+        } while (stt.normalizedTime < ed);
+
+        // 후딜 구간(사실상 다음 Curve로 이동이 됬으면 위에서 이미 break됬기 때문에 굳이 추가 검사가 필요없음)
+        while (!ani.IsInTransition(layer)) yield return null;
+
         // Combo없이 초기로 Inst
         AttackLevel[0] = AttackLevel[1] = 0; StateL = 1;
         PInp = CurveState.none;
@@ -488,8 +485,9 @@ public class Player : MonoBehaviour
     // 진짜 변경용
     public void RealChangeRWeapon()
     {
-        onDouble = false;anim.SetWeight(2, 0);
+        onDouble = false;anim.SetWeight(1, 0); anim.SetWeight(2, 0);
         RWeapon[wri].obj.SetActive(true);
+        data.GetCurve(CurveState.rattack).ComboAbleInspec = RWeapon[wri].Asset.CanFrom;
         anim.ChangeWeapon(wri);
         _OnChangeWeapon = false;
     }

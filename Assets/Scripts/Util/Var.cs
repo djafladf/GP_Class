@@ -142,7 +142,7 @@ public class SettingStatus
         DampV = new float[2] { 0f,0f};
         DampH = new float[2] { 0f,0f };
 
-        LockDist = 1f; RunTime = 0.2f; CurveTime = 0.6f;
+        LockDist = 1f; RunTime = 0.2f; CurveTime = 0.9f;
         AllowSameLock = false; SameNext = true;
         RunToggle = false; AutoLockChange = false;
         NextAble = 1; CurveChangeType = 0;
@@ -210,14 +210,7 @@ public class DamageType
     public Elemental[] EType;
     public float[] ERatio;
 }
-[System.Serializable]
-public class AttackClip
-{
-    public float StUsement;
-    public float StaggerRatio;
-    public AnimationClip Clip;
-    public DamageType DType;
-}
+
 [System.Serializable]
 public class ItemInfo<T> where T : Item
 {

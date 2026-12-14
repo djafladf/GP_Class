@@ -2,6 +2,16 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+[System.Serializable]
+public class AttackClip
+{
+    public float StUsement;
+    public float StaggerRatio;
+    [Tooltip("Attack,Delay")][FSA(2)] public float[] PlayTime;
+    public AnimationClip Clip;
+    public DamageType DType;
+}
+
 [CreateAssetMenu(fileName = "AttackClips", menuName = "Anim/AttackClips")]
 public class AttackClips : ScriptableObject
 {

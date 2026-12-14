@@ -13,13 +13,6 @@ public class Weapon : Item, ISerializationCallbackReceiver
     /// Clip Info
     // 점프는 현재 버그로 인해 잠시 보류
     public AttackClips ac;
-    //public List<AttackClip> One;
-    //public List<AttackClip> Two;
-    //public int[] RepeatLevel = { 0, 0 };
-    //public AttackClip OneDash;
-    //public AttackClip TwoDash;
-    //public AttackClip OneRoll;
-    //public AttackClip TwoRoll;
 
     // 일단 이 Field는 표기용
     // 애초에 공격 시스템이 없으니 일단은 보류
@@ -57,6 +50,14 @@ public class Weapon : Item, ISerializationCallbackReceiver
         }
 
         return PD;
+    }
+
+    public AttackClip GetNextInfo(CurveState c, ref int Level, bool TH = false, bool ds = false)
+    {
+        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
+        if (c == CurveState.roll) return TH ? ac.TwoRoll : ac.OneRoll;
+        else if (ds) return TH ? ac.TwoDash : ac.OneDash;
+        return TH ? ac.Two[Level] : ac.One[Level];
     }
 
     public AnimationClip GetNextClip(CurveState c, ref int Level, bool TH = false, bool ds = false)
