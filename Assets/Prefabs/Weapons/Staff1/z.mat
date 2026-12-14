@@ -104,8 +104,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CoreIntensity: 2
-    - _CoreWidth: 0.82
+    - _CoreIntensity: 4
+    - _CoreWidth: 0.5
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -125,8 +125,8 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _GlowStrength: 3
-    - _GradientHardness: 1.25
-    - _HDRLimit: 2.5
+    - _GradientHardness: 0.25
+    - _HDRLimit: 3
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -145,8 +145,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CoreColor: {r: 0.68668544, g: 0.12743773, b: 0.31398875, a: 1}
-    - _EdgeColor: {r: 1, g: 0.65, b: 0.82, a: 1}
+    - _CoreColor: {r: 61.73994, g: 34.129704, b: 48.673584, a: 1}
+    - _EdgeColor: {r: 0.9646866, g: 0.5332766, b: 0.76052475, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlowColor: {r: 1, g: 0.32, b: 0.58, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

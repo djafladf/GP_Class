@@ -86,10 +86,10 @@ public class Pallet : MonoBehaviour
         rct.localScale = t;
     }
     TOne<Vector3> to;
-    int tt;
+    int tt = -1;
     public void On()
     {
-        GameManager.instance.tick.Cancle<Vector3>(tt);
+        GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
         to.SetAB(transform.localScale,Vector3.one).SetEase(Ease.OutBack);
         tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = true;
@@ -97,7 +97,7 @@ public class Pallet : MonoBehaviour
     }
     public void Off()
     {
-        GameManager.instance.tick.Cancle<Vector3>(tt);
+        GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
         to.SetAB(transform.localScale,Vector3.zero).SetEase(Ease.OutQuad);
         tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = false;

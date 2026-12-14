@@ -38,13 +38,16 @@ public class DataManager : MonoBehaviour
     {
         GameManager.instance.Data = this;
 
-        foreach (var j in curves) cvDict.Add(j.name, j);
+        foreach (var j in curves)
+        {
+            cvDict.Add(j.name, j); j.ResetCombo();
+        }
         int id = 0;
         foreach (var j in Weapon) j.ItemID = id++;
         foreach (var j in Armor) j.ItemID = id++;
         foreach (var j in item) j.ItemID = id++;
         NormalHand.obj = Instantiate(NormalHand.Asset.Obj);
-        RWeapon.Add(MakeWeapon(0)); RWeapon.Add(MakeWeapon(1));
+        RWeapon.Add(MakeWeapon(1)); RWeapon.Add(MakeWeapon(0));
         //RWeapon.Add(NormalHand);
         GameManager.PStat.Money = 10000;
     }

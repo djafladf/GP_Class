@@ -102,10 +102,13 @@ public class TOne<T>
     GameObject link;
     LinkType lkType = LinkType.None; // def, dis, dis a des
 
+    public TOne() { type = true; }
+    public TOne(float to) { st = 0; dp = 1f / to; type = true; }
     public TOne(float to, Action<T> act, T aa, T bb)
     {
         st = 0; dp = 1f / to; action = act; a = aa; b = bb; type = true;
     }
+    public TOne<T> SetTo(float to) { dp = 1f / to;  return this; }
     public TOne<T> SetAB(T A, T B) { a = A; b = B; return this; }
     public TOne<T> SetEase(Ease ease) { es = ease; cv = null; return this; }
     public TOne<T> SetEase(AnimationCurve ac) { es = Ease.Custom; cv = ac; return this; }

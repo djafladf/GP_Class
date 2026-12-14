@@ -155,11 +155,11 @@ public class Player : MonoBehaviour
             if (state == CurveState.none) return 0;
             if (!CanPayCurve(state)) return 0;
         }
-        OnCurve = true; curCurv = state;
-        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOn(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapon[wli].effect?.EffectOn(AttackLevel[1]);
+        OnCurve = true; curCurv = state; int aci = 0;
+        if (curCurv == CurveState.rattack) { RWeapon[wri].effect?.EffectOn(AttackLevel[0]); aci = wri; } else if (curCurv == CurveState.lattack) { LWeapon[wli].effect?.EffectOn(AttackLevel[1]); aci = wli; }
         if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
-        ui.CharPoint(2, curStateInfo.StUsement);
-        CurST -= curStateInfo.StUsement;
+        ui.CharPoint(2, curStateInfo.StUsement[aci]);
+        CurST -= curStateInfo.StUsement[aci];
 
         Vector3 _nd = default;
         if (cam.LockCheck)
@@ -200,7 +200,7 @@ public class Player : MonoBehaviour
                 if (curCurv == CurveState.rattack ||curCurv == CurveState.lattack)StateL ^= 1;
                 else StateL = 0;
                 anim.ChangeClip(CAI.Clip, $"Attack{StateL + 1}");
-                curStateInfo = data.GetCurve(n); curStateInfo.StUsement = CAI.StUsement;
+                curStateInfo = data.GetCurve(n); curStateInfo.StUsement[(n==CurveState.rattack ? wri : wli)] = CAI.StUsement;
                 return true;
             }
             else return false;
@@ -208,7 +208,7 @@ public class Player : MonoBehaviour
         else
         {
             var nState = data.GetCurve(n);
-            if (CurST >= nState.StUsement) { curStateInfo = nState; return true; }
+            if (CurST >= nState.StUsement[0]) { curStateInfo = nState; return true; }
             else return false;
         }
     }
@@ -234,26 +234,29 @@ public class Player : MonoBehaviour
             if (stt.fullPathHash != oldH ||stt.normalizedTime + 0.05f < oldT) break;
         }
 
-        float t = 0,st,ed;
+        int aci = 0;
+        float st,ed;
         bool cc;
         if(curCurv == CurveState.rattack || curCurv == CurveState.lattack)
         {
-            st = CAI.PlayTime[0]; ed = st + (CAI.PlayTime[1] - st) * ComboStartTime;
+            st = CAI.PlayTime[0]; ed = st + (CAI.PlayTime[1] - st) * ComboStartTime; aci = curCurv == CurveState.rattack ? wri : wli;
         }
-        else if (curStateInfo.UseInternalTime) { st = curStateInfo.ComboTime.List[0]; ed = curStateInfo.ComboTime.List[1]; }
         else { st = 0.6f; ed = 0.6f + (1 - ComboStartTime) * 0.3f; }
+        // 추후 구조 고려해봄
+        // else if (curStateInfo.UseInternalTime) { st = curStateInfo.ComboTime.List[0]; ed = curStateInfo.ComboTime.List[1]; }
 
         // 선딜 구간
         while (stt.normalizedTime < st) { yield return null; stt = ani.GetCurrentAnimatorStateInfo(layer); }
-
         // 콤보 가능 구간
         do
         {
             yield return null;
             stt = ani.GetCurrentAnimatorStateInfo(layer);
             PInp = ui.GetNextCombo();
-            cc = curStateInfo.ComboAble.Contains(PInp);
-            if (PInp == CurveState.none || !cc) continue;
+            if (PInp == CurveState.none) continue;
+            if (!curStateInfo.Combo.Contains(curCurv))continue;
+            cc = data.GetCurve(PInp).Combo.Contains(curCurv);
+            if (!cc) break;
             if (CanPayCurve(PInp))
             {
                 var nt = PInp;
@@ -270,10 +273,8 @@ public class Player : MonoBehaviour
 
         // Combo없이 초기로 Inst
         AttackLevel[0] = AttackLevel[1] = 0; StateL = 1;
-        PInp = CurveState.none;
-        ui.ClearCombo();
-        CheckCurState = null;
-        EndCurve();
+        PInp = CurveState.none;ui.ClearCombo();
+        CheckCurState = null; EndCurve();
     }
 
     void EndCurve(bool startPending = true)
@@ -463,18 +464,20 @@ public class Player : MonoBehaviour
         var cw = R ? RWeapon : LWeapon; var ch = R ? RHolder : LHolder;
         cw[id] = wt; wt.obj.transform.parent = ch; wt.obj.transform.localPosition = Vector3.zero; wt.obj.transform.localEulerAngles = wt.Asset.InitRot;
         wt.obj.SetActive(id == (R ? wri : wli));
+        
         if (R)
         {
             anim.ChangeClip(id * 2, wt.Asset.loco[0]); if (wt.Asset.AllowTH) anim.ChangeClip(id * 2 + 1, wt.Asset.loco[1]);
-            if(id==wri)anim.ChangeWeapon(wri);
+            if (id == wri) { cwri = wri; anim.ChangeWeapon(wri); data.GetCurve(CurveState.rattack).ResetCombo(wt.Asset.CanFrom); }
         }
     }
     // 이거는 Slider나 Palet의 범용성을 위해서 구분해놔야됨.
     // 효과용(무기 교체하는 효과만)
+    int cwri = 0;
     public void JustChangeRWeapon(int dr)
     {
         if (wri == dr) return;
-        RWeapon[wri].obj.SetActive(false); wri = dr; RWeapon[wri].obj.SetActive(true);
+        RWeapon[cwri].obj.SetActive(false); cwri = dr; RWeapon[cwri].obj.SetActive(true);
         anim.SetWeight(2,1); anim.SetTrigger("RSwap");
     }
     public void JustChangeLWeapon(int dr)
@@ -483,13 +486,13 @@ public class Player : MonoBehaviour
         LWeapon[wli].obj.SetActive(false); wli = dr; LWeapon[wli].obj.SetActive(true);
     }
     // 진짜 변경용
-    public void RealChangeRWeapon()
+    public void RealChangeRWeapon(bool ccc = true)
     {
-        onDouble = false;anim.SetWeight(1, 0); anim.SetWeight(2, 0);
+        if (wri == cwri && ccc) return; wri = cwri;
+        onDouble = false; anim.SetWeight(1, 0); anim.SetWeight(2, 0);
         RWeapon[wri].obj.SetActive(true);
-        data.GetCurve(CurveState.rattack).ComboAbleInspec = RWeapon[wri].Asset.CanFrom;
-        anim.ChangeWeapon(wri);
-        _OnChangeWeapon = false;
+        data.GetCurve(CurveState.rattack).ResetCombo(RWeapon[wri].Asset.CanFrom);
+        anim.ChangeWeapon(wri); _OnChangeWeapon = false;
     }
     public void RealChangeLWeapon()
     {

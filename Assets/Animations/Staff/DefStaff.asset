@@ -13,44 +13,63 @@ MonoBehaviour:
   m_Name: DefStaff
   m_EditorClassIdentifier: Assembly-CSharp::AttackClips
   One:
-  - StUsement: 0
+  - StUsement: 11
     StaggerRatio: 0
-    Clip: {fileID: 7400000, guid: af59c9eaed87b0142bed1df5e5c990e7, type: 2}
+    PlayTime:
+    - 0.84
+    - 0.94
+    Clip: {fileID: 7400000, guid: 271e2ba6caf270542b0f186181073d9f, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      PType: 00000000
+      PRatio:
+      - 0
       EType: 
       ERatio: []
-  - StUsement: 0
+  - StUsement: 11
     StaggerRatio: 0
-    Clip: {fileID: 7400000, guid: 6801e3d3aec636b47b7fa320012c3784, type: 2}
+    PlayTime:
+    - 0.64
+    - 0.84
+    Clip: {fileID: 7400000, guid: f4774154cfd18844d85bb5c88ff5f9d5, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      PType: 00000000
+      PRatio:
+      - 0
       EType: 
       ERatio: []
-  - StUsement: 0
+  - StUsement: 11
     StaggerRatio: 0
-    Clip: {fileID: 7400000, guid: 026151729c5aa0d40840bfe1a87dea68, type: 2}
+    PlayTime:
+    - 0.64
+    - 0.84
+    Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      PType: 00000000
+      PRatio:
+      - 0
       EType: 
       ERatio: []
   Two: []
   RepeatLevel: 0100000000000000
   OneDash:
-    StUsement: 0
+    StUsement: 11
     StaggerRatio: 0
-    Clip: {fileID: 0}
+    PlayTime:
+    - 0.84
+    - 0.94
+    Clip: {fileID: 7400000, guid: 271e2ba6caf270542b0f186181073d9f, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      PType: 00000000
+      PRatio:
+      - 0
       EType: 
       ERatio: []
   TwoDash:
     StUsement: 0
     StaggerRatio: 0
+    PlayTime:
+    - 0
+    - 0
     Clip: {fileID: 0}
     DType:
       PType: 
@@ -60,6 +79,9 @@ MonoBehaviour:
   OneRoll:
     StUsement: 0
     StaggerRatio: 0
+    PlayTime:
+    - 0
+    - 0
     Clip: {fileID: 0}
     DType:
       PType: 
@@ -69,6 +91,7 @@ MonoBehaviour:
   TwoRoll:
     StUsement: 0
     StaggerRatio: 0
+    PlayTime: []
     Clip: {fileID: 0}
     DType:
       PType: 

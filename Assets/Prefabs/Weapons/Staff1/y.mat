@@ -145,8 +145,8 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CoreColor: {r: 1, g: 0.33245158, b: 0.5583406, a: 1}
-    - _EdgeColor: {r: 1, g: 0.65, b: 0.82, a: 1}
+    - _CoreColor: {r: 0.9470631, g: 0.00607054, b: 0.016046384, a: 1}
+    - _EdgeColor: {r: 0.47932023, g: 0.00303527, b: 0.008568125, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlowColor: {r: 1, g: 0.32, b: 0.58, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}

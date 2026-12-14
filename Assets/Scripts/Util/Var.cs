@@ -153,21 +153,19 @@ public class SettingStatus
 
 
 [System.Serializable]
-public class AnimCurve : ISerializationCallbackReceiver
+public class AnimCurve
 {
     public CurveState name;
     public string trigger;
-    public float StUsement;
-    [System.NonSerialized] public HashSet<CurveState> ComboAble;
-    public bool UseInternalTime = false;
-    public DoubleList<float> ComboTime;
+    // Inspec¿ë
     public List<CurveState> ComboAbleInspec;
+    public HashSet<CurveState> Combo;
+    [FSA(3)] public float[] StUsement;
 
-    public void OnBeforeSerialize() { }
-    public void OnAfterDeserialize()
-    {
-        ComboAble = new HashSet<CurveState>(ComboAbleInspec);
+    public void ResetCombo() {
+        Combo = new HashSet<CurveState>(); Combo = new HashSet<CurveState>(ComboAbleInspec); ComboAbleInspec.Clear();
     }
+    public void ResetCombo(List<CurveState> cbo) { Combo = new HashSet<CurveState>(cbo); ComboAbleInspec = cbo; }
 }
 
 public enum CurveState
