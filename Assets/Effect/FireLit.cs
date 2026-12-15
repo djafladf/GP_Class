@@ -47,7 +47,7 @@ public class FireLit : InteractThing
 
             vfx.SetFloat("Rad", 3 - lifeTime);
             mat.SetFloat("_LifeTime", lifeTime);
-            Light.transform.localScale = Vector3.one * (3 - lifeTime) * 5;
+            Light.transform.localScale = Vector3.one * (3 - lifeTime) * 0.5f;
         }
         vfx.Stop();
         
@@ -63,6 +63,7 @@ public class FireLit : InteractThing
     
     public void LitEnd()
     {
+
         StartCoroutine(tt());
     }
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.VFX;
 
-public class Blade1 : ItemEffect
+public class Blade1 : WeaponScript
 {
     [SerializeField] Material mat;
     [SerializeField] Transform B, T;

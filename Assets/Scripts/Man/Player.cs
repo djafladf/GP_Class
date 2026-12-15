@@ -156,7 +156,7 @@ public class Player : MonoBehaviour
             if (!CanPayCurve(state)) return 0;
         }
         OnCurve = true; curCurv = state; int aci = 0;
-        if (curCurv == CurveState.rattack) { RWeapon[wri].effect?.EffectOn(AttackLevel[0]); aci = wri; } else if (curCurv == CurveState.lattack) { LWeapon[wli].effect?.EffectOn(AttackLevel[1]); aci = wli; }
+        if (curCurv == CurveState.rattack) { RWeapon[wri].script?.EffectOn(AttackLevel[0]); aci = wri; } else if (curCurv == CurveState.lattack) { LWeapon[wli].script?.EffectOn(AttackLevel[1]); aci = wli; }
         if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
         ui.CharPoint(2, curStateInfo.StUsement[aci]);
         CurST -= curStateInfo.StUsement[aci];
@@ -194,7 +194,7 @@ public class Player : MonoBehaviour
         {
             var rol = n == CurveState.rattack ? 0 : 1;
             var CurWeapon = n == CurveState.rattack ? RWeapon[wri] : LWeapon[wli];
-            CAI = CurWeapon.Asset.GetNextInfo(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
+            CAI = CurWeapon.script.GetNextInfo(curCurv, ref AttackLevel[rol], onDouble, curCurv == CurveState.none && OnRunning);
             if (CurST >= CAI.StUsement)
             {
                 if (curCurv == CurveState.rattack ||curCurv == CurveState.lattack)StateL ^= 1;
@@ -268,8 +268,13 @@ public class Player : MonoBehaviour
             }
         } while (stt.normalizedTime < ed);
 
+        int curveHash = stt.fullPathHash;
         // 후딜 구간(사실상 다음 Curve로 이동이 됬으면 위에서 이미 break됬기 때문에 굳이 추가 검사가 필요없음)
-        while (!ani.IsInTransition(layer)) yield return null;
+        while (!ani.IsInTransition(layer) &&
+       ani.GetCurrentAnimatorStateInfo(layer).fullPathHash == curveHash)
+        {
+            yield return null;
+        }
 
         // Combo없이 초기로 Inst
         AttackLevel[0] = AttackLevel[1] = 0; StateL = 1;
@@ -280,7 +285,7 @@ public class Player : MonoBehaviour
     void EndCurve(bool startPending = true)
     {
         if (curCurv == CurveState.none) return;
-        if (curCurv == CurveState.rattack) RWeapon[wri].effect?.EffectOff(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapon[wli].effect?.EffectOff(AttackLevel[1]);
+        if (curCurv == CurveState.rattack) RWeapon[wri].script?.EffectOff(AttackLevel[0]); else if (curCurv == CurveState.lattack) LWeapon[wli].script?.EffectOff(AttackLevel[1]);
         FinishCurve(curCurv, startPending);
     }
 
@@ -476,7 +481,7 @@ public class Player : MonoBehaviour
     int cwri = 0;
     public void JustChangeRWeapon(int dr)
     {
-        if (wri == dr) return;
+        if (cwri == dr) return;
         RWeapon[cwri].obj.SetActive(false); cwri = dr; RWeapon[cwri].obj.SetActive(true);
         anim.SetWeight(2,1); anim.SetTrigger("RSwap");
     }
@@ -504,15 +509,15 @@ public class Player : MonoBehaviour
     {
         if (!MoveAble || OnCurve) return;
         if (opv & value.isPressed) return;
-        _OnChangeWeapon = true;
+        if(ui.DynSwap) _OnChangeWeapon = true;
         opv = value.isPressed;
         ui.TogglePalet(opv);
     }
     void OnScroll(InputValue value)
     {
-        if (!ui.swp.gameObject.activeSelf || Time.time - CatchScroll < 0.1f || OnCurve) return;
+        if (Time.time - CatchScroll < 0.1f || OnCurve) return;
         var scrollV = value.Get<float>(); if (scrollV == 0) return;
-        ui.swp.SlideWeapon(scrollV > 0); CatchScroll = Time.time; 
+        if (ui.Slide(scrollV > 0)) { CatchScroll = Time.time; _OnChangeWeapon = true; }
     }
     bool onDouble = false;
     void OnDouble(InputValue value)

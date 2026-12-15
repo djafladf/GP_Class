@@ -2,14 +2,11 @@ Shader "Staff/Spiral LED (URP)"
 {
     Properties
     {
-        [HDR] _CoreColor ("Center Color", Color) = (1, 0.72, 0.85, 1)
-        [HDR] _EdgeColor ("Edge Color", Color) = (0.58, 0.025, 0.20, 1)
-        _CoreIntensity ("Center HDR Intensity", Range(0, 6)) = 1.85
-        _EdgeIntensity ("Edge HDR Intensity", Range(0, 6)) = 0.85
-        _EmissionStrength ("Overall Emission", Range(0, 4)) = 1
+        _CoreColor ("Center Color", Color) = (1, 0.72, 0.85, 1)
+        _EdgePower ("Edge Power", Range(0.4,0.8)) = 0.8
+        
         _CoreWidth ("Center Glow Width", Range(0.05, 1)) = 0.82
         _GradientHardness ("Gradient Hardness", Range(0.25, 5)) = 1.25
-        _HDRLimit ("HDR Peak Limit", Range(0.5, 8)) = 2.5
 
         [Toggle] _FlowEnabled ("Enable Energy Flow", Float) = 0
         _FlowSpeed ("Flow Speed (Loops per Second)", Range(-2, 2)) = 0.35
@@ -37,13 +34,9 @@ Shader "Staff/Spiral LED (URP)"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _CoreColor;
-                float4 _EdgeColor;
-                float _CoreIntensity;
-                float _EdgeIntensity;
-                float _EmissionStrength;
+                float _EdgePower;
                 float _CoreWidth;
                 float _GradientHardness;
-                float _HDRLimit;
                 float _FlowEnabled;
                 float _FlowSpeed;
                 float _FlowWidth;
@@ -82,9 +75,9 @@ Shader "Staff/Spiral LED (URP)"
                 float profile = 1.0 - smoothstep(0.0, max(_CoreWidth, 0.001), fromCenter);
                 float core = pow(profile, max(_GradientHardness, 0.001));
 
-                float3 coreColor = _CoreColor.rgb * _CoreIntensity;
-                float3 edgeColor = _EdgeColor.rgb * _EdgeIntensity;
-                float3 emission = lerp(edgeColor, coreColor, core) * _EmissionStrength;
+                float3 coreColor = _CoreColor.rgb;
+                float3 edgeColor = coreColor * _EdgePower;
+                float3 emission = lerp(edgeColor, coreColor, core);
 
                 if (_FlowEnabled > 0.5)
                 {
@@ -93,10 +86,6 @@ Shader "Staff/Spiral LED (URP)"
                     float pulse = 1.0 - smoothstep(0.0, max(_FlowWidth * 0.5, 0.001), distanceToPulse);
                     emission += _CoreColor.rgb * (pulse * core * _FlowIntensity);
                 }
-
-                // Limit peak RGB together so extreme settings retain their hue.
-                float peak = max(emission.r, max(emission.g, emission.b));
-                emission *= min(1.0, _HDRLimit / max(peak, 0.0001));
                 return half4(emission, 1.0);
             }
             ENDHLSL

@@ -46,10 +46,10 @@ public class TransOne : MonoBehaviour
             if (UseLocal) b = a + b;
             act = tp switch { TT.Scale => UpdateScale, TT.Rotation => UpdateRot, _ => UpdatePos };
             one = new TOne<Vector3>(time, act, a, b)
-                .SetLink(gameObject, lt).SetType(type).SetComplete(OEnd);
+                .SetLink(gameObject, lt).SetType(type).SetComplete(OEnd).SetQuitLerp(QuitIsEnd);
             if (es[0] == Ease.Custom) one = one.SetEase(cv[0]); else one = one.SetEase(es[0]);
             Two = new TOne<Vector3>(time, act, b, a).SetLink(gameObject, lt).SetType(type)
-                .SetLink(gameObject, lt).SetType(type).SetComplete(CEnd);
+                .SetLink(gameObject, lt).SetType(type).SetComplete(CEnd).SetQuitLerp(QuitIsEnd);
             if (es[1] == Ease.Custom) Two = Two.SetEase(cv[1]); else Two = Two.SetEase(es[1]);
         }
 

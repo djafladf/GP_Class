@@ -321,8 +321,8 @@ AnimatorStateTransition:
   m_ExitTime: 0
   m_HasExitTime: 1
   m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
+  m_InterruptionSource: 1
+  m_OrderedInterruption: 0
   m_CanTransitionToSelf: 1
 --- !u!1102 &-8050962423118154486
 AnimatorState:
@@ -451,8 +451,8 @@ AnimatorStateTransition:
   m_ExitTime: 0.9
   m_HasExitTime: 1
   m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
+  m_InterruptionSource: 1
+  m_OrderedInterruption: 0
   m_CanTransitionToSelf: 1
 --- !u!206 &-7772100919379724260
 BlendTree:
@@ -759,7 +759,7 @@ AnimatorStateMachine:
   m_ChildStateMachines:
   - serializedVersion: 1
     m_StateMachine: {fileID: 1168968555738330769}
-    m_Position: {x: -540, y: 10, z: 0}
+    m_Position: {x: -550, y: -20, z: 0}
   - serializedVersion: 1
     m_StateMachine: {fileID: -977555290516490980}
     m_Position: {x: -520, y: 170, z: 0}
@@ -774,11 +774,11 @@ AnimatorStateMachine:
   - {fileID: 8577387066800308093}
   m_EntryTransitions: []
   m_StateMachineTransitions:
-  - first: {fileID: 1097028537862141891}
-    second: []
   - first: {fileID: 1168968555738330769}
     second:
     - {fileID: -7232495541888530913}
+  - first: {fileID: 1097028537862141891}
+    second: []
   m_StateMachineBehaviours: []
   m_AnyStatePosition: {x: -270, y: -130, z: 0}
   m_EntryPosition: {x: -230, y: 340, z: 0}
@@ -2376,8 +2376,8 @@ AnimatorStateTransition:
   m_ExitTime: 0.9
   m_HasExitTime: 1
   m_HasFixedDuration: 1
-  m_InterruptionSource: 0
-  m_OrderedInterruption: 1
+  m_InterruptionSource: 1
+  m_OrderedInterruption: 0
   m_CanTransitionToSelf: 1
 --- !u!1101 &774994297245266401
 AnimatorStateTransition:
@@ -2446,7 +2446,7 @@ AnimatorStateMachine:
     m_Position: {x: 900, y: 240, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5171861953355328101}
-    m_Position: {x: 930, y: 90, z: 0}
+    m_Position: {x: 880, y: 100, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -7882845724918581747}
     m_Position: {x: 420, y: -40, z: 0}

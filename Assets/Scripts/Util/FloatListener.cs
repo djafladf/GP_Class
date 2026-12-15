@@ -19,4 +19,9 @@ public class FloatListener : Buttons
     {
         GameManager.instance.FloatM.Close(ind);
     }
+
+    private void OnDisable()
+    {
+        OutPointer(null);
+    }
 }

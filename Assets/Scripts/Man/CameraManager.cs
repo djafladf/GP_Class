@@ -47,33 +47,35 @@ public class CameraManager : MonoBehaviour
             if (drLock.sqrMagnitude >= 1f) orbs[1].HorizontalAxis.Value = Mathf.Atan2(drLock.x, drLock.z) * Mathf.Rad2Deg;
             LockOrbs[1].position = Vector3.Lerp(LockOrbs[0].position, CurLock.position, 0.4f);
         }
-
-        aDeg = Mathf.Repeat(90f - MainCam.transform.eulerAngles.y, 360f);
-        float delta;
-        for (int i = 0; i < 4; i++)
+        else
         {
-            delta = Mathf.DeltaAngle(ddp[i], aDeg);
-            if (Mathf.Abs(delta) <= 100) { Pins[i].SetActive(true); Pins[i].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
-            else Pins[i].SetActive(false);
-        }
-        int l = 0;
-        Vector3 pPos = LockOrbs[0].position;
-        Vector3 cnt = BossObj.position - pPos;
-        float deg = Mathf.Atan2(cnt.z, cnt.x) * Mathf.Rad2Deg;
-        delta = Mathf.DeltaAngle(deg, aDeg);
-        if (Mathf.Abs(delta) <= 100) { Pins[4].SetActive(true); Pins[4].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
-        else Pins[4].SetActive(false);
-
-        foreach (var j in DetectObjs)
-        {
-            cnt = j.position - pPos;
-            deg = Mathf.Atan2(cnt.z, cnt.x) * Mathf.Rad2Deg;
+            aDeg = Mathf.Repeat(90f - MainCam.transform.eulerAngles.y, 360f);
+            float delta;
+            for (int i = 0; i < 4; i++)
+            {
+                delta = Mathf.DeltaAngle(ddp[i], aDeg);
+                if (Mathf.Abs(delta) <= 100) { if (!Pins[i].activeInHierarchy) Pins[i].SetActive(true); Pins[i].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
+                else if (Pins[i].activeInHierarchy) Pins[i].SetActive(false);
+            }
+            int l = 0;
+            Vector3 pPos = LockOrbs[0].position;
+            Vector3 cnt = BossObj.position - pPos;
+            float deg = Mathf.Atan2(cnt.z, cnt.x) * Mathf.Rad2Deg;
             delta = Mathf.DeltaAngle(deg, aDeg);
-            if (Mathf.Abs(delta) <= 100) { EPins[l].SetActive(true); EPins[l].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
-            l++;
-            // 일단 l이 Pool 개수 넘어가는건 가정하지 않음
+            if (Mathf.Abs(delta) <= 100) { if (Pins[4].activeInHierarchy) Pins[4].SetActive(true); Pins[4].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
+            else if (Pins[4].activeInHierarchy) Pins[4].SetActive(false);
         }
-        for (int i = l; i < EPins.Count; i++) EPins[i].SetActive(false);
+
+        //foreach (var j in DetectObjs)
+        //{
+        //    cnt = j.position - pPos;
+        //    deg = Mathf.Atan2(cnt.z, cnt.x) * Mathf.Rad2Deg;
+        //    delta = Mathf.DeltaAngle(deg, aDeg);
+        //    if (Mathf.Abs(delta) <= 100) { EPins[l].SetActive(true); EPins[l].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
+        //    l++;
+        //    // 일단 l이 Pool 개수 넘어가는건 가정하지 않음
+        //}
+        //for (int i = l; i < EPins.Count; i++) EPins[i].SetActive(false);
     }
 
     Vector3 _f, _r;
@@ -88,9 +90,11 @@ public class CameraManager : MonoBehaviour
     public void ToLock(Transform To = null)
     {
         if (To != null) CurLock = To;
-        if(!AllowSameLock) OnUse.Add(CurLock);
+        if (!AllowSameLock) OnUse.Add(CurLock);
         LockCheck = true;
         FC[1].Priority = 20;
+        if (Pins[4].activeInHierarchy) Pins[4].SetActive(false);
+        Nav.gameObject.SetActive(false);
     }
     public void UnLock()
     {
@@ -103,6 +107,7 @@ public class CameraManager : MonoBehaviour
         FC[1].Priority = 0;
         CurLock = null; LockCheck = false;
         OnUse.Clear(); LockPQ.Clear();
+        Nav.gameObject.SetActive(true);
     }
 
 
@@ -112,7 +117,7 @@ public class CameraManager : MonoBehaviour
         FC[cami].LookAt = Look;
 
     }
-    public void CamSetting(int cami = 0, float fov = 60,bool IsDist = false)
+    public void CamSetting(int cami = 0, float fov = 60, bool IsDist = false)
     {
         if (IsDist) orbs[cami].Radius = fov;
         else FC[cami].Lens.FieldOfView = fov;
@@ -192,13 +197,13 @@ public class CameraManager : MonoBehaviour
 
     CinemachineInputAxisController.Controller[] Conts = new CinemachineInputAxisController.Controller[2];
     CinemachineRotationComposer[] CRots = new CinemachineRotationComposer[2];
-    
-    public void FOV1(Vector3 value)   { FC[0].Lens.FieldOfView = value.x; GameManager.GStat.FOV[0] = value.x; }
-    public void FOV2(Vector3 value)   { FC[1].Lens.FieldOfView = value.x; GameManager.GStat.FOV[1] = value.x; }
-    public void SensH(Vector3 value)  { Conts[0].Input.Gain = 3 * value.x; GameManager.GStat.ScrollH = value.x; }
-    public void SensV(Vector3 value)  { Conts[1].Input.Gain = -2 * value.x; GameManager.GStat.ScrollH = value.x; }
-    public void Dist1(Vector3 value)  { orbs[0].Radius = value.x; GameManager.GStat.CamDist[0] = value.x; }
-    public void Dist2(Vector3 value)  { orbs[1].Radius = value.x; GameManager.GStat.CamDist[1] = value.x; }
+
+    public void FOV1(Vector3 value) { FC[0].Lens.FieldOfView = value.x; GameManager.GStat.FOV[0] = value.x; }
+    public void FOV2(Vector3 value) { FC[1].Lens.FieldOfView = value.x; GameManager.GStat.FOV[1] = value.x; }
+    public void SensH(Vector3 value) { Conts[0].Input.Gain = 3 * value.x; GameManager.GStat.ScrollH = value.x; }
+    public void SensV(Vector3 value) { Conts[1].Input.Gain = -2 * value.x; GameManager.GStat.ScrollH = value.x; }
+    public void Dist1(Vector3 value) { orbs[0].Radius = value.x; GameManager.GStat.CamDist[0] = value.x; }
+    public void Dist2(Vector3 value) { orbs[1].Radius = value.x; GameManager.GStat.CamDist[1] = value.x; }
     public void DampV1(Vector3 value) { CRots[0].Damping.y = value.x; GameManager.GStat.DampV[0] = value.x; }
     public void DampV2(Vector3 value) { CRots[1].Damping.y = value.x; GameManager.GStat.DampV[1] = value.x; }
     public void DampH1(Vector3 value) { CRots[0].Damping.x = value.x; GameManager.GStat.DampH[0] = value.x; }

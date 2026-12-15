@@ -61,7 +61,7 @@ public class DataManager : MonoBehaviour
     public ItemInfo<Weapon> MakeWeapon(int code)
     {
         var t = Weapon[code].Clone(); t.obj = Instantiate(t.Asset.Obj);
-        t.obj.TryGetComponent<ItemEffect>(out t.effect);
+        t.obj.TryGetComponent<WeaponScript>(out t.script); if (t.script != null) t.script.info = t.Asset;
         return t;
     }
 }

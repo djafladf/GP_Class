@@ -123,6 +123,7 @@ public class TOne<T>
     {
         if(lkType != LinkType.None)if ((link == null & lkType == LinkType.Destroy) || (!link.activeInHierarchy & lkType == LinkType.Disable)) return true;
         st += t * dp;
+        
         if (st >= 1f)
         {
             action?.Invoke(b);
@@ -132,7 +133,9 @@ public class TOne<T>
         if (type)
         {
             float p = es == Ease.Custom ? cv.Evaluate(st) : MathUtil.Evaluate(es, st);
-            action?.Invoke(lerp(a, b, p));
+            var s = lerp(a, b, p);
+            //if(typeof(T) == typeof(float))Debug.Log($"prosess : {st},value : {s}");
+            action?.Invoke(s);
         }
         return false;
     }

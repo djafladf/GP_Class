@@ -52,30 +52,6 @@ public class Weapon : Item, ISerializationCallbackReceiver
         return PD;
     }
 
-    public AttackClip GetNextInfo(CurveState c, ref int Level, bool TH = false, bool ds = false)
-    {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? ac.TwoRoll : ac.OneRoll;
-        else if (ds) return TH ? ac.TwoDash : ac.OneDash;
-        return TH ? ac.Two[Level] : ac.One[Level];
-    }
-
-    public AnimationClip GetNextClip(CurveState c, ref int Level, bool TH = false, bool ds = false)
-    {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? ac.TwoRoll.Clip : ac.OneRoll.Clip;
-        else if (ds) return TH ? ac.TwoDash.Clip : ac.OneDash.Clip;
-        return TH ? ac.Two[Level].Clip : ac.One[Level].Clip;
-    }
-
-    public float GetStUse(CurveState c, int Level = 0, bool TH = false, bool ds = false)
-    {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? ac.Two.Count : ac.One.Count)) Level = TH ? ac.RepeatLevel[1] : ac.RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? ac.TwoRoll.StUsement : ac.OneRoll.StUsement;
-        else if (ds) return TH ? ac.TwoDash.StUsement : ac.OneDash.StUsement;
-        return TH ? ac.Two[Level].StUsement : ac.One[Level].StUsement;
-    }
-
     public void OnBeforeSerialize() { }
     public void OnAfterDeserialize()
     {

@@ -21,21 +21,17 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: x
-  m_Shader: {fileID: 4800000, guid: 933532a4fcc9baf4fa0491de14d08ed7, type: 3}
+  m_Shader: {fileID: 4800000, guid: 7e681e34eefda2b42a5ea77b53cf1cfb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
-  m_ValidKeywords:
-  - _EMISSION
-  - _ENVIRONMENTREFLECTIONS_OFF
-  - _SPECULARHIGHLIGHTS_OFF
-  - _SPECULAR_SETUP
-  m_InvalidKeywords: []
-  m_LightmapFlags: 2
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _FLOWENABLED_ON
+  m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
   m_CustomRenderQueue: -1
-  stringTagMap:
-    RenderType: Opaque
+  stringTagMap: {}
   disabledShaderPasses:
   - MOTIONVECTORS
   m_LockedProperties: 
@@ -109,8 +105,8 @@ Material:
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CoreIntensity: 2
-    - _CoreWidth: 0.82
+    - _CoreIntensity: 4
+    - _CoreWidth: 0.7
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -119,10 +115,10 @@ Material:
     - _DstBlendAlpha: 0
     - _EdgeAmount: 0.15
     - _EdgeIntensity: 1
-    - _EdgePower: 3
+    - _EdgePower: 0.8
     - _EmissionStrength: 1
-    - _EnvironmentReflections: 0
-    - _FlowEnabled: 0
+    - _EnvironmentReflections: 1
+    - _FlowEnabled: 1
     - _FlowIntensity: 0.85
     - _FlowSpeed: 0.35
     - _FlowWidth: 0.14
@@ -130,8 +126,8 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _GlowStrength: 3
-    - _GradientHardness: 1.25
-    - _HDRLimit: 2.5
+    - _GradientHardness: 0.25
+    - _HDRLimit: 3
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
@@ -140,19 +136,19 @@ Material:
     - _SampleGI: 0
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
-    - _SpecularHighlights: 0
+    - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
     - _Surface: 0
-    - _WorkflowMode: 0
+    - _WorkflowMode: 1
     - _XRMotionVectorsPass: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CoreColor: {r: 0.2, g: 0.2, b: 0.2, a: 1}
-    - _EdgeColor: {r: 0.025, g: 0.025, b: 0.025, a: 1}
-    - _EmissionColor: {r: 1, g: 1, b: 1, a: 1}
+    - _CoreColor: {r: 0.5176471, g: 0.5176471, b: 0.5176471, a: 1}
+    - _EdgeColor: {r: 0.69803923, g: 0.10196079, b: 0.29803923, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlowColor: {r: 1, g: 0.32, b: 0.58, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []

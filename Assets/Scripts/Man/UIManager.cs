@@ -36,6 +36,7 @@ public class UIManager : MonoBehaviour
             Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
         }
         StatUi.SetActive(false);
+        SetSwp(3);
     }
     #region Weapon
     [Header("Weapon Settings")]
@@ -43,22 +44,33 @@ public class UIManager : MonoBehaviour
     [SerializeField] public GameObject[] MiniInven; // Magic, L, Consume, R;
     [SerializeField] Image[] MiniSpr;
     [SerializeField] public Pallet plt;
+    [SerializeField] Transform WLiner;
+    [HideInInspector] public bool DynSwap = false;
 
     public void TogglePalet(bool o)
     {
         if (swp.gameObject.activeSelf) return;
         if (o) plt.On(); else plt.Off();
-        if(o == false && plt.curs != -1)
-        {
-            swpLi = plt.curs;
-            // 일단 Right만 실험( 나머지의 UI적 기능 자체는 되는건 확인함.)
-            if (plt.curs == 3)
-            {
-                for (int i = 0; i < 4; i++) if (i != plt.curs) MiniInven[i].SetActive(false);
-                swp.Init(MiniInven[plt.curs].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini);
-            }
-        }
+        if (o == false && plt.curs != -1) SetSwp(plt.curs);
     }
+
+    public void SetSwp(int id)
+    {
+        swpLi = id;
+        WLiner.transform.position = MiniInven[swpLi].transform.position;
+        if(id == 3) swp.Init(MiniInven[swpLi].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini, DynSwap);
+    }
+
+    public bool Slide(bool iu)
+    {
+        if (swpLi != 3) return false;
+        if (!swp.gameObject.activeInHierarchy) { swp.GOn(); for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false); }
+        if (plt.gameObject.activeInHierarchy) return false;
+        swp.SlideWeapon(iu);
+        return true;
+    }
+
+
     public void ApplyExetern(int id, Sprite sp) => MiniSpr[id].sprite = sp;
     int swpLi;
     public void ApplyMini(int id)

@@ -23,13 +23,12 @@ public class Swaper : MonoBehaviour
     }
     List<Sprite> sprSet;
     int sL, sI,isI;
-    public void Init(Transform at, List<Sprite> refSet, int StIndex, Action<int> ef = null, Action<int> ed = null)
+    public void Init(Transform at, List<Sprite> refSet, int StIndex, Action<int> ef = null, Action<int> ed = null, bool On = false)
     {
         sprSet = refSet; transform.position = at.position; sL = sprSet.Count; isI = sI = StIndex;
         ChangeEffectFunc = ef; ChangeEndFunc = ed;
         Ims[At(1)].sprite = refSet[(sI + sL - 1) % sL]; Ims[At(2)].sprite = refSet[sI]; Ims[At(3)].sprite = refSet[(sI + 1)%sL];
-        gameObject.SetActive(true);
-        Invoke("AutoClose", 2);
+        if(On)GOn();
     }
 
     public void SlideWeapon(bool IsUp)
@@ -43,6 +42,11 @@ public class Swaper : MonoBehaviour
     {
         ChangeEndFunc?.Invoke(sI);
         gameObject.SetActive(false);
+    }
+    public void GOn()
+    {
+        gameObject.SetActive(true);
+        Invoke("AutoClose", 2);
     }
 
     int Head = 0;

@@ -1,7 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,7 +19,7 @@ public class FloatMessage : MonoBehaviour
             InfRect = GetComponent<RectTransform>();
             MainText = transform.GetChild(1).GetComponent<TMP_Text>();
             Im = transform.GetChild(0).GetComponent<Image>();
-            ImRect = Im.GetComponent<RectTransform>();
+            ImRect = Im.rectTransform;
             gameObject.SetActive(false);
         }
         else Destroy(gameObject);
@@ -29,22 +27,33 @@ public class FloatMessage : MonoBehaviour
 
     Vector2 MousePos;
     Vector2 MySize;
-    Vector2 MaxSize;
+
+    float gap = 12f;
     private void Update()
     {
-        MousePos = Input.mousePosition; 
-        MousePos.x = Mathf.Clamp(MousePos.x + MySize.x, MySize.x, MaxSize.x); MousePos.y = Mathf.Clamp(MousePos.y + MySize.y, MySize.y, MaxSize.y);
-        transform.position = MousePos;
+        UpdatePos();
     }
 
-    int LastInd = 0;
+    void UpdatePos()
+    {
+        MousePos = Input.mousePosition;
+        Vector2 size = ParentRect.rect.size;
+        MousePos.x += (MousePos.x + MySize.x * 2 + gap > size.x ? -1 : 1)* (MySize.x + gap);
+        MousePos.y += (MousePos.y + MySize.y * 2 + gap > size.y ? -1 : 1) * (MySize.y + gap);
+        MousePos.x = Mathf.Clamp(MousePos.x, MySize.x, size.x - MySize.x);
+        MousePos.y = Mathf.Clamp(MousePos.y, MySize.y, size.y - MySize.y);
+
+        InfRect.position = MousePos;
+    }
+
+    ReserveSystem<int> res = new();
 
     public int Register()
     {
-        return LastInd++;
+        return res.Register(0);
     }
 
-    int CurUseInd;
+    int CurUseInd = -1;
 
     IEnumerator AutoClosing(float t)
     {
@@ -64,22 +73,25 @@ public class FloatMessage : MonoBehaviour
         } 
         else Im.gameObject.SetActive(false);
         gameObject.SetActive(true); CurUseInd = ind;
+        MainText.ForceMeshUpdate();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(MainText.rectTransform);
         LayoutRebuilder.ForceRebuildLayoutImmediate(InfRect);
-        LayoutRebuilder.ForceRebuildLayoutImmediate(ParentRect);
-        MySize = InfRect.rect.size * 0.5f; MaxSize = ParentRect.rect.size - MySize;
-        if(ClosingCor != null) StopCoroutine(ClosingCor);
+        MySize = InfRect.rect.size * 0.5f;
+        UpdatePos();
+        if (ClosingCor != null) StopCoroutine(ClosingCor);
         if (closingTime != -1) ClosingCor = StartCoroutine(AutoClosing(closingTime));
         else ClosingCor = null;
     }
 
     public void Close(int ind, bool MasterKey = false)
     {
-        if (CurUseInd == ind | MasterKey)
+        if (!res.Content.ContainsKey(ind) && !MasterKey) return;
+        if (CurUseInd == ind || MasterKey)
         {
+            CurUseInd = -1;
             if (ClosingCor != null) StopCoroutine(ClosingCor);
             ClosingCor = null;
             gameObject.SetActive(false);
-            MainText.text = "";
         }
     }
 }

@@ -25,7 +25,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _FLOWENABLED_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -105,7 +106,7 @@ Material:
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _CoreIntensity: 4
-    - _CoreWidth: 0.5
+    - _CoreWidth: 0.7
     - _Cull: 2
     - _Cutoff: 0.5
     - _DetailAlbedoMapScale: 1
@@ -114,11 +115,11 @@ Material:
     - _DstBlendAlpha: 0
     - _EdgeAmount: 0.15
     - _EdgeIntensity: 1
-    - _EdgePower: 3
+    - _EdgePower: 0.8
     - _EmissionStrength: 1
     - _EnvironmentReflections: 1
-    - _FlowEnabled: 0
-    - _FlowIntensity: 0.85
+    - _FlowEnabled: 1
+    - _FlowIntensity: 0.54
     - _FlowSpeed: 0.35
     - _FlowWidth: 0.14
     - _GlossMapScale: 0
@@ -145,7 +146,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _CoreColor: {r: 61.73994, g: 34.129704, b: 48.673584, a: 1}
+    - _CoreColor: {r: 1, g: 1, b: 1, a: 1}
     - _EdgeColor: {r: 0.9646866, g: 0.5332766, b: 0.76052475, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
     - _GlowColor: {r: 1, g: 0.32, b: 0.58, a: 1}

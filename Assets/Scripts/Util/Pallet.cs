@@ -31,20 +31,20 @@ public class Pallet : MonoBehaviour
     private void Awake()
     {
         rct = GetComponent<RectTransform>();
-        TxPos = new Vector2[Tiles,2]; ImPos = new Vector2[Tiles,2];
-        Piece = new Image[Tiles]; Texts = new TMP_Text[Tiles]; Mini = new Image[Tiles]; Selected = new Action[Tiles]; 
-        for(int i = 0; i < Tiles; i++)
+        TxPos = new Vector2[Tiles, 2]; ImPos = new Vector2[Tiles, 2];
+        Piece = new Image[Tiles]; Texts = new TMP_Text[Tiles]; Mini = new Image[Tiles]; Selected = new Action[Tiles];
+        for (int i = 0; i < Tiles; i++)
         {
             var gt = PParent.GetChild(i);
             Piece[i] = gt.GetComponent<Image>(); Texts[i] = gt.GetChild(0).GetComponent<TMP_Text>(); Mini[i] = gt.GetChild(1).GetComponent<Image>();
             Piece[i].sprite = spr[0]; Texts[i].color = cr[0]; Mini[i].color = cr[0];
-            TxPos[i, 0] = Texts[i].transform.localPosition; TxPos[i, 1] = TxPos[i, 0] * 1.1f; 
+            TxPos[i, 0] = Texts[i].transform.localPosition; TxPos[i, 1] = TxPos[i, 0] * 1.1f;
             ImPos[i, 0] = Mini[i].transform.localPosition; ImPos[i, 1] = ImPos[i, 0] * 1.1f;
         }
-        rad = Mid.sizeDelta.x * 0.15f;  mrad = rad * rad;
+        rad = Mid.sizeDelta.x * 0.15f; mrad = rad * rad;
         oPrad = 360f / Tiles; ofset = oPrad * 0.5f;
-        gameObject.SetActive(false); 
-        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetLink(gameObject, LinkType.Disable).SetComplete(()=>tt=-1).SetQuitLerp(true);
+        gameObject.SetActive(false);
+        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetLink(gameObject, LinkType.Disable).SetComplete(() => { tt = -1; if(oof) gameObject.SetActive(false); }).SetQuitLerp(true);
     }
 
     public void Init(List<string> ta, List<Action> sa)
@@ -86,20 +86,20 @@ public class Pallet : MonoBehaviour
         rct.localScale = t;
     }
     TOne<Vector3> to;
-    int tt = -1;
+    int tt = -1; bool oof = false;
     public void On()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
         to.SetAB(transform.localScale,Vector3.one).SetEase(Ease.OutBack);
         tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = true;
-        gameObject.SetActive(true);
+        gameObject.SetActive(true); oof = false;
     }
     public void Off()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
         to.SetAB(transform.localScale,Vector3.zero).SetEase(Ease.OutQuad);
         tt = GameManager.instance.tick.Regist(to);
-        Cursor.visible = false;
+        Cursor.visible = false; oof = true;
     }
 }
