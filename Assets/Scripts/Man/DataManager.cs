@@ -55,13 +55,19 @@ public class DataManager : MonoBehaviour
 
     void Start()
     {
-        for (int i = 0; i < RWeapon.Count; i++) GameManager.instance.PlayerScript.AddWeapon(i, RWeapon[i], true);
+        var player = GameManager.instance.PlayerScript;
+        for (int i = 0; i < RWeapon.Count; i++)
+            player.AddWeapon(i, RWeapon[i].obj.GetComponent<WeaponScript>(), true);
+
         GameManager.instance.UI.ApplyExetern(3, RWeapon[0].Asset.Im);
     }
+
     public ItemInfo<Weapon> MakeWeapon(int code)
     {
-        var t = Weapon[code].Clone(); t.obj = Instantiate(t.Asset.Obj);
-        t.obj.TryGetComponent<WeaponScript>(out t.script); if (t.script != null) t.script.info = t.Asset;
-        return t;
+        var item = Weapon[code].Clone();
+        var prefab = item.Asset.Obj;
+        if (!prefab.TryGetComponent(out WeaponScript template)) throw new MissingComponentException($"{prefab.name} requires a WeaponScript on its root.");
+        var weapon = Instantiate(template); item.obj = weapon.gameObject; weapon.Init(item);
+        return item;
     }
 }

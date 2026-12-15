@@ -79,7 +79,7 @@ public class Swaper : MonoBehaviour
                 yield return null;
             }
             Head = (Head + (IsRightNow ? 4 : 1)) % 5;
-            SlideCount -=dir; sI = (sI + sL + dir) % sL;
+            SlideCount -=dir; sI = (sI + sL - dir) % sL;
             ChangeEffectFunc?.Invoke(sI);
         }
         SliderCor = null;

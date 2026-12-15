@@ -2,37 +2,25 @@ using UnityEngine;
 
 public class WeaponScript : MonoBehaviour
 {
-    public Weapon info;
+    public ItemInfo<Weapon> Item { get; private set; }
+    public Weapon Info => Item.Asset;
+    protected int StartInd;
 
-    public int StartInd = 0;
-
-    public AttackClip GetNextInfo(CurveState c, ref int Level, bool TH = false, bool ds = false)
+    // Bound by DataManager after Instantiate, before the weapon is equipped.
+    public void Init(ItemInfo<Weapon> item)
     {
-        if (c != CurveState.none)
-        {
-            Level = Level + 1;
-            if (Level >= (TH ? info.ac.Two.Count : info.ac.One.Count)) Level = TH ? info.ac.RepeatLevel[1] : info.ac.RepeatLevel[0];
-        }
-        else Level = StartInd;
-        if (c == CurveState.roll) return TH ? info.ac.TwoRoll : info.ac.OneRoll;
-        else if (ds) return TH ? info.ac.TwoDash : info.ac.OneDash;
-        return TH ? info.ac.Two[Level] : info.ac.One[Level];
+        Item = item;
     }
 
-    public AnimationClip GetNextClip(CurveState c, ref int Level, bool TH = false, bool ds = false)
+    public virtual AttackClip GetNextInfo(CurveState previous, ref int level, bool twoHanded = false, bool dash = false)
     {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? info.ac.Two.Count : info.ac.One.Count)) Level = TH ? info.ac.RepeatLevel[1] : info.ac.RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? info.ac.TwoRoll.Clip : info.ac.OneRoll.Clip;
-        else if (ds) return TH ? info.ac.TwoDash.Clip : info.ac.OneDash.Clip;
-        return TH ? info.ac.Two[Level].Clip : info.ac.One[Level].Clip;
-    }
-
-    public float GetStUse(CurveState c, int Level = 0, bool TH = false, bool ds = false)
-    {
-        if (c != CurveState.none) { Level = Level + 1; if (Level >= (TH ? info.ac.Two.Count : info.ac.One.Count)) Level = TH ? info.ac.RepeatLevel[1] : info.ac.RepeatLevel[0]; }
-        if (c == CurveState.roll) return TH ? info.ac.TwoRoll.StUsement : info.ac.OneRoll.StUsement;
-        else if (ds) return TH ? info.ac.TwoDash.StUsement : info.ac.OneDash.StUsement;
-        return TH ? info.ac.Two[Level].StUsement : info.ac.One[Level].StUsement;
+        var clips = Info.ac;
+        var chain = twoHanded ? clips.Two : clips.One;
+        if (previous == CurveState.none){level = StartInd;}
+        else if (++level >= chain.Count) level = clips.RepeatLevel[twoHanded ? 1 : 0];
+        if (previous == CurveState.roll) return twoHanded ? clips.TwoRoll : clips.OneRoll;
+        if (dash) return twoHanded ? clips.TwoDash : clips.OneDash;
+        return chain[level];
     }
 
     public virtual void CanPay() { }

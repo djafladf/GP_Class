@@ -47,11 +47,12 @@ public class UIManager : MonoBehaviour
     [SerializeField] Transform WLiner;
     [HideInInspector] public bool DynSwap = false;
 
-    public void TogglePalet(bool o)
+    public bool TogglePalet(bool o)
     {
-        if (swp.gameObject.activeSelf) return;
+        if (swp.gameObject.activeSelf) return false;
         if (o) plt.On(); else plt.Off();
         if (o == false && plt.curs != -1) SetSwp(plt.curs);
+        return true;
     }
 
     public void SetSwp(int id)
@@ -63,9 +64,9 @@ public class UIManager : MonoBehaviour
 
     public bool Slide(bool iu)
     {
-        if (swpLi != 3) return false;
+        if (swpLi != 3) return false;  // 이거는 일단 Test용(나머지 0,1,2는 안만들어져서)
+        if (plt.IsOpen) return false;
         if (!swp.gameObject.activeInHierarchy) { swp.GOn(); for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false); }
-        if (plt.gameObject.activeInHierarchy) return false;
         swp.SlideWeapon(iu);
         return true;
     }

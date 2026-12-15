@@ -218,7 +218,6 @@ public class ItemInfo<T> where T : Item
     [HideInInspector] public int ItemID; // DB에서 분류용
     [HideInInspector] public int lv;
     [HideInInspector] public Vector2Int InventAt;
-    [HideInInspector] public WeaponScript script;
 
     public ItemInfo<T> Clone() => (ItemInfo<T>) MemberwiseClone();
     //public static bool operator !=(ItemInfo<T> a, ItemInfo<T> b) => !a.Equals(b);

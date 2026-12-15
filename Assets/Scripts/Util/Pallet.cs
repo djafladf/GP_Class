@@ -87,6 +87,7 @@ public class Pallet : MonoBehaviour
     }
     TOne<Vector3> to;
     int tt = -1; bool oof = false;
+    public bool IsOpen => gameObject.activeInHierarchy && !oof;
     public void On()
     {
         GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
