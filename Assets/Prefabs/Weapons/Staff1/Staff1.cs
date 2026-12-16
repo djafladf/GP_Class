@@ -60,6 +60,7 @@ public class Staff1 : WeaponScript
         if (i == 0)
         {
             float mt = (MaxEnergy - energy) * 2 * rMe;
+
             et = et.SetTo(mt);
             et = et.SetAB(energy, 3);
             ps.Play();

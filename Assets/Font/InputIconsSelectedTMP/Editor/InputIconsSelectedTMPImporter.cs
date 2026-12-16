@@ -13,9 +13,9 @@ using UnityEngine;
 /// </summary>
 public static class InputIconsSelectedTMPImporter
 {
-    const string Root = "Assets/InputIconsSelectedTMP";
+    const string Root = "Assets/Font/InputIconsSelectedTMP";
     const int Size = 2048;
-    const int Count = 114;
+    static int SpriteCount(bool white) => white ? 116 : 114;
 
     [Serializable] class Entry
     {
@@ -48,9 +48,10 @@ public static class InputIconsSelectedTMPImporter
         var mapAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + (white ? "/White/input_icons_white_map.json" : "/Black/input_icons_black_map.json"));
         if (importer == null || mapAsset == null) { Debug.LogError("Missing atlas or map: " + path); return false; }
         var map = JsonUtility.FromJson<Map>(mapAsset.text);
-        if (map == null || map.sprites == null || map.count != Count || map.sprites.Length != Count ||
+        int count = SpriteCount(white);
+        if (map == null || map.sprites == null || map.count != count || map.sprites.Length != count ||
             map.atlas_width != Size || map.atlas_height != Size)
-        { Debug.LogError("Incorrect icon map: expected 114 entries, atlas 2048x2048."); return false; }
+        { Debug.LogError($"Incorrect icon map: expected {count} entries, atlas 2048x2048."); return false; }
         var unique = new HashSet<string>(StringComparer.Ordinal);
         foreach (var e in map.sprites)
             if (e == null || string.IsNullOrEmpty(e.name) || !unique.Add(e.name) ||
@@ -76,9 +77,9 @@ public static class InputIconsSelectedTMPImporter
         provider.InitSpriteEditorDataProvider();
         var oldIds = new Dictionary<string, GUID>(StringComparer.Ordinal);
         foreach (var r in provider.GetSpriteRects()) if (!oldIds.ContainsKey(r.name)) oldIds.Add(r.name,r.spriteID);
-        var rects = new SpriteRect[Count];
-        var pairs = new List<SpriteNameFileIdPair>(Count);
-        for (int i=0; i<Count; i++)
+        var rects = new SpriteRect[count];
+        var pairs = new List<SpriteNameFileIdPair>(count);
+        for (int i=0; i<count; i++)
         {
             var e = map.sprites[i];
             if (!oldIds.TryGetValue(e.name, out GUID id)) id = GUID.Generate();
@@ -92,7 +93,7 @@ public static class InputIconsSelectedTMPImporter
         provider.Apply();
         importer.SaveAndReimport();
         int imported = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count();
-        if (imported != Count) { Debug.LogError("Imported only " + imported + "/114 sprites for " + path); return false; }
+        if (imported != count) { Debug.LogError($"Imported only {imported}/{count} sprites for {path}"); return false; }
         Debug.Log("Sliced " + imported + " sprites: " + path);
         return true;
     }
@@ -102,7 +103,7 @@ public static class InputIconsSelectedTMPImporter
         string path = Atlas(white);
         var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
         if (tex == null) { Debug.LogError("Missing texture: " + path); return; }
-        if (AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count() != Count)
+        if (AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().Count() != SpriteCount(white))
         { Debug.LogError("Slice before creating TMP asset: " + path); return; }
         foreach (string guid in AssetDatabase.FindAssets("t:TMP_SpriteAsset", new[] {Root}))
         {
@@ -119,7 +120,7 @@ public static class InputIconsSelectedTMPImporter
                 " and choose Assets > Create > TextMesh Pro > Sprite Asset manually.");
         else
             Debug.Log("Requested TMP Sprite Asset creation for " + (white ? "White" : "Black") +
-                ". Check its Sprite Character Table (114 entries).");
+                $". Check its Sprite Character Table ({SpriteCount(white)} entries).");
     }
 
     [MenuItem("Tools/Input Icons Selected/3. Create White TMP")]

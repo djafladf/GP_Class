@@ -147,7 +147,7 @@ public class SettingStatus
         RunToggle = false; AutoLockChange = false;
         NextAble = 1; CurveChangeType = 0;
 
-        KeyBindings = new string[17];
+        KeyBindings = new string[19];
     }
 }
 

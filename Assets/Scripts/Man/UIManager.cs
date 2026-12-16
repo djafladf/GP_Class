@@ -20,7 +20,7 @@ public class UIManager : MonoBehaviour
     private void Awake()
     {
         GameManager.instance.UI = this; data = GameManager.instance.Data;
-        InteractKey = GameManager.instance.Setting.PathToHuman(ref GameManager.GStat.KeyBindings[10]);
+        InteractKey = GameManager.instance.Setting.InteractLabel;
     }
     private void Start()
     {
@@ -408,7 +408,7 @@ public class UIManager : MonoBehaviour
     }
 
     string InteractKey;
-    public void UpdateInteractKey(string t) { InteractKey = t; }
+    public void UpdateInteractKey(string t) { InteractKey = t; UpdateInteractText(); }
     void UpdateInteractText()
     {
         if (!Interact.First(out var data) || data.Item2 == null)
@@ -418,7 +418,7 @@ public class UIManager : MonoBehaviour
         }
 
         InteractText.gameObject.SetActive(true);
-        InteractText.text = $"<sprite name={InteractKey}> {data.Item2}";
+        InteractText.text = $"{InteractKey} {data.Item2}";
     }
     #endregion
     #region BarStat

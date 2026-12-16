@@ -17,6 +17,7 @@ public class AttackClips : ScriptableObject
 {
     public List<AttackClip> One;
     public List<AttackClip> Two;
+    public List<AttackClip> Charging;
     public int[] RepeatLevel = { 0, 0 };
     public AttackClip OneDash;
     public AttackClip TwoDash;

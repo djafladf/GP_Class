@@ -26,6 +26,27 @@ public static class MathUtil
             _ => t
         };
     }
+    public static int ParseInt(string s)
+    {
+        int i = 0,n = 0;
+        foreach (var c in s)
+        {
+            i *= 10;
+            n = c - '0';
+            if (n > 9) return int.MinValue;
+            i += n;
+        }
+        return i;
+    }
+    public static int Parse1(string s)
+    {
+        if (s.Length != 1) return int.MinValue;
+        int n = s[0] - '0';
+        if ((uint)n <= 9) return n;
+        n = (s[0] | 0x20) - 'a';
+        if ((uint)n <= 5) return n + 10;
+        return int.MinValue;
+    }
 }
 public enum Ease
 {

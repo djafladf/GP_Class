@@ -256,7 +256,7 @@ public class Player : MonoBehaviour
         //if (IsReverse) print($"{stt.normalizedTime} : {st}");
         while (stt.normalizedTime * rev < st)
         {
-            if (IsReverse) print($"{stt.normalizedTime * rev} : {st}");
+            //if (IsReverse) print($"{stt.normalizedTime * rev} : {st}");
             yield return null; stt = ani.GetCurrentAnimatorStateInfo(0); 
         }
         //if (IsReverse) print("Step3");

@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Urg",
+                    "type": "Button",
+                    "id": "f43d835f-1f6e-4be3-aa9e-89230d1f511d",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "RHand",
                     "type": "Button",
                     "id": "a8383590-f83c-4b49-9e14-e3d78f4f0c35",
@@ -40,6 +50,16 @@
                     "name": "LHand",
                     "type": "Button",
                     "id": "099b80f4-e239-4865-a66f-b790425f3015",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Charge",
+                    "type": "Button",
+                    "id": "7f8e240b-ad71-484c-9b19-b08df5f92162",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -373,7 +393,7 @@
                 {
                     "name": "",
                     "id": "864f20f0-46f6-4493-be0a-e65f7a5b2928",
-                    "path": "<Keyboard>/v",
+                    "path": "<Keyboard>/c",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -400,6 +420,50 @@
                     "processors": "",
                     "groups": "",
                     "action": "Crouch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "One Modifier",
+                    "id": "d7dcb811-1c92-4de1-866c-34b1ad36efa3",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Charge",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "ebc4b689-f892-4458-9ef9-99a558bd7fd7",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Charge",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "a64ba8ba-fbb6-4bff-8b96-886e050d3b89",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Charge",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "031a3e0f-1a5c-46b4-a647-58382af65cae",
+                    "path": "<Keyboard>/v",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Urg",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

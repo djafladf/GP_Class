@@ -1,4 +1,4 @@
-﻿name,effectivePath,source_path,x,y,w,h
+name,effectivePath,source_path,x,y,w,h
 A,<Keyboard>/a,key/alphanum/letter/border/a.png,0,1920,128,128
 B,<Keyboard>/b,key/alphanum/letter/border/b.png,128,1920,128,128
 C,<Keyboard>/c,key/alphanum/letter/border/c.png,256,1920,128,128
@@ -113,3 +113,5 @@ Up Arrow,<Keyboard>/upArrow,layout/_/arrow/transparent/w.png,1792,1152,128,128
 Left Arrow,<Keyboard>/leftArrow,layout/_/arrow/transparent/a.png,1920,1152,128,128
 Down Arrow,<Keyboard>/downArrow,layout/_/arrow/transparent/s.png,0,1024,128,128
 Right Arrow,<Keyboard>/rightArrow,layout/_/arrow/transparent/d.png,128,1024,128,128
+Back,<Mouse>/backButton,sb1.png,256,768,256,256
+Forward,<Mouse>/forwardButton,sb2.png,512,768,256,256
