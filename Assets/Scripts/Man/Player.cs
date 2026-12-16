@@ -20,7 +20,7 @@ public class Player : MonoBehaviour
 
     void OnAnimatorMove()
     {
-        if (!OnCurve) return;
+        if (!OnCurve || curCurv == CurveState.rebound) return;
         Vector3 delta = ani.deltaPosition;
         delta.y = 0;
 
@@ -139,7 +139,8 @@ public class Player : MonoBehaviour
     /// </summary>
     int SetAnimCurve(CurveState state)
     {
-        if (!MoveAble || state == CurveState.none|| _OnChangeWeapon) return 0;
+        if (state == CurveState.none) return 0;
+        if (curCurv == CurveState.rebound || !MoveAble  || _OnChangeWeapon) return 0;
         if (OnCurve) return ui.ComboAdd(ref curCurv,state);
         
         return StartCurve(state);
@@ -150,23 +151,14 @@ public class Player : MonoBehaviour
 
     int StartCurve(CurveState state,bool IsCombo = false)
     {
-        if (!IsCombo)
-        {
-            if (state == CurveState.none) return 0;
-            if (!CanPayCurve(state)) return 0;
-        }
+        if (!IsCombo && !CanPayCurve(state)) return 0;
         OnCurve = true;
         curCurv = state;
+        //if (state == CurveState.jump) { JumpForce(); Jumping = true; LeftGround = false; }
+
         float cost;
-        if (IsAttack(state))
-        {
-            activeWeapon = state == CurveState.rattack ? Right : Left;
-            activeLevel = AttackLevel[state == CurveState.rattack ? 0 : 1];
-            activeWeapon.EffectOn(activeLevel);
-            cost = CAI.StUsement;
-        }
+        if (IsAttack(state)) cost = CAI.StUsement;
         else cost = curStateInfo.StUsement[0];
-        if (state == CurveState.jump) { JumpForce();Jumping = true; LeftGround = false; }
         ui.CharPoint(2, cost);
         CurST -= cost;
 
@@ -194,8 +186,7 @@ public class Player : MonoBehaviour
         return 1;
     }
 
-    static bool IsAttack(CurveState state) =>
-        state == CurveState.rattack || state == CurveState.lattack;
+    bool IsAttack(CurveState state) => state == CurveState.rattack || state == CurveState.lattack;
 
     bool CanPayCurve(CurveState state)
     {
@@ -221,51 +212,59 @@ public class Player : MonoBehaviour
         CAI = attack;
         curStateInfo = curve;
         StateL = IsAttack(curCurv) ? StateL ^ 1 : 0;
-        anim.ChangeClip(attack.Clip, $"Attack{StateL + 1}");
+        anim.ChangeClip(attack.Clip, $"Attack{StateL + 1}"); anim.ChangeClip(attack.Clip, "Rebound");
         return true;
     }
 
     // The next combo is selected before EndCurve closes the previous attack.
-    WeaponScript activeWeapon;
-    int activeLevel;
     AttackClip CAI;
     public void SetComboStartTime(Vector3 var) { ComboStartTime = var.x; GameManager.GStat.CurveTime = var.x; }
     float ComboStartTime = 0.6f;
     Coroutine CheckCurState = null;
-    IEnumerator CheckEndCurve(int oldH, float oldT)
+
+    // 역행은 일단은 보편적 사용 가능은 하니까.
+    IEnumerator CheckEndCurve(int oldH, float oldT, bool IsReverse = false)
     {
-        const int layer = 0;
         AnimatorStateInfo stt = default;
+
         // 새 실행 확인
         while (true)
         {
             yield return null;
-            if (ani.IsInTransition(layer)) continue;
-            stt = ani.GetCurrentAnimatorStateInfo(layer);
+            if (ani.IsInTransition(0)) continue;
+            stt = ani.GetCurrentAnimatorStateInfo(0);
 
             if (!stt.IsTag("Curve")) continue;
 
             // 이전 State와 다르거나, 같은 State를 처음부터 재생한 경우
             if (stt.fullPathHash != oldH ||stt.normalizedTime + 0.05f < oldT) break;
         }
-
+        if (IsReverse) print("Step1");
         float st,ed;
         bool cc;
         if (IsAttack(curCurv))
         {
-            st = CAI.PlayTime[0]; ed = st + (CAI.PlayTime[1] - st) * ComboStartTime;
+            st = CAI.PlayTime[0]; ed = st + (CAI.PlayTime[1] - st) * (IsReverse ? 1 : ComboStartTime);
         }
-        else { st = 0.6f; ed = 0.6f + (1 - ComboStartTime) * 0.3f; }
-        // 추후 구조 고려해봄
-        // else if (curStateInfo.UseInternalTime) { st = curStateInfo.ComboTime.List[0]; ed = curStateInfo.ComboTime.List[1]; }
-
-        // 선딜 구간
-        while (stt.normalizedTime < st) { yield return null; stt = ani.GetCurrentAnimatorStateInfo(layer); }
+        else 
+        {
+            st = curStateInfo.sted[0]; ed = st + ((curStateInfo.sted[1] - curStateInfo.sted[0])) * (IsReverse ? 1 : ComboStartTime); 
+        }
+        int rev = IsReverse ? -1 : 1; if (IsReverse) (st, ed) = (-ed, -st);
+        // 선딜 구간, Reverse 시 역전
+        //if (IsReverse) print($"Step2 : {st}, {ed}");
+        //if (IsReverse) print($"{stt.normalizedTime} : {st}");
+        while (stt.normalizedTime * rev < st)
+        {
+            if (IsReverse) print($"{stt.normalizedTime * rev} : {st}");
+            yield return null; stt = ani.GetCurrentAnimatorStateInfo(0); 
+        }
+        //if (IsReverse) print("Step3");
         // 콤보 가능 구간
         do
         {
             yield return null;
-            stt = ani.GetCurrentAnimatorStateInfo(layer);
+            stt = ani.GetCurrentAnimatorStateInfo(0);
             PInp = ui.GetNextCombo();
             if (PInp == CurveState.none) continue;
             if (!curStateInfo.Combo.Contains(curCurv))continue;
@@ -276,36 +275,36 @@ public class Player : MonoBehaviour
                 var nt = PInp;
                 PInp = ui.ComboConsume();
                 CheckCurState = null;
-                EndCurve(false);
+                FinishCurve(curCurv,false);
                 StartCurve(nt, true);
                 yield break;
             }
         } while (stt.normalizedTime < ed);
 
+        //if (IsReverse) print("Step4");
+
+        if (IsReverse) anim.SetTrigger("Reverse");
         int curveHash = stt.fullPathHash;
-        // 후딜 구간(사실상 다음 Curve로 이동이 됬으면 위에서 이미 break됬기 때문에 굳이 추가 검사가 필요없음)
-        while (!ani.IsInTransition(layer) &&
-       ani.GetCurrentAnimatorStateInfo(layer).fullPathHash == curveHash)
+        // 후딜 구간
+        while (!ani.IsInTransition(0) &&
+       ani.GetCurrentAnimatorStateInfo(0).fullPathHash == curveHash)
         {
             yield return null;
         }
 
         // Combo없이 초기로 Inst
-        AttackLevel[0] = AttackLevel[1] = 0; StateL = 1;
+        AttackLevel[0] = AttackLevel[1] = 0; StateL = 1; OnRebound = false;
         PInp = CurveState.none;ui.ClearCombo();
-        CheckCurState = null; EndCurve();
+        CheckCurState = null; FinishCurve(curCurv);
     }
 
-    void EndCurve(bool startPending = true)
-    {
-        if (curCurv == CurveState.none) return;
-        if (activeWeapon)
-        {
-            activeWeapon.EffectOff(activeLevel);
-            activeWeapon = null;
-        }
-        FinishCurve(curCurv, startPending);
-    }
+    // 이거는 아마 예전에 Jumping쪽 System 만들다가 넣어졌던걸로 기억하는대 나중에 지울 생각 해야될듯?
+    //void EndCurve(bool startPending = true)
+    //{
+    //    if (curCurv == CurveState.none) return;
+    //    //activeWeapon.EffectOff(activeLevel);
+    //    FinishCurve(curCurv, startPending);
+    //}
 
 
     void FinishCurve(CurveState state, bool startPending = true)
@@ -363,6 +362,7 @@ public class Player : MonoBehaviour
     }
     #endregion
     #region Jump
+    // Jump는 시스템 자체를 좀 많이 개편해야될 듯.
     [SerializeField] bool Jumping = false, LeftGround = false;
     float GroundRadius = 0.1f;
     [SerializeField] LayerMask GroundMask;
@@ -387,6 +387,7 @@ public class Player : MonoBehaviour
     }
     void OnJump(InputValue value)
     {
+        return;
         if (!value.isPressed ||!MoveAble ||!Grounded ||OnCurve ||Jumping) return;
         Vector3 leftRayOrigin  = mTrans.position + new Vector3(-0.05f, 0.05f, 0),
                 rightRayOrigin = mTrans.position + new Vector3(0.05f, 0.05f, 0);
@@ -491,11 +492,8 @@ public class Player : MonoBehaviour
         var slots = right ? RWeapon : LWeapon;
         var info = weapon.Info;
         slots[id] = weapon;
-        weapon.transform.SetParent(right ? RHolder : LHolder);
-        weapon.transform.localPosition = Vector3.zero;
-        weapon.transform.localEulerAngles = info.InitRot;
-        weapon.gameObject.SetActive(id == (right ? wri : wli));
-
+        weapon.transform.SetParent(right ? RHolder : LHolder);weapon.transform.localPosition = Vector3.zero;
+        weapon.transform.localEulerAngles = info.InitRot;weapon.gameObject.SetActive(id == (right ? wri : wli));
         if (!right) return;
         anim.ChangeClip(id * 2, info.loco[0]);
         if (info.AllowTH) anim.ChangeClip(id * 2 + 1, info.loco[1]);
@@ -534,8 +532,38 @@ public class Player : MonoBehaviour
     public void RealChangeLWeapon()
     {
     }
-    float CatchScroll = -1f;
 
+    // R, L
+    public void AttackStart(int aid)
+    {
+        if(!OnRebound) (aid == 0 ? Right : Left).AttackPrep(AttackLevel[aid]);
+    }
+
+    public void AttackEnd(int aid)
+    {
+        if(!OnRebound) (aid == 0 ? Right : Left).AttackEnd(AttackLevel[aid]);
+    }
+
+    bool OnRebound = false;
+    float boundTime = 0.15f;
+    public void Rebound()
+    {
+        // 책임은 WeaponScript 및 Attack Clip에만 있기에 무조건 보장됨
+        // if (!OnCurve || !IsAttack(curCurv)) return;
+        var state = ani.GetCurrentAnimatorStateInfo(0);
+        curStateInfo = data.GetCurve(CurveState.rebound);
+        curStateInfo.sted[0] = state.normalizedTime;
+        curStateInfo.sted[1] = Mathf.Max(0f, state.normalizedTime - boundTime);
+        ui.ClearCombo();
+        if (CheckCurState != null) StopCoroutine(CheckCurState);
+        ani.Play("Base Layer.Attack.Rebound", 0, curStateInfo.sted[0]);
+        // 어차피 Hash들은 이전과 비교용이니까 뭘 넣던 으미 없지않나.
+        // Rebound State는 기본 Speed값이 -1
+        OnRebound = true;
+        curCurv = CurveState.rebound; CheckCurState = StartCoroutine(CheckEndCurve(state.fullPathHash, state.normalizedTime, true));
+    }
+
+    float CatchScroll = -1f;
     bool opv = false;
     public void OnPalet(InputValue value)
     {

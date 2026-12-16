@@ -160,6 +160,7 @@ public class AnimCurve
     // Inspec¿ë
     public List<CurveState> ComboAbleInspec;
     public HashSet<CurveState> Combo;
+    [FSA(2)] public float[] sted = { 0.6f, 0.9f };
     [FSA(3)] public float[] StUsement;
 
     public void ResetCombo() {
@@ -176,6 +177,7 @@ public enum CurveState
     jump,
     rattack,
     lattack,
+    rebound,
     teleport,
     overpower
 }

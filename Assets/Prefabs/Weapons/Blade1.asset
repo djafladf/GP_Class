@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fc6451c36c5cbe48a84dae5cd41362c, type: 3}
   m_Name: Blade1
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  Name: "\uBAB0\uB77C"
+  Name: "\uBB38\uBA85\uC758 \uC874\uC18D(\uAC80)"
   MaxCount: 1
   Describe: "\uBAB0\uB77C\uC789"
   Obj: {fileID: 4543811772592312252, guid: 685843df82512d04b9aad51ddfde2ee2, type: 3}
@@ -21,7 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 3fb6948141590d04c85fe6dfc155a547, type: 2}
   - {fileID: 11400000, guid: 5946d9fddf8a3ad4c8cdccbdedae0680, type: 2}
   AllowTH: 1
-  CanFrom: 02000000040000000500000006000000
+  CanFrom: 02000000040000000500000007000000
   InitRot: {x: 20, y: -160, z: 90}
   ac: {fileID: 11400000, guid: d36706065f7abac4fa70823a2ab2f1b3, type: 2}
   PType: 0100000003000000

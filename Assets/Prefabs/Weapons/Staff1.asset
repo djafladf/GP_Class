@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fc6451c36c5cbe48a84dae5cd41362c, type: 3}
   m_Name: Staff1
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
-  Name: "\uBAB0\uB77C"
+  Name: "\uBB38\uBA85\uC758 \uC874\uC18D(\uC2A4\uD0DC\uD504)"
   MaxCount: 1
   Describe: "\uBAB0\uB77C\uC789"
   Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}

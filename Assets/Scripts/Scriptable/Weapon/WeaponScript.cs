@@ -7,7 +7,7 @@ public class WeaponScript : MonoBehaviour
     protected int StartInd;
 
     // Bound by DataManager after Instantiate, before the weapon is equipped.
-    public void Init(ItemInfo<Weapon> item)
+    public virtual void Init(ItemInfo<Weapon> item)
     {
         Item = item;
     }
@@ -23,7 +23,8 @@ public class WeaponScript : MonoBehaviour
         return chain[level];
     }
 
+    public virtual void AttackPrep(int i) { }
+    public virtual void AttackEnd(int i) { }
+    public virtual void DefenseMethod() { }
     public virtual void CanPay() { }
-    public virtual void EffectOn(int i) { }
-    public virtual void EffectOff(int i) { }
 }

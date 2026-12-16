@@ -17,14 +17,19 @@ public class Anima : MonoBehaviour
         "Jump", "Falling", "Landing",
         "CIdle", "CWalk","CWalkF", "CWalkB", "CWalkL", "CWalkR"
     };
-    string[] Attack = { "Attack1", "Attack2" };
+    //string[] Attack = { "Attack1", "Attack2", "Rebound"};
     Dictionary<string, (int,AnimationClip)> idx = new();
 
+    List<int> Triggers = new();
     Dictionary<string, int> Param = new();
+    Dictionary<string, int> Hash = new();
     
     private void Awake()
     {
-        foreach (var j in anim.parameters) Param[j.name] = j.nameHash;
+        foreach (var j in anim.parameters)
+        {
+            Param[j.name] = j.nameHash; if (j.type == AnimatorControllerParameterType.Trigger) Triggers.Add(j.nameHash);
+        }
         aocs = new AnimatorOverrideController[6];
         for(int i = 0; i <6; i++) aocs[i] = new AnimatorOverrideController(anim.runtimeAnimatorController);
         overrides = new List<KeyValuePair<AnimationClip, AnimationClip>>[6];
@@ -81,8 +86,20 @@ public class Anima : MonoBehaviour
         }
     }
 
+    public int GetHash(string name)
+    {
+        if (!Hash.ContainsKey(name)) Hash.Add(name, Animator.StringToHash(name));
+        return Hash[name];
+    }
+
     public void SetWeight(int id, float weight) => anim.SetLayerWeight(id, weight);
     public void SetFloat(string name, float value) => anim.SetFloat(Param[name], value);
     public void SetBool(string name, bool value) => anim.SetBool(Param[name], value);
     public void SetTrigger(string name) => anim.SetTrigger(Param[name]);
+    public void ResetTrigger(string name) => anim.ResetTrigger(Param[name]);
+    public void ResetAllTrigger() { foreach (var j in Triggers) anim.ResetTrigger(j); }
+    void OnDisable()
+    {
+        ResetAllTrigger();
+    }
 }

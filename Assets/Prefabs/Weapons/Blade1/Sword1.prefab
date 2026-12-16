@@ -192,7 +192,8 @@ GameObject:
   - component: {fileID: 2624651692020268624}
   - component: {fileID: 8336688268186131297}
   - component: {fileID: 5713091096243455184}
-  m_Layer: 0
+  - component: {fileID: 5273864736707759393}
+  m_Layer: 11
   m_Name: Sword1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -296,6 +297,27 @@ MonoBehaviour:
   T: {fileID: 8562946463543362136}
   _Emissive_Color: {r: 0.2784314, g: 0.007843138, b: 0.011764706, a: 1}
   vf: {fileID: 1531250412194392145}
+--- !u!65 &5273864736707759393
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4543811772592312252}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 1
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.355777, y: 0.025003444, z: 0.17583768}
+  m_Center: {x: -0.45039696, y: -0.00007920408, z: -0.002288316}
 --- !u!1 &5043653716261167736
 GameObject:
   m_ObjectHideFlags: 0

@@ -54,7 +54,7 @@ public class Staff1 : WeaponScript
         }
     }
 
-    public override void EffectOn(int i)
+    public override void AttackPrep(int i)
     {
         GameManager.instance.tick.Cancle<float>(EKey); EKey = -1;
         if (i == 0)
@@ -67,7 +67,7 @@ public class Staff1 : WeaponScript
         }
     }
 
-    public override void EffectOff(int i)
+    public override void AttackEnd(int i)
     {
         if(ps.isPlaying) ps.Stop();
         //GameManager.instance.tick.Cancle<float>(EKey); EKey = -1;

@@ -24,7 +24,6 @@ public class UIManager : MonoBehaviour
     }
     private void Start()
     {
-        //swp.Init(MiniInven[2].transform,data.RWeapon.Select(x => x.Asset.Im).ToList(),0);
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
         

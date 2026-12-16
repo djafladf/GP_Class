@@ -47,7 +47,8 @@ public class DataManager : MonoBehaviour
         foreach (var j in Armor) j.ItemID = id++;
         foreach (var j in item) j.ItemID = id++;
         NormalHand.obj = Instantiate(NormalHand.Asset.Obj);
-        RWeapon.Add(MakeWeapon(1)); RWeapon.Add(MakeWeapon(0));
+        RWeapon.Add(MakeWeapon(0));
+        //RWeapon.Add(MakeWeapon(1));
         //RWeapon.Add(NormalHand);
         GameManager.PStat.Money = 10000;
     }

@@ -19,8 +19,8 @@ TagManager:
   - Enemy
   - InteractField
   - EnemyAttack
-  - 
-  - 
+  - UnBreakAble
+  - PlayerAttack
   - Platform
   - 
   - 
