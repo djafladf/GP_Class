@@ -16,7 +16,7 @@ MonoBehaviour:
   - StUsement: 20
     StaggerRatio: 1
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 7d1ea9ebecc40374a8efee307bd47b7f, type: 2}
     DType:
@@ -40,7 +40,7 @@ MonoBehaviour:
   - StUsement: 20
     StaggerRatio: 1
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 4adb35fd5b389b045a2b3c9cd730d006, type: 2}
     DType:
@@ -52,7 +52,7 @@ MonoBehaviour:
   - StUsement: 35
     StaggerRatio: 1.25
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 8c3e28a924e756f4a8341bcb07a660be, type: 2}
     DType:
@@ -65,7 +65,7 @@ MonoBehaviour:
   - StUsement: 25
     StaggerRatio: 1.1
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 44743c924dc1df840bacb7c913a75e6b, type: 2}
     DType:
@@ -77,7 +77,7 @@ MonoBehaviour:
   - StUsement: 25
     StaggerRatio: 1.1
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 0301c4ff72f8ce142884b40dbda8dd52, type: 2}
     DType:
@@ -89,7 +89,7 @@ MonoBehaviour:
   - StUsement: 38
     StaggerRatio: 1.35
     PlayTime:
-    - 0.6
+    - 0.5
     - 0.9
     Clip: {fileID: 7400000, guid: 55ec1cde657d7c04399388ac108df405, type: 2}
     DType:
@@ -98,6 +98,7 @@ MonoBehaviour:
       - 1.15
       EType: 
       ERatio: []
+  Charging: []
   RepeatLevel: 0000000000000000
   OneDash:
     StUsement: 25

@@ -110,6 +110,7 @@ public class CameraManager : MonoBehaviour
         Nav.gameObject.SetActive(true);
     }
 
+    public void ConfineCam(bool ot) => Conts[1].Enabled = Conts[0].Enabled = ot;
 
     public void CamSetting(int cami = 0, Transform Track = null, Transform Look = null)
     {

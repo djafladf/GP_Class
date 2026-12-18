@@ -248,7 +248,7 @@ public class Player : MonoBehaviour
         }
         else 
         {
-            st = curStateInfo.sted[0]; ed = st + ((curStateInfo.sted[1] - curStateInfo.sted[0])) * (IsReverse ? 1 : ComboStartTime); 
+            st = curStateInfo.sted[0]; ed = st + ((curStateInfo.sted[1] - curStateInfo.sted[0])) * (IsReverse ? 1 : ComboStartTime);
         }
         int rev = IsReverse ? -1 : 1; if (IsReverse) (st, ed) = (-ed, -st);
         // 선딜 구간, Reverse 시 역전
@@ -545,20 +545,18 @@ public class Player : MonoBehaviour
     }
 
     bool OnRebound = false;
-    float boundTime = 0.15f;
+    float boundTime = 0.1f;
     public void Rebound()
     {
         // 책임은 WeaponScript 및 Attack Clip에만 있기에 무조건 보장됨
-        // if (!OnCurve || !IsAttack(curCurv)) return;
         var state = ani.GetCurrentAnimatorStateInfo(0);
         curStateInfo = data.GetCurve(CurveState.rebound);
+        // 도당체 왜 Multiple이랑 그냥 speed랑 다른거여;
         curStateInfo.sted[0] = state.normalizedTime;
         curStateInfo.sted[1] = Mathf.Max(0f, state.normalizedTime - boundTime);
         ui.ClearCombo();
         if (CheckCurState != null) StopCoroutine(CheckCurState);
         ani.Play("Base Layer.Attack.Rebound", 0, curStateInfo.sted[0]);
-        // 어차피 Hash들은 이전과 비교용이니까 뭘 넣던 으미 없지않나.
-        // Rebound State는 기본 Speed값이 -1
         OnRebound = true;
         curCurv = CurveState.rebound; CheckCurState = StartCoroutine(CheckEndCurve(state.fullPathHash, state.normalizedTime, true));
     }
@@ -571,11 +569,13 @@ public class Player : MonoBehaviour
         {
             if (opv || !MoveAble || OnCurve) return;
             opv = ui.TogglePalet(true);
+            cam.ConfineCam(false);
         }
         else
         {
             if (!opv) return; opv = false;
             ui.TogglePalet(opv);
+            cam.ConfineCam(true);
         }
     }
     void OnScroll(InputValue value)
@@ -601,6 +601,7 @@ public class Player : MonoBehaviour
     {
         //if (value.isPressed) SetAnimCurve(CurveState.lattack);
     }
+    void OnCharge(InputValue value) { print("!"); }
     #endregion
     #endregion
     int OffCount = 0;

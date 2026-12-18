@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -37,6 +38,11 @@ public class SettingManager : MonoBehaviour
     readonly Dictionary<int, int> addedBindings = new();
     int interactRow;
     public string InteractLabel => interactRow >= 0 ? ShortcutLabel(interactRow) : "—";
+
+    HashSet<string> ExclusiveActions = new()
+    {
+        "RHand", "LHand", "Dodge", "Urg", "Jump", "Crouch"
+    };
 
     SettingStatus stat;
     void Awake()
@@ -82,13 +88,6 @@ public class SettingManager : MonoBehaviour
             (ui.FindAction("Cancel"), 0), // 17
             (ui.FindAction("Select"),0)   // 18,
             };
-        
-        if (l != KeyActions.Length)
-            Debug.LogError($"Key settings: {l} UI rows for {KeyActions.Length} actions.", this);
-        l = Mathf.Min(l, KeyActions.Length);
-        if (stat.KeyBindings?.Length != l) System.Array.Resize(ref stat.KeyBindings, l);
-        interactRow = System.Array.FindIndex(KeyActions, entry => entry.action?.name == "Interact");
-        if (interactRow >= l) interactRow = -1;
         shortcuts = new (string, string)[l];
         KeyImages = new Image[l]; KeyBinds = new TMP_Text[l]; ActionName = new TMP_Text[l];
         for (i = 0; i < l; i++)
@@ -99,12 +98,14 @@ public class SettingManager : MonoBehaviour
             KeyBinds[i] = Keys[i].transform.GetChild(1).GetChild(0).GetComponent<TMP_Text>();
             var (action, index) = KeyActions[i];
             var binding = action.bindings[index];
+            if (action.name.CompareTo("Interact") == 0) interactRow = i;
+
             if (binding.isComposite)
             {
                 var parts = ModifierParts(action, index);
                 ShowShortcut(i, action.bindings[parts.modifier].effectivePath, action.bindings[parts.key].effectivePath);
             }
-            else ShowShortcut(i, null, binding.effectivePath);
+            else ShowShortcut(i, null, binding.effectivePath); 
             EventUtil<int>.ButtonInit(et, OnKey, OffKey, OnClick, i);
         }
     }
@@ -222,6 +223,7 @@ public class SettingManager : MonoBehaviour
         }
 
         string modifier = pendingModifier == null ? null : "<Keyboard>/" + pendingModifier.name;
+        
         var mouse = Mouse.current;
         if (mouse != null)
         {
@@ -245,7 +247,7 @@ public class SettingManager : MonoBehaviour
         else if (pendingModifier != null && !pendingModifier.isPressed) AssignShortcut(null, modifier);
     }
 
-    static (int modifier, int key) ModifierParts(InputAction action, int root)
+    (int modifier, int key) ModifierParts(InputAction action, int root)
     {
         int modifier = -1, key = -1;
         var bindings = action.bindings;
@@ -257,7 +259,7 @@ public class SettingManager : MonoBehaviour
         return (modifier, key);
     }
 
-    static bool SameControl(string a, string b)
+    bool SameControl(string a, string b)
     {
         if (string.Equals(a, b, System.StringComparison.OrdinalIgnoreCase)) return true;
         if (a == null || b == null) return false;
@@ -280,12 +282,18 @@ public class SettingManager : MonoBehaviour
             EndCapture("이동 방향은 단일 키만 사용할 수 있습니다.");
             return;
         }
+        string ksub,modi;
+        bool exclusive = ExclusiveActions.Contains(action.name);
         for (int i = 0; i < shortcuts.Length; i++)
         {
-            if (i == row || key.Length == 0 || !SameControl(shortcuts[i].modifier, modifier)
-                || !SameControl(shortcuts[i].key, key)) continue;
-            EndCapture($"{ShortcutLabel(i)}은 현재 <color=#406A91>{ActionName[i].text}</color>에서 사용 중입니다.");
-            return;
+            if (i == row || key.Length == 0) continue;
+            (modi,ksub) = shortcuts[i];
+            if ((modifier != null && modi == null && ExclusiveActions.Contains(KeyActions[i].action.name) &&SameControl(ksub, modifier))||
+                (modifier == null && modi != null &&exclusive && SameControl(modi, key)))
+                {
+                    EndCapture($"<color=#406A91>{ActionName[i].text}</color>에서 사용중인 키와 충돌합니다.");
+                    return;
+                } 
         }
 
         // Only replace the keyboard/mouse slot. Keep the original gamepad bindings intact.
@@ -326,6 +334,7 @@ public class SettingManager : MonoBehaviour
         action.AddCompositeBinding("OneModifier")
             .With("Modifier", modifier, "Keyboard&Mouse")
             .With("Binding", key, "Keyboard&Mouse");
+
     }
 
     void EndCapture(string error = null)
@@ -340,6 +349,7 @@ public class SettingManager : MonoBehaviour
         GameManager.instance.ToggleET(true);
         if (error == null) GameManager.instance.FloatM.Close(-1, true);
         else GameManager.instance.FloatM.Init(error, closingTime: 2f);
+
     }
     #endregion
     #region Something Windows
