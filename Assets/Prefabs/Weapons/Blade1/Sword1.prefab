@@ -297,6 +297,7 @@ MonoBehaviour:
   T: {fileID: 8562946463543362136}
   _Emissive_Color: {r: 0.2784314, g: 0.007843138, b: 0.011764706, a: 1}
   vf: {fileID: 1531250412194392145}
+  col: {fileID: 5273864736707759393}
 --- !u!65 &5273864736707759393
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -58,7 +58,7 @@
                 },
                 {
                     "name": "Charge",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "7f8e240b-ad71-484c-9b19-b08df5f92162",
                     "expectedControlType": "",
                     "processors": "",
@@ -440,7 +440,7 @@
                     "path": "<Mouse>/backButton",
                     "interactions": "",
                     "processors": "",
-                    "groups": ";Keyboard&Mouse",
+                    "groups": "",
                     "action": "Charge",
                     "isComposite": false,
                     "isPartOfComposite": false

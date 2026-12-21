@@ -46,7 +46,7 @@ public class TransOne : MonoBehaviour
             if (UseLocal) b = a + b;
             act = tp switch { TT.Scale => UpdateScale, TT.Rotation => UpdateRot, _ => UpdatePos };
             one = new TOne<Vector3>(time, act, a, b)
-                .SetLink(gameObject, lt).SetType(type).SetComplete(OEnd).SetQuitLerp(QuitIsEnd);
+                .SetLink(gameObject, lt).SetType(type).SetQuitLerp(QuitIsEnd);
             if (es[0] == Ease.Custom) one = one.SetEase(cv[0]); else one = one.SetEase(es[0]);
             Two = new TOne<Vector3>(time, act, b, a).SetLink(gameObject, lt).SetType(type)
                 .SetLink(gameObject, lt).SetType(type).SetComplete(CEnd).SetQuitLerp(QuitIsEnd);
@@ -59,22 +59,21 @@ public class TransOne : MonoBehaviour
 
         public Action cM;
 
-        int ot = -1, ct = -1;
         public void Open()
         {
-            CancleAll();
-            ot = GameManager.instance.tick.Regist(one);
+            GameManager.instance.tick.Cancle(Two);
+            GameManager.instance.tick.Regist(one);
         }
-        public void OEnd() { ot = -1;  }
         public void Close()
         {
-            CancleAll();
-            ct = GameManager.instance.tick.Regist(Two);
+            GameManager.instance.tick.Cancle(one);
+            GameManager.instance.tick.Regist(Two);
         }
-        public void CEnd() { ct = -1; cM?.Invoke(); }
+        public void CEnd() => cM?.Invoke();
         public void CancleAll() 
         { 
-            GameManager.instance.tick.Cancle<Vector3>(ot); GameManager.instance.tick.Cancle<Vector3>(ct); ot = -1; ct = -1;
+            GameManager.instance.tick.Cancle(one);
+            GameManager.instance.tick.Cancle(Two);
         }
         public void Show()
         {

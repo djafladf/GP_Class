@@ -164,7 +164,8 @@ public class AnimCurve
     [FSA(3)] public float[] StUsement;
 
     public void ResetCombo() {
-        Combo = new HashSet<CurveState>(); Combo = new HashSet<CurveState>(ComboAbleInspec); ComboAbleInspec.Clear();
+        Combo = new(); if (ComboAbleInspec == null) ComboAbleInspec = new();
+        Combo = new HashSet<CurveState>(ComboAbleInspec); ComboAbleInspec.Clear();
     }
     public void ResetCombo(List<CurveState> cbo) { Combo = new HashSet<CurveState>(cbo); ComboAbleInspec = cbo; }
 }
@@ -178,8 +179,10 @@ public enum CurveState
     rattack,
     lattack,
     rebound,
-    teleport,
-    overpower
+    urgent,
+    overpower,
+    swap,
+    charge
 }
 
 public enum Physic

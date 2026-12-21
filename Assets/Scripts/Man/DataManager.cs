@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 [DefaultExecutionOrder(-999)]
 public class DataManager : MonoBehaviour
@@ -37,18 +39,20 @@ public class DataManager : MonoBehaviour
     private void Awake()
     {
         GameManager.instance.Data = this;
-
         foreach (var j in curves)
         {
             cvDict.Add(j.name, j); j.ResetCombo();
         }
+        var t = Enum.GetValues(typeof(CurveState)).Cast<CurveState>().ToList();
+        foreach (var j in t) if (!cvDict.ContainsKey(j)) { var s = new AnimCurve { name = j }; s.ResetCombo(); cvDict.Add(j, s); curves.Add(s); }
+
         int id = 0;
         foreach (var j in Weapon) j.ItemID = id++;
         foreach (var j in Armor) j.ItemID = id++;
         foreach (var j in item) j.ItemID = id++;
         NormalHand.obj = Instantiate(NormalHand.Asset.Obj);
         RWeapon.Add(MakeWeapon(0));
-        //RWeapon.Add(MakeWeapon(1));
+        RWeapon.Add(MakeWeapon(1));
         //RWeapon.Add(NormalHand);
         GameManager.PStat.Money = 10000;
     }

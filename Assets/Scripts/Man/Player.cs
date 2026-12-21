@@ -33,9 +33,10 @@ public class Player : MonoBehaviour
         MoveAble = true;OnCurve = false;
 
         IMap = Input.FindActionMap("Player");UMap = Input.FindActionMap("UI"); UMap.Enable();
-        data = GameManager.instance.Data;cam = GameManager.instance.Camera; ui = GameManager.instance.UI;
+        data = GameManager.instance.Data;cam = GameManager.instance.Camera; ui = GameManager.instance.UI; tick = GameManager.instance.tick;
         mf = new TOne<Vector3>(0.05f, SmoothMove, Vector3.zero,Vector3.one).SetEase(Ease.OutQuad).SetType(true);
-        cf = new TOne<float>(0.1f, SmothCrouch, 0, 1).SetEase(Ease.OutQuad).SetType(true);
+        cf = new TOne<float>(0.2f, SmothCrouch, 0, 1).SetEase(Ease.OutQuad).SetType(true);
+        chf = new TOne<float>(0.2f, SmoothCharge, 0, 1).SetEase(Ease.Linear).SetType(true);
     }
     private void Start()
     {
@@ -45,6 +46,7 @@ public class Player : MonoBehaviour
     DataManager data;
     CameraManager cam;
     UIManager ui;
+    TickManager tick;
     public void UpdateState()
     {
         MoveSpeed = GameManager.PStat.RealStat[5] * 2;
@@ -57,8 +59,7 @@ public class Player : MonoBehaviour
     [SerializeField] bool OnCurve = true, Grounded = false, MoveAble = false;
     [SerializeField] LayerMask MoveObstacleMask;
     Vector3 NextDir = Vector3.zero, camF = default, camR = default,Dir;
-    int mKey = -1; TOne<Vector3> mf;
-    Vector3 DirSub;
+    TOne<Vector3> mf;
 
     void SmoothMove(Vector3 pos)
     {
@@ -67,12 +68,11 @@ public class Player : MonoBehaviour
     }
     void OnMove(InputValue value)
     {
-        DirSub = value.Get<Vector2>();
+        Vector3 DirSub = value.Get<Vector2>();
         anim.SetBool("OnMove", !DirSub.Equals(Vector2.zero) && Grounded);
         if (Dir == DirSub) return;
-        GameManager.instance.tick.Cancle<Vector3>(mKey); mKey = -1;
         mf = mf.SetAB(Dir,DirSub);
-        mKey = GameManager.instance.tick.Regist(mf);
+        tick.Regist(mf);
     }
     void SmothCrouch(float t)
     {
@@ -80,13 +80,12 @@ public class Player : MonoBehaviour
         anim.SetFloat("Crouch", onCrouch);
     }
     bool oc = false;
-    int cKey = -1; float onCrouch = 0; TOne<float> cf;
+    float onCrouch = 0; TOne<float> cf;
     void OnCrouch(InputValue value)
     {
-        oc = oc == false;
-        GameManager.instance.tick.Cancle<float>(cKey); cKey = -1;
-        cf = cf.SetAB(onCrouch,oc?1:0);
-        cKey = GameManager.instance.tick.Regist(cf);
+        oc = !oc;
+        cf.SetAB(onCrouch, oc ? 1 : 0).SetTo((oc ? 1 - onCrouch : onCrouch) * 0.2f);
+        tick.Regist(cf);
     }
 
     private void FixedUpdate()
@@ -139,8 +138,10 @@ public class Player : MonoBehaviour
     /// </summary>
     int SetAnimCurve(CurveState state)
     {
-        if (state == CurveState.none) return 0;
-        if (curCurv == CurveState.rebound || !MoveAble  || _OnChangeWeapon) return 0;
+        //if (state == CurveState.none) return 0;
+        if (curCurv != CurveState.none && !data.GetCurve(curCurv).Combo.Contains(state)) return 0;
+        if (_OnChangeWeapon) return 0;
+        //if (!MoveAble  || _OnChangeWeapon) return 0;
         if (OnCurve) return ui.ComboAdd(ref curCurv,state);
         
         return StartCurve(state);
@@ -152,6 +153,9 @@ public class Player : MonoBehaviour
     int StartCurve(CurveState state,bool IsCombo = false)
     {
         if (!IsCombo && !CanPayCurve(state)) return 0;
+
+        if (curCurv == CurveState.charge) ChargeEnd();
+
         OnCurve = true;
         curCurv = state;
         //if (state == CurveState.jump) { JumpForce(); Jumping = true; LeftGround = false; }
@@ -267,9 +271,8 @@ public class Player : MonoBehaviour
             stt = ani.GetCurrentAnimatorStateInfo(0);
             PInp = ui.GetNextCombo();
             if (PInp == CurveState.none) continue;
-            if (!curStateInfo.Combo.Contains(curCurv))continue;
-            cc = data.GetCurve(PInp).Combo.Contains(curCurv);
-            if (!cc) break;
+            cc = curStateInfo.Combo.Contains(curCurv); if (!cc)continue;
+            cc = data.GetCurve(PInp).Combo.Contains(curCurv); if (!cc) continue;
             if (CanPayCurve(PInp))
             {
                 var nt = PInp;
@@ -388,15 +391,15 @@ public class Player : MonoBehaviour
     void OnJump(InputValue value)
     {
         return;
-        if (!value.isPressed ||!MoveAble ||!Grounded ||OnCurve ||Jumping) return;
-        Vector3 leftRayOrigin  = mTrans.position + new Vector3(-0.05f, 0.05f, 0),
-                rightRayOrigin = mTrans.position + new Vector3(0.05f, 0.05f, 0);
+        //if (!value.isPressed ||!MoveAble ||!Grounded ||OnCurve ||Jumping) return;
+        //Vector3 leftRayOrigin  = mTrans.position + new Vector3(-0.05f, 0.05f, 0),
+        //        rightRayOrigin = mTrans.position + new Vector3(0.05f, 0.05f, 0);
 
-        if (Physics.Raycast(rightRayOrigin, Vector3.down, 0.15f, GroundMask) ||Physics.Raycast(leftRayOrigin, Vector3.down, 0.1f, GroundMask))
-        {
-            Jumping = true;
-            SetAnimCurve(CurveState.jump);
-        }
+        //if (Physics.Raycast(rightRayOrigin, Vector3.down, 0.15f, GroundMask) ||Physics.Raycast(leftRayOrigin, Vector3.down, 0.1f, GroundMask))
+        //{
+        //    Jumping = true;
+        //    SetAnimCurve(CurveState.jump);
+        //}
     }
     void JumpForce()
     {
@@ -500,7 +503,7 @@ public class Player : MonoBehaviour
         if (id == wri)
         {
             cwri = wri;
-            anim.ChangeWeapon(wri);
+            anim.ChangeWeapon(wri); anim.ChangeClip(Right.Info.ac.Charging[0].Clip, "Charge");
             data.GetCurve(CurveState.rattack).ResetCombo(info.CanFrom);
         }
     }
@@ -524,10 +527,9 @@ public class Player : MonoBehaviour
     {
         _OnChangeWeapon = false;
         if (wri == cwri && ccc) return; wri = cwri;
-        onDouble = false; anim.SetWeight(1, 0); anim.SetWeight(2, 0);
-        Right.gameObject.SetActive(true);
-        data.GetCurve(CurveState.rattack).ResetCombo(Right.Info.CanFrom);
-        anim.ChangeWeapon(wri); 
+        onDouble = false; anim.ResetLayer();
+        Right.gameObject.SetActive(true); data.GetCurve(CurveState.rattack).ResetCombo(Right.Info.CanFrom);
+        anim.ChangeWeapon(wri); anim.ChangeClip(Right.Info.ac.Charging[0].Clip,"Charge");
     }
     public void RealChangeLWeapon()
     {
@@ -538,7 +540,6 @@ public class Player : MonoBehaviour
     {
         if(!OnRebound) (aid == 0 ? Right : Left).AttackPrep(AttackLevel[aid]);
     }
-
     public void AttackEnd(int aid)
     {
         if(!OnRebound) (aid == 0 ? Right : Left).AttackEnd(AttackLevel[aid]);
@@ -587,7 +588,7 @@ public class Player : MonoBehaviour
     bool onDouble = false;
     void OnDouble(InputValue value)
     {
-        if (!value.isPressed || !MoveAble || OnCurve || Jumping || !Right || !Right.Info.AllowTH) return;
+        if (!value.isPressed || !MoveAble || OnCurve || Jumping|| !Right.Info.AllowTH) return;
         AttackLevel[0] = AttackLevel[1] = 0;
         onDouble = onDouble == false;
         anim.ChangeWeapon(wri,onDouble?1:0);
@@ -595,13 +596,47 @@ public class Player : MonoBehaviour
     }
     void OnRHand(InputValue value)
     {
-        if (value.isPressed)  SetAnimCurve(CurveState.rattack);
+        if (value.isPressed || OnRebound)  SetAnimCurve(CurveState.rattack);
     }
     void OnLHand(InputValue value)
     {
         //if (value.isPressed) SetAnimCurve(CurveState.lattack);
     }
-    void OnCharge(InputValue value) { print("!"); }
+    TOne<float> chf;
+    float ct = 0;
+    void SmoothCharge(float t)
+    {
+        ct = t;
+        anim.SetLayer(AnimLayer.Root, ct*0.5f);
+        anim.SetLayer(AnimLayer.Upper, ct);
+        if (ct == 1) Right.ChargeStart();
+        else if (ct == 0) Right.ChargeEnd();
+    }
+    void OnCharge(InputValue value)
+    {
+        if (!MoveAble || OnCurve || Jumping || !Right.Info.AllowCH) return;
+        if (value.isPressed)
+        {
+            chf.SetAB(ct, 1).SetTo(0.1f * (1 - ct));
+            tick.Regist(chf);
+            curCurv = CurveState.charge;
+        }
+        else if (curCurv == CurveState.charge) ChargeEnd();
+    }
+    void ChargeEnd(bool Instinct = false)
+    {
+        if (!Instinct)
+        {
+            chf.SetAB(ct, 0).SetTo(0.1f * ct);
+            tick.Regist(chf);
+        }
+        else
+        {
+            tick.Cancle(chf);
+            SmoothCharge(0);
+        }
+        Right.ChargeEnd(); curCurv = CurveState.none;
+    }
     #endregion
     #endregion
     int OffCount = 0;

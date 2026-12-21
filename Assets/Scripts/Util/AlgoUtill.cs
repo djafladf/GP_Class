@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static TransOne.OneSet;
 
 public static class MathUtil
 {
@@ -85,26 +86,33 @@ public class TickManager
         Add<Color>(Color.LerpUnclamped); Add<Quaternion>(Quaternion.SlerpUnclamped);
     }
 
+    public void Debug(ref Vector4 v)
+    {
+        v.x = Get<float>().count; v.y = Get<Vector3>().count;
+        v.z = Get<Color>().count; v.w = Get<Quaternion>().count;
+    }
+
     void Add<T>(Func<T, T, float, T> lerp)
     {
         ticks.Add(typeof(T), new Notone<T>(lerp));
     }
+
+    public bool Alive<T>(TOne<T> item) => Get<T>().Alive(item);
 
     public Notone<T> Get<T>()
     {
         return (Notone<T>)ticks[typeof(T)];
     }
 
-    public int Regist<T>(TOne<T> t)
+    public bool Regist<T>(TOne<T> t)
     {
-        if (!ticks.ContainsKey(typeof(T))) return -1;
-        t.Reset();
+        if (!ticks.ContainsKey(typeof(T))) return false;
         return Get<T>().Regist(t);
     }
 
-    public bool Cancle<T>(int id)
+    public bool Cancle<T>(TOne<T> item)
     {
-        return Get<T>().Cancle(id);
+        return Get<T>().Cancle(item);
     }
 }
 
@@ -119,7 +127,14 @@ public class TOne<T>
     [SerializeField] bool type; // Update, EndCall
     [SerializeField] bool QuitToEnd = false;
     [SerializeField] Ease es;
-    [HideInInspector] public int id;
+    internal Notone<T> Owner;
+
+    internal void Begin(Notone<T> owner)
+    {
+        if (Owner != owner) Owner?.Remove(this);
+        Owner = owner;
+        st = 0;
+    }
     GameObject link;
     LinkType lkType = LinkType.None; // def, dis, dis a des
 
@@ -129,7 +144,7 @@ public class TOne<T>
     {
         st = 0; dp = 1f / to; action = act; a = aa; b = bb; type = true;
     }
-    public TOne<T> SetTo(float to) { dp = 1f / to;  return this; }
+    public TOne<T> SetTo(float to) { dp = 1f / to; return this; }
     public TOne<T> SetAB(T A, T B) { a = A; b = B; return this; }
     public TOne<T> SetEase(Ease ease) { es = ease; cv = null; return this; }
     public TOne<T> SetEase(AnimationCurve ac) { es = Ease.Custom; cv = ac; return this; }
@@ -138,29 +153,34 @@ public class TOne<T>
     public TOne<T> SetAction(Action<T> t) { action = t; return this; }
     public TOne<T> SetComplete(Action t) { End = t; return this; }
     public TOne<T> SetQuitLerp(bool t) { QuitToEnd = t; return this; }
-    public void Reset() => st = 0;
 
-    public bool Update(float t, Func<T, T, float, T> lerp)
+    internal bool LinkExpired => lkType != LinkType.None &&
+        (link == null || (lkType == LinkType.Disable && !link.activeInHierarchy));
+
+    internal bool Advance(float delta, Func<T, T, float, T> lerp)
     {
-        if(lkType != LinkType.None)if ((link == null & lkType == LinkType.Destroy) || (!link.activeInHierarchy & lkType == LinkType.Disable)) return true;
-        st += t * dp;
-        
-        if (st >= 1f)
-        {
-            action?.Invoke(b);
-            End?.Invoke();
-            return true;
-        }
+        if (float.IsPositiveInfinity(dp)) return true;
+        st += dp * delta;
+        if (st >= 1f) return true;
         if (type)
         {
             float p = es == Ease.Custom ? cv.Evaluate(st) : MathUtil.Evaluate(es, st);
-            var s = lerp(a, b, p);
-            //if(typeof(T) == typeof(float))Debug.Log($"prosess : {st},value : {s}");
-            action?.Invoke(s);
+            action?.Invoke(lerp(a, b, p));
         }
         return false;
     }
-    public void Quit() { if (!QuitToEnd) return; action?.Invoke(b); End?.Invoke(); }
+
+    internal void Complete()
+    {
+        var complete = End;
+        action?.Invoke(b);
+        complete?.Invoke();
+    }
+
+    internal void Quit()
+    {
+        if (QuitToEnd) Complete();
+    }
 }
 
 public interface ITick
@@ -169,36 +189,64 @@ public interface ITick
 }
 public class Notone<T> : ITick
 {
-    float t = 0;
-    public ReserveSystem<TOne<T>> pool;
-    List<int> comp = new();
-    public int Regist(TOne<T> cont)
-    {
-        cont.id = pool.Register(cont);
-        return cont.id;
-    }
+    readonly Func<T, T, float, T> lerp;
+    readonly HashSet<TOne<T>> active = new();
+    readonly List<TOne<T>> pending = new();
+    float lastTime;
 
-    public bool Cancle(int tick) 
-    {
-        if (pool.Content.ContainsKey(tick)) pool.Content[tick].Quit();
-        return pool.CancleRegister(tick);
-    }
-    float cf;
-    public void Update()
-    {
-        cf = Time.time - t;t = Time.time;
-        if (pool.Count == 0) return;
-        comp.Clear();
-
-        foreach (var id in pool.Content) if(id.Value.Update(cf,lerp)) comp.Add(id.Key);
-        foreach (var id in comp) Cancle(id);
-    }
-
-    Func<T, T, float, T> lerp;
     public Notone(Func<T, T, float, T> lerp)
     {
         this.lerp = lerp;
-        pool = new(); t = Time.time;
+        lastTime = Time.time;
+    }
+
+    public int count => active.Count;
+    public bool Alive(TOne<T> item) => active.Contains(item);
+
+    public bool Regist(TOne<T> item)
+    {
+        if (!active.Add(item)) item.Quit();
+        item.Begin(this);
+        return true;
+    }
+
+    internal bool Remove(TOne<T> item)
+    {
+        if (item == null || item.Owner != this || !active.Remove(item)) return false;
+        item.Owner = null;
+        return true;
+    }
+
+    public bool Cancle(TOne<T> item)
+    {
+        if (!Remove(item)) return false;
+        item.Quit();
+        return true;
+    }
+
+    public void Update()
+    {
+        float now = Time.time;
+        float delta = now - lastTime;
+        lastTime = now;
+        if (active.Count == 0) return;
+        pending.Clear(); pending.AddRange(active);
+        foreach (var obj in pending)
+        {
+            if (!active.Contains(obj)) continue;
+            try
+            {
+                if (obj.LinkExpired) Cancle(obj);
+                else if (obj.Advance(delta, lerp))
+                {
+                    Remove(obj); obj.Complete();
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+        }
     }
 }
 

@@ -99,9 +99,12 @@ public class GameManager : MonoBehaviour
     }
     [HideInInspector] public TickManager tick;
 
+
+    [SerializeField] Vector4 st;
     void Update()
     {
         tick.Update();
+        tick.Debug(ref st);
     }
 
 

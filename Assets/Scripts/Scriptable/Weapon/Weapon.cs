@@ -5,7 +5,7 @@ using UnityEngine;
 public class Weapon : Item, ISerializationCallbackReceiver
 {
     public Locomotion[] loco;
-    public bool AllowTH = true;
+    public bool AllowTH = true,AllowCH = false;
     
     public List<CurveState> CanFrom;
     public Vector3 InitRot;

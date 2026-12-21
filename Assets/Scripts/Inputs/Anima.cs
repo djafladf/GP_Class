@@ -1,11 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+public enum AnimLayer
+{
+    Left = 1, Right, Root, Upper
+}
+
 public class Anima : MonoBehaviour
 {
     [SerializeField] Animator anim;
     AnimatorOverrideController[] aocs;
-
     
     List<KeyValuePair<AnimationClip, AnimationClip>>[] overrides;
     Locomotion[] locos = new Locomotion[7];
@@ -39,7 +43,7 @@ public class Anima : MonoBehaviour
             aocs[0].GetOverrides(overrides[i]);
         }
 
-        for (int i = 0; i < overrides[0].Count; i++) idx[overrides[0][i].Key.name] = (i,overrides[0][i].Key);
+        for (int i = 0; i < overrides[0].Count; i++) idx[overrides[0][i].Key.name] = (i, overrides[0][i].Key); 
         ln = Loco.Length;
     }
 
@@ -92,6 +96,8 @@ public class Anima : MonoBehaviour
         return Hash[name];
     }
 
+    public void ResetLayer() { for (int i = 1; i <= 4; i++) anim.SetLayerWeight(i, 0); }
+    public void SetLayer(AnimLayer layer, float weight) => anim.SetLayerWeight((int)layer, weight);
     public void SetWeight(int id, float weight) => anim.SetLayerWeight(id, weight);
     public void SetFloat(string name, float value) => anim.SetFloat(Param[name], value);
     public void SetBool(string name, bool value) => anim.SetBool(Param[name], value);

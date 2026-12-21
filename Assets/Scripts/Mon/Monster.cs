@@ -112,11 +112,10 @@ public class Monster : MonoBehaviour
 
     }
 
-    bool IsExtraDead;
     public void ExtraDead()
     {
         if (!gameObject.activeSelf) return;
-        HP = 0; StopAllCoroutines(); anim.SetTrigger("Die"); foreach (var j in AttackCol) j.enabled = false; IsExtraDead = true;
+        HP = 0; StopAllCoroutines(); anim.SetTrigger("Die"); foreach (var j in AttackCol) j.enabled = false; 
     }
 
     [SerializeField] GameObject BloodPref;
@@ -149,7 +148,7 @@ public class Monster : MonoBehaviour
     private void OnEnable()
     {
         HP = InitHP;
-        IsExtraDead = false; MoveAble = true; CurState = State.IDLE; rigid.isKinematic = false; col.enabled = true;
+        MoveAble = true; CurState = State.IDLE; rigid.isKinematic = false; col.enabled = true;
         anim.SetBool("OnAttack", false);
         StartCoroutine(CheckStat());
         StartCoroutine(UpdateStat());

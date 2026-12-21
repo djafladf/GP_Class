@@ -23,7 +23,6 @@ public class Staff1 : WeaponScript
     int mID = Shader.PropertyToID("_CoreColor");
     int mID2 = Shader.PropertyToID("_Energy");
 
-    int EKey = -1;
     TOne<float> et;
 
     void Awake()
@@ -36,10 +35,12 @@ public class Staff1 : WeaponScript
     Color cC;
     int ei = 0;
     public void SetEnergy(float x)
-    { 
+    {
         energy = x; if (energy >= MaxEnergy) StartInd = 1; if (energy <= 0) StartInd = 0;
-        clight.intensity = energy * 0.1f;
-        Core.localScale = new Vector3(energy,energy,energy);
+        GameManager.instance.UI.CharPoint(1, Time.deltaTime);
+        float eenergy = energy * 0.33f;
+        clight.intensity = eenergy * 0.1f;
+        Core.localScale = new Vector3(eenergy, eenergy, eenergy);
         cC = Color.LerpUnclamped(Color.white,AdditiveColor,energy * rMe); cC.a = 1f;
         for (ei = 0; ei < 3; ei++) Mats[ei].SetColor(mID, BaseColor[ei] * cC);
         SetFragmentCharge(energy * rMe);
@@ -56,30 +57,29 @@ public class Staff1 : WeaponScript
 
     public override void AttackPrep(int i)
     {
-        GameManager.instance.tick.Cancle<float>(EKey); EKey = -1;
-        if (i == 0)
-        {
-            float mt = (MaxEnergy - energy) * 2 * rMe;
-
-            et = et.SetTo(mt);
-            et = et.SetAB(energy, 3);
-            ps.Play();
-            EKey = GameManager.instance.tick.Regist<float>(et);
-        }
+    }
+    public override void ChargeStart()
+    {
+        float mt = (MaxEnergy - energy) * 10 * rMe;
+        et = et.SetTo(mt); et = et.SetAB(energy, MaxEnergy); ps.Play();
+        GameManager.instance.tick.Regist(et);
+    }
+    public override void ChargeEnd()
+    {
+        GameManager.instance.tick.Cancle(et); ps.Stop();
     }
 
     public override void AttackEnd(int i)
     {
         if(ps.isPlaying) ps.Stop();
-        //GameManager.instance.tick.Cancle<float>(EKey); EKey = -1;
         //et = et.SetTo(energy * 2 * rMe);
         //et = et.SetAB(energy, 0);
-        //EKey = GameManager.instance.tick.Regist<float>(et);
+        //GameManager.instance.tick.Regist(et);
     }
 
     void OnDisable()
     {
-        GameManager.instance.tick.Cancle<float>(EKey); EKey = -1;
+        GameManager.instance.tick.Cancle(et);
         SetEnergy(0);
     }
 

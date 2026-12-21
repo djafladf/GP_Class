@@ -7,16 +7,10 @@ public class Blade1 : WeaponScript
     [SerializeField] Transform B, T;
     [SerializeField] Color _Emissive_Color;
     [SerializeField] VisualEffect vf;
-    BoxCollider col;
+    [SerializeField] BoxCollider col;
 
     int _Emissive = Shader.PropertyToID("_Emissive_Color");
     float intens = 0f;
-
-    public override void Init(ItemInfo<Weapon> item)
-    {
-        base.Init(item);
-        col = GetComponent<BoxCollider>();
-    }
 
     void LateUpdate()
     {
@@ -47,5 +41,9 @@ public class Blade1 : WeaponScript
             GameManager.instance.PlayerScript.Rebound();
             AttackEnd(-1);
         }
+    }
+    private void OnEnable()
+    {
+        col.enabled = false;
     }
 }

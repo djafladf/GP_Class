@@ -21,6 +21,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 26279e1efb5b4bf3a1b238cc5ff5ed10, type: 2}
   - {fileID: 11400000, guid: 26279e1efb5b4bf3a1b238cc5ff5ed10, type: 2}
   AllowTH: 1
+  AllowCH: 0
   CanFrom: 02000000040000000500000007000000
   InitRot: {x: 0, y: 0, z: 0}
   ac: {fileID: 11400000, guid: e50123bacb65cbd46ab60dd36c358c56, type: 2}

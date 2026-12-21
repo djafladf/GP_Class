@@ -18,13 +18,17 @@ public class WeaponScript : MonoBehaviour
         var chain = twoHanded ? clips.Two : clips.One;
         if (previous == CurveState.none){level = StartInd;}
         else if (++level >= chain.Count) level = clips.RepeatLevel[twoHanded ? 1 : 0];
+        if (previous == CurveState.charge) return ChargeClip();
         if (previous == CurveState.roll) return twoHanded ? clips.TwoRoll : clips.OneRoll;
         if (dash) return twoHanded ? clips.TwoDash : clips.OneDash;
         return chain[level];
     }
+    public virtual AttackClip ChargeClip() { return Info.ac.Charging[1]; }
 
     public virtual void AttackPrep(int i) { }
     public virtual void AttackEnd(int i) { }
     public virtual void DefenseMethod() { }
+    public virtual void ChargeStart() { }
+    public virtual void ChargeEnd() { }
     public virtual void CanPay() { }
 }

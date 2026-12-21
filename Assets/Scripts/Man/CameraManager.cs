@@ -57,7 +57,6 @@ public class CameraManager : MonoBehaviour
                 if (Mathf.Abs(delta) <= 100) { if (!Pins[i].activeInHierarchy) Pins[i].SetActive(true); Pins[i].transform.localPosition = new Vector3((delta + 50) * 10, 0, 0); }
                 else if (Pins[i].activeInHierarchy) Pins[i].SetActive(false);
             }
-            int l = 0;
             Vector3 pPos = LockOrbs[0].position;
             Vector3 cnt = BossObj.position - pPos;
             float deg = Mathf.Atan2(cnt.z, cnt.x) * Mathf.Rad2Deg;

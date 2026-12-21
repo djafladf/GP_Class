@@ -44,7 +44,7 @@ public class Pallet : MonoBehaviour
         rad = Mid.sizeDelta.x * 0.15f; mrad = rad * rad;
         oPrad = 360f / Tiles; ofset = oPrad * 0.5f;
         gameObject.SetActive(false);
-        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetLink(gameObject, LinkType.Disable).SetComplete(() => { tt = -1; if(oof) gameObject.SetActive(false); }).SetQuitLerp(true);
+        to = new TOne<Vector3>(0.2f, TChange, Vector3.zero, Vector3.one).SetLink(gameObject, LinkType.Disable).SetComplete(() => { if(oof) gameObject.SetActive(false); }).SetQuitLerp(true);
     }
 
     public void Init(List<string> ta, List<Action> sa)
@@ -85,22 +85,21 @@ public class Pallet : MonoBehaviour
     {
         rct.localScale = t;
     }
+    // 재등록 시 Quit이 이전 목표값으로 끝나도록 SetAB보다 먼저 등록한다.
     TOne<Vector3> to;
-    int tt = -1; bool oof = false;
+    bool oof = false;
     public bool IsOpen => gameObject.activeInHierarchy && !oof;
     public void On()
     {
-        GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
+        GameManager.instance.tick.Regist(to);
         to.SetAB(transform.localScale,Vector3.one).SetEase(Ease.OutBack);
-        tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = true;
         gameObject.SetActive(true); oof = false;
     }
     public void Off()
     {
-        GameManager.instance.tick.Cancle<Vector3>(tt); tt = -1;
+        GameManager.instance.tick.Regist(to);
         to.SetAB(transform.localScale,Vector3.zero).SetEase(Ease.OutQuad);
-        tt = GameManager.instance.tick.Regist(to);
         Cursor.visible = false; oof = true;
     }
 }
