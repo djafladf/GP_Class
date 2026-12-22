@@ -21,21 +21,20 @@ public class UIManager : MonoBehaviour
     {
         GameManager.instance.UI = this; data = GameManager.instance.Data;
         InteractKey = GameManager.instance.Setting.InteractLabel;
+        CacheGages();
     }
     private void Start()
     {
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
-        
-        for(int i = 0; i < 3; i++)
-        {
-            RStat[i] = (i == 0 ? 500f : 100f) / GameManager.PStat.RealStat[i];
-            float x = (i == 0 ? 0.4f : 2f) * GameManager.PStat.RealStat[i];
-            BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
-            Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
-        }
+        RefreshStatBars();
         StatUi.SetActive(false);
         SetSwp(3);
+    }
+    void OnDestroy()
+    {
+        if (gageMaterials == null) return;
+        foreach (var mat in gageMaterials) if (mat != null) Destroy(mat);
     }
     #region Weapon
     [Header("Weapon Settings")]
@@ -148,63 +147,79 @@ public class UIManager : MonoBehaviour
 
     PlayerStatus AfStat = new();
 
-    int LuKey = -1;
+    int LuKey = -1, ATicket = -1, CTicket = -1;
     public void LevelUpSetting(bool IsInit = false)
     {
-        AfStat.Copy(ref GameManager.PStat);
-        if (IsInit)
+        if (!IsInit)
         {
-            int i;
-            SetHex(0); SetHex(1);
-            for (i = 0; i < 6; i ++) { StatTexts[2*i].text = StatTexts[2*i+1].text = $"{GameManager.PStat.Stats[i]}"; }
-            for (i = 0; i < 10; i++) UpdateStat(i, true);
-            AfterTexts[18].text = $"{GameManager.PStat.LConst}";
-            BeforeTexts[18].text = AfterTexts[19].text = $"{GameManager.PStat.Money}";
-            BeforeTexts[19].text = AfterTexts[20].text = $"{GameManager.PStat.lv}";
-            SetLBT();
+            StatUi.SetActive(true);
+            LuUi.SetActive(true);
+            if (LuKey == -1) LuKey = GameManager.instance.CERegist(RevelEnd);
         }
-        else { StatUi.SetActive(true); LuUi.SetActive(true); LuKey = GameManager.instance.CERegist(RevelEnd); }
+        ResetLevelUp();
     }
+
+    void ResetLevelUp()
+    {
+        AfStat.Copy(ref GameManager.PStat);
+        for (int i = 0; i < 6; i++)
+        {
+            StatTexts[2 * i].text = StatTexts[2 * i + 1].text = AfStat.Stats[i].ToString();
+            StatTexts[2 * i + 1].color = data.ProgressColor[0];
+            Hex[0].UpdateVert(i, GameManager.PStat.Stats[i] + 1);
+            StatPins[i].localPosition = Hex[1].UpdateVert(i, AfStat.Stats[i] + 1);
+        }
+        Hex[0].BuildMesh();
+        Hex[1].BuildMesh();
+
+        for (int i = 0; i < 10; i++) UpdateStat(i, true);
+        BeforeTexts[18].text = AfStat.Money.ToString();
+        BeforeTexts[19].text = AfStat.lv.ToString();
+        RefreshLevelUpControls();
+    }
+
     public void OnStatUI()
     {
-        for(int i = 0; i < 9; i++) { if (GameManager.PStat.RealStat[i] != AfStat.RealStat[i]) { AfStat.RealStat[i] = GameManager.PStat.RealStat[i]; UpdateStat(i); } }
-        AfterTexts[19].text = $"{GameManager.PStat.Money}";
-        UpdateStat(9); LuUi.SetActive(false);
+        LuUi.SetActive(false);
+        ResetLevelUp();
     }
 
     public void ApplyLevelUp()
     {
-        int i;
+        if (AfStat.lv <= GameManager.PStat.lv) return;
         GameManager.PStat.Copy(ref AfStat);
-        for (i = 1; i < 12; i += 2) { StatTexts[i].color = data.ProgressColor[0]; StatTexts[i-1].text = StatTexts[i].text; }
-        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = data.ProgressColor[0]; BeforeTexts[i].text = AfterTexts[i].text; }
-        BeforeTexts[18].text =  $"{GameManager.PStat.Money}"; BeforeTexts[19].text =  $"{GameManager.PStat.lv}";
-        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0];
-        if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
-        SetHex(0);
-
-        for (i = 0; i < 3; i++)
-        {
-            RStat[i] = (i == 0 ? 500f : 100f) / GameManager.PStat.RealStat[i];
-            float x = (i == 0 ? 0.4f : 2f) * GameManager.PStat.RealStat[i];
-            BarBack[i].rectTransform.sizeDelta = new Vector2(x, 35f);
-            Bars[2 * i].rectTransform.sizeDelta = Bars[2 * i + 1].rectTransform.sizeDelta = new Vector2(x - 10f, 25f);
-        }
         GameManager.instance.PlayerScript.UpdateState();
-        SetLBT();
+        RefreshStatBars();
+        ResetLevelUp();
     }
-    public void DenyLevelUp()
+
+    public void DenyLevelUp() => ResetLevelUp();
+
+    void RefreshStatBars()
     {
-        int i;
-        AfStat.Copy(ref GameManager.PStat);
-        for (i = 1; i < 12; i+=2) { StatTexts[i].color = data.ProgressColor[0]; StatTexts[i].text = StatTexts[i - 1].text;  }
-        for (i = AfterTexts.Length - 4; i >= 0; i--) { AfterTexts[i].color = data.ProgressColor[0]; AfterTexts[i].text = BeforeTexts[i].text; }
-        AfterTexts[18].text = $"{GameManager.PStat.LConst}"; AfterTexts[19].text = $"{GameManager.PStat.Money}"; AfterTexts[20].text = $"{GameManager.PStat.lv}";
-        AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0];
-        if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
-        SetHex(1);
-        SetLBT();
+        // UpdateState restores HP and stamina only. Keep the existing FP fill.
+        if (StaFill != null)
+        {
+            StopCoroutine(StaFill); StaFill = null;
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            if (i != 1)
+            {
+                if (BarCols[i] != null) StopCoroutine(BarCols[i]);
+                BarCols[i] = null;
+                BarRefresh[i] = 0f;
+                BMount[i] = Vector2.one;
+            }
+            float max = GameManager.PStat.RealStat[i];
+            RStat[i] = (i == 0 ? 500f : 100f) / max;
+            float width = (i == 0 ? 0.4f : 2f) * max;
+            BarBack[i].rectTransform.sizeDelta = new Vector2(width, 35f);
+            Bars[i].rectTransform.sizeDelta = new Vector2(width - 10f, 25f);
+            Bars[i].material.SetVector(f1, BMount[i]);
+        }
     }
+
     public void RevelEnd()
     {
         StatUi.SetActive(false);
@@ -220,29 +235,46 @@ public class UIManager : MonoBehaviour
         data.Theresia.Greating();
     }
 
-    void SetHex(int l)
+    void RefreshLevelUpControls()
     {
-        int i;
-        for (i = 0; i < 6; i++)
+        bool canPay = AfStat.Money >= AfStat.LConst;
+        for (int i = 0; i < 6; i++)
         {
-            Hex[0].UpdateVert(i, AfStat.Stats[i] + 1);
-            StatPins[i].localPosition = Hex[l].UpdateVert(i, AfStat.Stats[i] + 1);
+            LuButtons[i].SetActive(AfStat.Stats[i] > GameManager.PStat.Stats[i]);
+            LuButtons[i + 6].SetActive(canPay && AfStat.Stats[i] < 99);
         }
-        Hex[l].BuildMesh();
+
+        bool changed = AfStat.lv > GameManager.PStat.lv;
+        AfterTexts[18].text = AfStat.LConst.ToString();
+        AfterTexts[19].text = AfStat.Money.ToString();
+        AfterTexts[20].text = AfStat.lv.ToString();
+        AfterTexts[18].color = AfterTexts[20].color = data.ProgressColor[changed ? 1 : 0];
+        AfterTexts[19].color = data.ProgressColor[changed ? 2 : 0];
+
+        if (changed == (ATicket != -1)) return;
+        if (changed)
+        {
+            ATicket = GameManager.instance.AERegist(ApplyLevelUp);
+            CTicket = GameManager.instance.CERegist(DenyLevelUp);
+            ADb[0].OnButton();
+            ADb[1].OnButton();
+        }
+        else
+        {
+            GameManager.instance.AECancle(ATicket);
+            GameManager.instance.CECancle(CTicket);
+            ATicket = CTicket = -1;
+            ADb[0].OffButton();
+            ADb[1].OffButton();
+        }
     }
-    
-    // Init용 or Up 버튼 설정용
-    void SetLBT()
-    {
-        bool canUp = GameManager.PStat.LConst <= GameManager.PStat.Money;
-        for (int i = 0; i < 6; i++) { LuButtons[i].SetActive(false); LuButtons[i + 6].SetActive(canUp && GameManager.PStat.Stats[i] < 99); }
-    }
+
     void WpSet(bool IsR, bool apply)
     {
-        int i, indt = IsR ? 6 : 9, _to = IsR ? data.RWeapon.Count : data.LWeapon.Count ;
+        int indt = IsR ? 6 : 9, _to = IsR ? data.RWeapon.Count : data.LWeapon.Count ;
         var cLst = IsR ? data.RWeapon : data.LWeapon;
         float a, b;
-        for (i = 0; i < _to; i++)
+        for (int i = 0; i < _to; i++)
         {
             a = cLst[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].lv));
             b = cLst[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].lv));
@@ -294,46 +326,22 @@ public class UIManager : MonoBehaviour
             WpSet(true, apply); WpSet(false,apply);
         }
     }
-    int ATicket = -1, CTicket = -1;
     public void StatLevelUp(int ids)
     {
-        int id1 = Mathf.Abs(ids) - 1; int id2 = 2 * id1 + 1; int dr = MathUtil.Sign(ids);
-        AfStat.Stats[id1] = Mathf.Clamp(AfStat.Stats[id1] + dr, GameManager.PStat.Stats[id1], 99);
-        StatTexts[id2].text = $"{AfStat.Stats[id1]}";
-        int cgs = AfStat.Stats[id1] - GameManager.PStat.Stats[id1];
+        if (ids == 0 || ids < -6 || ids > 6) return;
+        int id = Mathf.Abs(ids) - 1;
+        int delta = ids > 0 ? 1 : -1;
+        int original = GameManager.PStat.Stats[id];
+        if (delta > 0 && (AfStat.Stats[id] >= 99 || AfStat.Money < AfStat.LConst)) return;
+        if (delta < 0 && AfStat.Stats[id] <= original) return;
+        if (delta > 0) AfStat.Money -= AfStat.LConst;
+        AfStat.Stats[id] += delta; AfStat.lv += delta;AfStat.UpdateStat(id);
+        if (delta < 0) AfStat.Money += AfStat.LConst;
 
-        // First Plus
-        if (cgs == 1) { StatTexts[id2].color = data.ProgressColor[1]; LuButtons[id1].SetActive(true); }
-        else if (cgs == -1) StatTexts[id2].color = data.ProgressColor[2];
-        // Plus -> Minus
-        else if (cgs == 0) { StatTexts[id2].color = data.ProgressColor[0]; LuButtons[id1].SetActive(false); }
-        StatPins[id1].localPosition = Hex[1].UpdateVert(id1, AfStat.Stats[id1]+1);
-        Hex[1].BuildMesh();
-
-        AfStat.lv+=dr; if(dr > 0) AfStat.Money -= AfStat.LConst;
-        AfStat.UpdateStat(id1); if (dr < 0) AfStat.Money += AfStat.LConst;
-        AfterTexts[18].text = $"{AfStat.LConst}";AfterTexts[19].text = $"{AfStat.Money}"; AfterTexts[20].text = $"{AfStat.lv}";
-
-        int dr2 = AfStat.lv - GameManager.PStat.lv;
-        if (dr2 == 1) 
-        {
-            if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
-            AfterTexts[18].color = AfterTexts[20].color = data.ProgressColor[1]; AfterTexts[19].color = data.ProgressColor[2]; 
-        }
-        else if (dr2 == 0) 
-        {
-            if (ATicket != -1) { GameManager.instance.AECancle(ATicket); ATicket = -1; GameManager.instance.CECancle(CTicket); CTicket = -1; ADb[0].OffButton(); ADb[1].OffButton(); }
-            AfterTexts[18].color = AfterTexts[19].color = AfterTexts[20].color = data.ProgressColor[0]; 
-        }
-        else if (dr2 == -1) 
-        {
-            if (ATicket == -1) { ATicket = GameManager.instance.AERegist(ApplyLevelUp); CTicket = GameManager.instance.CERegist(DenyLevelUp); ADb[0].OnButton(); ADb[1].OnButton(); }
-            AfterTexts[18].color = AfterTexts[20].color = data.ProgressColor[2]; AfterTexts[19].color = data.ProgressColor[1];
-        }
-        bool canUp = AfStat.LConst <= AfStat.Money;
-        if (!canUp) { for (int i = 6; i < 12; i++) if (LuButtons[i].activeSelf) LuButtons[i].SetActive(false); }
-        else for (int i = 6; i < 12; i++) if (!LuButtons[i].activeSelf) LuButtons[i].SetActive(true);
-        foreach (var j in GameManager.PStat.Affect[id1]) UpdateStat(j);
+        var text = StatTexts[2 * id + 1]; text.text = AfStat.Stats[id].ToString(); text.color = data.ProgressColor[AfStat.Stats[id] > original ? 1 : 0];
+        StatPins[id].localPosition = Hex[1].UpdateVert(id, AfStat.Stats[id] + 1); Hex[1].BuildMesh();
+        foreach (int stat in AfStat.Affect[id]) UpdateStat(stat);
+        RefreshLevelUpControls();
     }
     #endregion
     #region Combo
@@ -423,8 +431,9 @@ public class UIManager : MonoBehaviour
     #endregion
     #region BarStat
     [SerializeField] List<Image> BarBack;
-    [SerializeField] List<Image> Bars; // 0,1 : HP.  2,3 : FP. 4,5 : Sta
+    [SerializeField] List<Image> Bars; // 0 : HP.  1 : FP. 2 : Sta
     float[] RStat = new float[3];
+    Vector2[] BMount = { Vector2.one, Vector2.one, Vector2.one };
     Coroutine[] BarCols = { null,null,null };
     float[] BarRefresh = { 0, 0, 0 };
     IEnumerator BarSet(int type)
@@ -435,14 +444,14 @@ public class UIManager : MonoBehaviour
             BarRefresh[type] -= 0.1f; yield return GameManager.DotOne;
         }
         BarRefresh[type] = 0;
-
-        int i = type * 2, ii = type * 2 + 1;
-        while (Bars[i].fillAmount < Bars[ii].fillAmount)
+        while (BMount[type].x < BMount[type].y)
         {
-            Bars[ii].fillAmount -= Time.deltaTime * RStat[type];
+            BMount[type].y -= Time.deltaTime * RStat[type];
+            Bars[type].material.SetVector(f1, BMount[type]);
             yield return null;
         }
-        Bars[ii].fillAmount = Bars[i].fillAmount;
+        BMount[type].y = BMount[type].x;
+        Bars[type].material.SetVector(f1, BMount[type]);
         BarCols[type] = null;
         if(type == 2)
         {
@@ -455,29 +464,110 @@ public class UIManager : MonoBehaviour
     {
         float cf = 0;
         yield return GameManager.OneSec;
-        while (Bars[4].fillAmount < 1)
+        while (BMount[2].x < 1)
         {
             yield return null;
             cf = Time.deltaTime * 0.5f * GameManager.PStat.RealStat[5];
             GameManager.instance.PlayerScript.HealSta(cf * 100);
             cf *= RStat[2];
-            Bars[4].fillAmount += cf;
-            Bars[5].fillAmount += cf;
-            
+            FillBar(2, cf);
         }
-        Bars[4].fillAmount = Bars[5].fillAmount = 1;
-        GameManager.instance.PlayerScript.HealSta(100);
+        BMount[2].x = BMount[2].y = 1;
+        Bars[2].material.SetVector(f1, BMount[2]);
+        GameManager.instance.PlayerScript.HealSta(10000);
         StaFill = null;
     }
 
+    public void FillBar(int type,float amount)
+    {
+        BMount[type].x = Mathf.Clamp01(BMount[type].x + amount); if (amount > 0) BMount[type].y = BMount[type].x;
+        Bars[type].material.SetVector(f1, BMount[type]);
+    }
 
+    int f1 = Shader.PropertyToID("_Fill");
     public void CharPoint(int type, float amount)
     {
-        amount = amount * RStat[type] * 0.01f;
-        Bars[type * 2].fillAmount -= amount;
+        FillBar(type, -amount * RStat[type] * 0.01f);
         BarRefresh[type] = 1.5f;
         if (BarCols[type] == null) BarCols[type] = StartCoroutine(BarSet(type));
         if (type == 2 && StaFill != null) { StopCoroutine(StaFill); StaFill = null; }
+    }
+    #endregion
+    #region Gage
+    [Header("Gage")]
+    [SerializeField] GameObject[] Gages;
+    GameObject gagp; Image[] gmage; Material[] gageMaterials;
+    Transform guse;
+    float shownEnergy, NoFlash = -10f;
+    int actives, ChargedAt = Shader.PropertyToID("_ca"), PhaseOffset = Shader.PropertyToID("_po"), FColor = Shader.PropertyToID("_fc");
+
+    static readonly int Drain = Shader.PropertyToID("_Drain");
+    const float DrainDelay = 0.15f, DrainDuration = 0.30f;
+    float drainStart, drainFrom, drainTo;
+
+    void CacheGages()
+    {
+        if (Gages == null || Gages.Length == 0) return;
+        gagp = Gages[0].transform.parent.gameObject; gmage = new Image[Gages.Length];gageMaterials = new Material[Gages.Length];
+        for (int i = 0; i < Gages.Length; i++)
+        {
+            var image = Gages[i].GetComponent<Image>();
+            gmage[i] = image;
+            gageMaterials[i] = new Material(image.material);
+            image.material = gageMaterials[i];
+        }
+    }
+    public void InitGage(Sprite im, int num, Color c, Transform use)
+    {
+        if (gagp == null) return;
+        actives = Mathf.Clamp(num, 0, Gages.Length); guse = use; shownEnergy = drainFrom = drainTo = 0f;
+        for (int i = 0; i < Gages.Length; i++)
+        {
+            if (i < actives)
+            {
+                gmage[i].sprite = im;
+                gageMaterials[i].SetFloat(f1, 0f);
+                gageMaterials[i].SetVector(Drain, Vector4.zero);
+                gageMaterials[i].SetFloat(ChargedAt, NoFlash);
+                gageMaterials[i].SetFloat(PhaseOffset, (i * 0.381966f) % 1f);
+                gageMaterials[i].SetColor(FColor, c);
+            }
+            Gages[i].SetActive(i < actives);
+        }
+        gagp.SetActive(actives > 0);
+    }
+
+    public void ReGage(Transform use)
+    {
+        if (use != guse || gagp == null) return;
+        actives = 0; shownEnergy = 0f; guse = null; gagp.SetActive(false);
+    }
+
+    public void SetGage(float g)
+    {
+        g = Mathf.Clamp(g, 0f, actives);
+        if (g == shownEnergy) return;
+
+        // 연속 소모 시 화면에 남아 있는 잔량부터 다시 줄인다.
+        bool spent = g < shownEnergy;
+        if (spent)
+        {
+            float now = Time.time;
+            float remaining = Mathf.Lerp(drainFrom, drainTo, (now - drainStart) / DrainDuration);
+            drainFrom = Mathf.Max(shownEnergy, remaining);  drainTo = g; drainStart = now + DrainDelay;
+        }
+
+        for (int i = 0; i < actives; i++)
+        {
+            float before = Mathf.Clamp01(shownEnergy - i);
+            float fill = Mathf.Clamp01(g - i);
+            var mat = gageMaterials[i];
+            if (spent && i < drainFrom && fill < 1f) mat.SetVector(Drain, new Vector4(drainTo - i, drainFrom - drainTo, drainStart, 1f / DrainDuration));
+            if (fill == before) continue;
+            mat.SetFloat(f1, fill);
+            if (fill == 1f || before == 1f) mat.SetFloat(ChargedAt, fill == 1f ? Time.time : NoFlash);
+        }
+        shownEnergy = g;
     }
     #endregion
 }

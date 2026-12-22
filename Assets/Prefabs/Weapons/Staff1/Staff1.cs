@@ -37,9 +37,10 @@ public class Staff1 : WeaponScript
     public void SetEnergy(float x)
     {
         energy = x; if (energy >= MaxEnergy) StartInd = 1; if (energy <= 0) StartInd = 0;
-        GameManager.instance.UI.CharPoint(1, Time.deltaTime);
+        GameManager.instance.UI.CharPoint(1, Time.deltaTime); GameManager.instance.UI.SetGage(energy * 0.5f);
+        print(energy);
         float eenergy = energy * 0.33f;
-        clight.intensity = eenergy * 0.1f;
+        clight.intensity = energy * 0.25f;
         Core.localScale = new Vector3(eenergy, eenergy, eenergy);
         cC = Color.LerpUnclamped(Color.white,AdditiveColor,energy * rMe); cC.a = 1f;
         for (ei = 0; ei < 3; ei++) Mats[ei].SetColor(mID, BaseColor[ei] * cC);
@@ -57,6 +58,7 @@ public class Staff1 : WeaponScript
 
     public override void AttackPrep(int i)
     {
+        if(energy >= 2) SetEnergy(energy - 2);
     }
     public override void ChargeStart()
     {
@@ -72,18 +74,22 @@ public class Staff1 : WeaponScript
     public override void AttackEnd(int i)
     {
         if(ps.isPlaying) ps.Stop();
-        //et = et.SetTo(energy * 2 * rMe);
-        //et = et.SetAB(energy, 0);
-        //GameManager.instance.tick.Regist(et);
     }
-
-    void OnDisable()
+    [SerializeField] Sprite gi;
+    [SerializeField] Color gc;
+    public override void Activate()
+    {
+        GameManager.instance.UI.InitGage(gi,5, gc, transform);
+    }
+    public override void Deactivate()
     {
         GameManager.instance.tick.Cancle(et);
         SetEnergy(0);
+        GameManager.instance.UI.ReGage(transform);
     }
 
     void LateUpdate() => Tick(Time.deltaTime);
+
 
     void Tick(float dt)
     {

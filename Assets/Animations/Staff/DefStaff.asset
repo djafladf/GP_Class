@@ -16,8 +16,8 @@ MonoBehaviour:
   - StUsement: 11
     StaggerRatio: 0
     PlayTime:
-    - 0.64
-    - 0.84
+    - 0.69
+    - 0.95
     Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
     DType:
       PType: 00000000
@@ -28,8 +28,8 @@ MonoBehaviour:
   - StUsement: 11
     StaggerRatio: 0
     PlayTime:
-    - 0.64
-    - 0.84
+    - 0.69
+    - 0.95
     Clip: {fileID: 7400000, guid: f4774154cfd18844d85bb5c88ff5f9d5, type: 2}
     DType:
       PType: 00000000
@@ -42,8 +42,8 @@ MonoBehaviour:
   - StUsement: 0
     StaggerRatio: 0
     PlayTime:
-    - 0
-    - 0
+    - 0.05
+    - 0.95
     Clip: {fileID: 7400000, guid: c8b06f5a79ac5d6418059690fce7de7b, type: 2}
     DType:
       PType: 
@@ -53,8 +53,8 @@ MonoBehaviour:
   - StUsement: 0
     StaggerRatio: 0
     PlayTime:
-    - 0
-    - 0
+    - 0.5
+    - 0.95
     Clip: {fileID: 7400000, guid: b20b7971b5b062741819de5c2efdd758, type: 2}
     DType:
       PType: 
@@ -66,8 +66,8 @@ MonoBehaviour:
     StUsement: 11
     StaggerRatio: 0
     PlayTime:
-    - 0.84
-    - 0.94
+    - 0.89
+    - 0.95
     Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
     DType:
       PType: 00000000
@@ -79,8 +79,8 @@ MonoBehaviour:
     StUsement: 0
     StaggerRatio: 0
     PlayTime:
-    - 0
-    - 0
+    - 0.05
+    - 0.95
     Clip: {fileID: 0}
     DType:
       PType: 
@@ -91,8 +91,8 @@ MonoBehaviour:
     StUsement: 0
     StaggerRatio: 0
     PlayTime:
-    - 0
-    - 0
+    - 0.05
+    - 0.95
     Clip: {fileID: 0}
     DType:
       PType: 
@@ -103,8 +103,8 @@ MonoBehaviour:
     StUsement: 0
     StaggerRatio: 0
     PlayTime:
-    - 0
-    - 0
+    - 0.05
+    - 0.95
     Clip: {fileID: 0}
     DType:
       PType: 

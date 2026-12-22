@@ -502,7 +502,7 @@ public class Player : MonoBehaviour
         if (info.AllowTH) anim.ChangeClip(id * 2 + 1, info.loco[1]);
         if (id == wri)
         {
-            cwri = wri;
+            cwri = wri; Right.Activate();
             anim.ChangeWeapon(wri); anim.ChangeClip(Right.Info.ac.Charging[0].Clip, "Charge");
             data.GetCurve(CurveState.rattack).ResetCombo(info.CanFrom);
         }
@@ -526,7 +526,8 @@ public class Player : MonoBehaviour
     public void RealChangeRWeapon(bool ccc = true)
     {
         _OnChangeWeapon = false;
-        if (wri == cwri && ccc) return; wri = cwri;
+        if (wri == cwri && ccc) return;
+        Right.Deactivate(); wri = cwri; Right.Activate();
         onDouble = false; anim.ResetLayer();
         Right.gameObject.SetActive(true); data.GetCurve(CurveState.rattack).ResetCombo(Right.Info.CanFrom);
         anim.ChangeWeapon(wri); anim.ChangeClip(Right.Info.ac.Charging[0].Clip,"Charge");

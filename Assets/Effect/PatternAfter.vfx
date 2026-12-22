@@ -53,7 +53,7 @@ MonoBehaviour:
       x: 984
       y: -644
       width: 1125
-      height: 1415
+      height: 1284
     contents:
     - model: {fileID: 114023846229194376}
       id: 0
@@ -1333,7 +1333,7 @@ MonoBehaviour:
   m_UIIgnoredErrors: []
   m_Parent: {fileID: 114350483966674976}
   m_Children: []
-  m_UIPosition: {x: 1121, y: -226}
+  m_UIPosition: {x: 1103, y: -235}
   m_UICollapsed: 0
   m_UISuperCollapsed: 0
   m_InputSlots:

@@ -98,6 +98,8 @@ public class FireLit : InteractThing
     // 나중에 MapManager같은거 나오면 거따가 넣어야될거같은디?
     public override void IFunc(System.Object var)
     {
+        GameManager.instance.PlayerScript.OnRest(transform,this);
+        return;
         if (!OnFire) GameManager.instance.PlayerScript.LitStart(this);
         else GameManager.instance.PlayerScript.OnRest(transform);
     }

@@ -24,7 +24,8 @@ public class WeaponScript : MonoBehaviour
         return chain[level];
     }
     public virtual AttackClip ChargeClip() { return Info.ac.Charging[1]; }
-
+    public virtual void Activate() { }
+    public virtual void Deactivate() { }
     public virtual void AttackPrep(int i) { }
     public virtual void AttackEnd(int i) { }
     public virtual void DefenseMethod() { }
