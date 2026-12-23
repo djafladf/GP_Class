@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class GhosMaker : MonoBehaviour
@@ -9,11 +10,12 @@ public class GhosMaker : MonoBehaviour
         public GameObject ghost;
         public Transform[] trans;
         public Mesh[] mesh;
+        public Material shared;
         public float Baked;
-        public Ghost(GameObject g,Transform[] t, Mesh[] m)
+        public Ghost(GameObject g,Transform[] t, Mesh[] m, Material s)
         {
             ghost = g; trans = t;
-            mesh = m; Baked = 0;
+            mesh = m; Baked = 0; shared = s;
         }
     }
 
@@ -26,13 +28,13 @@ public class GhosMaker : MonoBehaviour
 
     private void Awake()
     {
-        for (int i = 0; i < 10; i++)
+        for (int i = 0; i < 15; i++)
         {
             GameObject root = new GameObject("Ghost");
 
             Transform[] trans = new Transform[skins.Length];
             Mesh[] meshes = new Mesh[skins.Length];
-
+            Material mt = new Material(GhostMat);
             for (int j = 0; j < skins.Length; j++)
             {
                 GameObject obj = new GameObject("GhostPart");
@@ -44,10 +46,9 @@ public class GhosMaker : MonoBehaviour
 
                 int count = Mathf.Max(1, skins[j].sharedMesh.subMeshCount);
                 Material[] mats = new Material[count];
-
+                
                 for (int k = 0; k < count; k++)
-                    mats[k] = GhostMat;
-
+                    mats[k] = mt;
                 mr.sharedMaterials = mats;
 
 
@@ -55,8 +56,9 @@ public class GhosMaker : MonoBehaviour
             }
 
             root.SetActive(false);
-            unused.Enqueue(new Ghost(root, trans, meshes));
+            unused.Enqueue(new Ghost(root, trans, meshes,mt));
         }
+        rb = 1f / bakeTime;
     }
 
 
@@ -82,6 +84,7 @@ public class GhosMaker : MonoBehaviour
             //res.trans[i].localScale = skin.transform.lossyScale;
         }
 
+        res.shared.SetFloat(Rim, 1);
         res.Baked = Time.time;
         res.ghost.SetActive(true);
         onused.Enqueue(res);
@@ -109,21 +112,30 @@ public class GhosMaker : MonoBehaviour
         while (true)
         {
             CreateGhost();
-            yield return GameManager.DotThree;
+            yield return GameManager.DotTwo;
         }
     }
 
     [SerializeField] float bakeTime = 0.1f;
+    float rb;
     Coroutine GhostClearing = null;
+    int Rim = Shader.PropertyToID("_Fade");
     IEnumerator ClearGhost()
     {
         while (onused.Count > 0)
         {
             int l = 0;
-            yield return GameManager.DotThree; // 0.05f;
-            foreach (var j in onused) { if (Time.time - j.Baked > bakeTime) l++; else break; }
+            yield return null; // 0.05f;
+            foreach (var j in onused) { if (Time.time - j.Baked > bakeTime) l++; else { j.shared.SetFloat(Rim, 1f - (Time.time - j.Baked) * rb); } }
             for(;l > 0; l--) { var t = onused.Peek(); t.ghost.SetActive(false); unused.Enqueue(t); onused.Dequeue(); } 
         }
         GhostClearing = null;
+    }
+
+    private void OnDestroy()
+    {
+        StopAllCoroutines();
+        foreach (var j in onused) { Destroy(j.shared); foreach (var s in j.mesh) Destroy(s); Destroy(j.ghost); }
+        foreach (var j in unused) { Destroy(j.shared); foreach (var s in j.mesh) Destroy(s); Destroy(j.ghost); }
     }
 }

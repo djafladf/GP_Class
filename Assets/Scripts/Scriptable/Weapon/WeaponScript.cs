@@ -1,35 +1,44 @@
 using UnityEngine;
 
-public class WeaponScript : MonoBehaviour
+public class WeaponScript : ObjScript<Weapon>
 {
-    public ItemInfo<Weapon> Item { get; private set; }
-    public Weapon Info => Item.Asset;
     protected int StartInd;
+    public int AttackLevel { get; private set; }
+    public void ResetCombo() => AttackLevel = 0;
 
-    // Bound by DataManager after Instantiate, before the weapon is equipped.
-    public virtual void Init(ItemInfo<Weapon> item)
+    public override AttackClip Exceed(PlayerState state)
     {
-        Item = item;
+        var attack = GetNextInfo(state, out int next);
+        if (attack == null || !attack.Clip || !CanPay(attack, state))
+        {
+            AttackFail();
+            return null;
+        }
+        AttackLevel = next;
+        return attack;
     }
 
-    public virtual AttackClip GetNextInfo(CurveState previous, ref int level, bool twoHanded = false, bool dash = false)
+    protected virtual bool CanPay(AttackClip attack, PlayerState state) => attack.CanPay(state.ST, state.FP);
+
+    protected virtual AttackClip GetNextInfo(PlayerState state, out int next)
     {
         var clips = Info.ac;
-        var chain = twoHanded ? clips.Two : clips.One;
-        if (previous == CurveState.none){level = StartInd;}
-        else if (++level >= chain.Count) level = clips.RepeatLevel[twoHanded ? 1 : 0];
-        if (previous == CurveState.charge) return ChargeClip();
-        if (previous == CurveState.roll) return twoHanded ? clips.TwoRoll : clips.OneRoll;
-        if (dash) return twoHanded ? clips.TwoDash : clips.OneDash;
-        return chain[level];
+        bool two = state.TwoHanded;
+        var chain = two ? clips.Two : clips.One;
+        next = state.cCurve == CurveState.none ? StartInd : AttackLevel + 1;
+        if (next >= chain.Count) next = clips.RepeatLevel[two ? 1 : 0];
+
+        if (state.cCurve == CurveState.charge) return ChargeClip();
+        if (state.cCurve == CurveState.roll) return two ? clips.TwoRoll : clips.OneRoll;
+        if (state.OnRun) return two ? clips.TwoDash : clips.OneDash;
+        return (uint)next < (uint)chain.Count ? chain[next] : null;
     }
-    public virtual AttackClip ChargeClip() { return Info.ac.Charging[1]; }
-    public virtual void Activate() { }
-    public virtual void Deactivate() { }
-    public virtual void AttackPrep(int i) { }
-    public virtual void AttackEnd(int i) { }
+
+    public virtual AttackClip ChargeClip() => Info.ac.Charging.Count > 1 ? Info.ac.Charging[1] : null;
+    public virtual void AttackPrep() { }
+    public virtual void AttackEnd() { }
     public virtual void DefenseMethod() { }
     public virtual void ChargeStart() { }
     public virtual void ChargeEnd() { }
-    public virtual void CanPay() { }
+    public virtual void AttackFail() { }
 }

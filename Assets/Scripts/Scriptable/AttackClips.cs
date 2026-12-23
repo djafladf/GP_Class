@@ -6,10 +6,14 @@ using UnityEngine;
 public class AttackClip
 {
     public float StUsement;
+    public float FpUsement;
+    public bool CAWOF = true;
     public float StaggerRatio;
     [Tooltip("Attack,Delay")][FSA(2)] public float[] PlayTime;
     public AnimationClip Clip;
     public DamageType DType;
+
+    public bool CanPay(float st, float fp) => StUsement < st && (FpUsement < fp || CAWOF);
 }
 
 [CreateAssetMenu(fileName = "AttackClips", menuName = "Anim/AttackClips")]

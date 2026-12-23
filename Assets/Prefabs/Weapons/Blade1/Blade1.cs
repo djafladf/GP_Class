@@ -19,7 +19,7 @@ public class Blade1 : WeaponScript
         mat.SetColor(_Emissive,c);
     }
 
-    public override void AttackPrep(int i)
+    public override void AttackPrep()
     {
         GameManager.instance.PlayerScript.trail.Regis(B, T);
         GameManager.instance.PlayerScript.trail.On();
@@ -27,7 +27,7 @@ public class Blade1 : WeaponScript
         col.enabled = true;
     }
 
-    public override void AttackEnd(int i)
+    public override void AttackEnd()
     {
         vf.Stop();
         GameManager.instance.PlayerScript.trail.Off();
@@ -39,7 +39,7 @@ public class Blade1 : WeaponScript
         if(other.gameObject.layer == 10)
         {
             GameManager.instance.PlayerScript.Rebound();
-            AttackEnd(-1);
+            AttackEnd();
         }
     }
     private void OnEnable()

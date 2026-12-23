@@ -38,7 +38,6 @@ public class Staff1 : WeaponScript
     {
         energy = x; if (energy >= MaxEnergy) StartInd = 1; if (energy <= 0) StartInd = 0;
         GameManager.instance.UI.CharPoint(1, Time.deltaTime); GameManager.instance.UI.SetGage(energy * 0.5f);
-        print(energy);
         float eenergy = energy * 0.33f;
         clight.intensity = energy * 0.25f;
         Core.localScale = new Vector3(eenergy, eenergy, eenergy);
@@ -56,7 +55,7 @@ public class Staff1 : WeaponScript
         }
     }
 
-    public override void AttackPrep(int i)
+    public override void AttackPrep()
     {
         if(energy >= 2) SetEnergy(energy - 2);
     }
@@ -71,7 +70,7 @@ public class Staff1 : WeaponScript
         GameManager.instance.tick.Cancle(et); ps.Stop();
     }
 
-    public override void AttackEnd(int i)
+    public override void AttackEnd()
     {
         if(ps.isPlaying) ps.Stop();
     }

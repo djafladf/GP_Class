@@ -7,8 +7,9 @@ Shader "Unlit/Wall"
     }
     SubShader
     {
-        Tags { "RenderType"="Transparent" "Queue"="Transparent" }
+        Tags { "RenderType"="Opaque" "Queue"="Transparent" }
         LOD 100
+        
 
         Pass
         {
@@ -16,7 +17,7 @@ Shader "Unlit/Wall"
             Tags { "LightMode"="UniversalForward" }
 
             Blend SrcAlpha OneMinusSrcAlpha
-            ZWrite Off
+            ZWrite On
             Cull Off
 
             HLSLPROGRAM

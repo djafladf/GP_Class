@@ -74,7 +74,6 @@ public class FireLit : InteractThing
         GameManager.instance.Camera.CamSetting(false);
         
         GameManager.instance.UI.ToggleInUI(false);
-        GameManager.instance.OnCutScene(false);
         GameManager.instance.Data.Theresia.Appear(Places[1],TheLook);
 
         GameManager.instance.UI.FadeInOut(1, 3);

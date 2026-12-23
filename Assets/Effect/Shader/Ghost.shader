@@ -2,7 +2,7 @@ Shader "Custom/Ghost"
 {
     Properties
     {
-        [HDR] _RimColor ("Rim Color", Color) = (1,0.05,0.02,1)
+        _RimColor ("Rim Color", Color) = (1,0.05,0.02,1)
         _RimPower ("Rim Power", Range(0.5,8)) = 3
         _RimThreshold ("Rim Threshold", Range(0,1)) = 0.3
         _RimSoftness ("Rim Softness", Range(0.001,0.5)) = 0.1

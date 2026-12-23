@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d307c34705109274e882a2178d91e18f, type: 3}
+  m_Name: Magic1
+  m_EditorClassIdentifier: Assembly-CSharp::Magic
+  Name: "\uC2A4\uD53C\uB9BF \uBC84\uC2A4\uD2B8"
+  MaxCount: 1
+  Describe: "\u3147\u3145\u3147"
+  Obj: {fileID: 0}
+  Im: {fileID: 6699089985201095850, guid: 9f17c251b39dba644acf782a6d479874, type: 3}
+  ac: {fileID: 0}
+  IsLast: 0
+  PType: 
+  PDamage: []
+  PConst: []
+  EType: 
+  EDamage: []
+  EConst: []
+  Stagger: 0
+  LConst: []
+  RequireStat: []

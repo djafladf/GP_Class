@@ -1,6 +1,21 @@
+using NUnit.Framework;
 using UnityEngine;
 
+[CreateAssetMenu(fileName = "Magic", menuName = "Game/Magic")]
 public class Magic :  Item
 {
-    
+    public AttackClips ac;
+    public bool IsLast = false;
+
+    public Physic[] PType;
+    public float[] PDamage;
+    public float[] PConst;
+
+    public Elemental[] EType;
+    public float[] EDamage;
+    public float[] EConst;
+
+    public float Stagger;
+    public float[] LConst;
+    public float[] RequireStat;
 }

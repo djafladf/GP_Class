@@ -57,7 +57,7 @@ public class UIManager : MonoBehaviour
     {
         swpLi = id;
         WLiner.transform.position = MiniInven[swpLi].transform.position;
-        if(id == 3) swp.Init(MiniInven[swpLi].transform, data.RWeapon.Select(x => x.Asset.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini, DynSwap);
+        if(id == 3) swp.Init(MiniInven[swpLi].transform, data.RWeapon.Select(x => x.Info.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini, DynSwap);
     }
 
     public bool Slide(bool iu)
@@ -76,7 +76,7 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
         GameManager.instance.PlayerScript.RealChangeRWeapon();
-        MiniSpr[swpLi].sprite = data.RWeapon[id].Asset.Im;
+        MiniSpr[swpLi].sprite = data.RWeapon[id].Info.Im;
     }
     #endregion
     #region direct
@@ -276,8 +276,8 @@ public class UIManager : MonoBehaviour
         float a, b;
         for (int i = 0; i < _to; i++)
         {
-            a = cLst[i].Asset.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].lv));
-            b = cLst[i].Asset.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].lv));
+            a = cLst[i].Info.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].Item.lv));
+            b = cLst[i].Info.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].Item.lv));
             AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
             if (apply)
             {
@@ -360,7 +360,7 @@ public class UIManager : MonoBehaviour
         foreach (var j in ComboObjs) j.SetActive(false);
         ComboStats.Clear();
     }
-    public int ComboAdd(ref CurveState curCS, CurveState add)
+    public int ComboAdd(CurveState curCS, CurveState add)
     {
         if (ComboStats.Count >= ComboACount) return 0;
         if (ComboStats.Count == 0) { if (curCS == add && !AllowSameAct) return 0; }

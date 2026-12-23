@@ -7,6 +7,37 @@ using UnityEngine.EventSystems;
 
 [System.Serializable]
 public class Event : UnityEvent<BaseEventData> { }
+
+[System.Serializable]
+public class PlayerState
+{
+    public float HP, ST, FP;
+    public bool OnCurve, OnCrounch, OnAir, OnDodge, TwoHanded, Running;
+    public CurveState cCurve, nCurve;
+
+    public void Reset()
+    {
+        HP = GameManager.PStat.RealStat[0]; FP = GameManager.PStat.RealStat[1]; ST = GameManager.PStat.RealStat[2];
+        OnCurve = false; OnCrounch = false; OnAir = false; OnDodge = false; Running = false;
+        cCurve = nCurve = CurveState.none;
+    }
+    public void ResetLoco()
+    {
+        OnCrounch = false; OnAir = false; OnDodge = false; Running = false;
+    }
+
+    public float SpeedSet()
+    {
+        float sp = 1;
+        if (Running) sp += 1.5f;
+        if (OnCrounch) sp -= 0.4f;
+        if (cCurve == CurveState.charge) sp -= 0.4f;    
+
+        return sp;
+    }
+    public bool OnRun => cCurve == CurveState.none && Running;
+}
+
 [System.Serializable]
 public class PlayerStatus
 {
@@ -215,20 +246,19 @@ public class DamageType
 }
 
 [System.Serializable]
-public class ItemInfo<T> where T : Item
+public class ItemInfo
 {
     public string Name;
-    public T Asset;
     [HideInInspector] public GameObject obj; // obj를 GameId로 쓸 거임
     [HideInInspector] public int ItemID; // DB에서 분류용
     [HideInInspector] public int lv;
     [HideInInspector] public Vector2Int InventAt;
-
-    public ItemInfo<T> Clone() => (ItemInfo<T>) MemberwiseClone();
-    //public static bool operator !=(ItemInfo<T> a, ItemInfo<T> b) => !a.Equals(b);
-    //public static bool operator ==(ItemInfo<T> a, ItemInfo<T> b) => a.Equals(b);
-    //public override bool Equals(object ot)=> ot is ItemInfo<T> other && obj == other.obj;
-    //public override int GetHashCode() => obj.GetHashCode();
+}
+[System.Serializable]
+public class ItemInfo<T> : ItemInfo where T : Item
+{
+    public T Asset;
+    public ItemInfo<T> Clone()  => (ItemInfo<T>)MemberwiseClone();
 }
 
 
