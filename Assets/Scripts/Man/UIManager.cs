@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +16,7 @@ public class UIManager : MonoBehaviour
     [SerializeField] GameObject PlayUI;
     [SerializeField] GameObject RestUI;
     DataManager data;
+    Player pla;
     private void Awake()
     {
         GameManager.instance.UI = this; data = GameManager.instance.Data;
@@ -25,6 +25,7 @@ public class UIManager : MonoBehaviour
     }
     private void Start()
     {
+        pla = GameManager.instance.PlayerScript;
         GameManager.PStat.UpdateStat();
         LevelUpSetting(true);
         RefreshStatBars();
@@ -52,12 +53,16 @@ public class UIManager : MonoBehaviour
         if (o == false && plt.curs != -1) SetSwp(plt.curs);
         return true;
     }
-
     public void SetSwp(int id)
     {
-        swpLi = id;
-        WLiner.transform.position = MiniInven[swpLi].transform.position;
-        if(id == 3) swp.Init(MiniInven[swpLi].transform, data.RWeapon.Select(x => x.Info.Im).ToList(), GameManager.instance.PlayerScript.wri, GameManager.instance.PlayerScript.JustChangeRWeapon, ApplyMini, DynSwap);
+        if (id == 0 || id == 2) return; // 미완
+        swpLi = id; 
+        WLiner.transform.position = swp.transform.position = MiniInven[swpLi].transform.position; 
+        if (id == 0) swp.Init(data.GetMS, data.Magic.Count, pla.GetState().mi, null, ApplyMini); // Magic 자체가 미완
+        if (id == 1) swp.Init(data.GetLS, data.LWeapon.Count, pla.GetState().wli, pla.JustChangeLWeapon, ApplyMini);
+        //if (id == 2) swp.Init(MiniInven[swpLi].transform, data.GetLS, data.RWeapon.Count, pla.GetState().wri, pla.JustChangeLWeapon, ApplyMini, DynSwap);
+        if (id == 3) swp.Init(data.GetRS,data.RWeapon.Count,pla.GetState().wri, pla.JustChangeRWeapon, ApplyMini);
+        if (DynSwap) swp.GOn();
     }
 
     public bool Slide(bool iu)
@@ -65,7 +70,7 @@ public class UIManager : MonoBehaviour
         if (swpLi != 3) return false;  // 이거는 일단 Test용(나머지 0,1,2는 안만들어져서)
         if (plt.IsOpen) return false;
         if (!swp.gameObject.activeInHierarchy) { swp.GOn(); for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false); }
-        swp.SlideWeapon(iu);
+        swp.Slide(iu);
         return true;
     }
 
@@ -75,7 +80,7 @@ public class UIManager : MonoBehaviour
     public void ApplyMini(int id)
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
-        GameManager.instance.PlayerScript.RealChangeRWeapon();
+        pla.RealChangeRWeapon();
         MiniSpr[swpLi].sprite = data.RWeapon[id].Info.Im;
     }
     #endregion
@@ -125,7 +130,7 @@ public class UIManager : MonoBehaviour
     int RestKey = -1;
     public void ToggleRest(bool OnOff)
     {
-        if (OnOff) RestKey = GameManager.instance.CERegist(GameManager.instance.PlayerScript.RestEndStart);
+        if (OnOff) RestKey = GameManager.instance.CERegist(pla.RestEndStart);
         else { GameManager.instance.CECancle(RestKey); RestKey = -1; }
         RestUI.SetActive(OnOff);
     }
@@ -188,7 +193,7 @@ public class UIManager : MonoBehaviour
     {
         if (AfStat.lv <= GameManager.PStat.lv) return;
         GameManager.PStat.Copy(ref AfStat);
-        GameManager.instance.PlayerScript.UpdateState();
+        pla.UpdateState();
         RefreshStatBars();
         ResetLevelUp();
     }
@@ -224,14 +229,14 @@ public class UIManager : MonoBehaviour
     {
         StatUi.SetActive(false);
         GameManager.instance.CECancle(LuKey); LuKey = -1;
-        GameManager.instance.PlayerScript.Greating(false);
+        pla.Greating(false);
         data.Theresia.Greating();
     }
 
     public void RevelUpSetting(GameObject n)
     {
         RestUI.SetActive(false);
-        GameManager.instance.PlayerScript.Greating();
+        pla.Greating();
         data.Theresia.Greating();
     }
 
@@ -468,13 +473,13 @@ public class UIManager : MonoBehaviour
         {
             yield return null;
             cf = Time.deltaTime * 0.5f * GameManager.PStat.RealStat[5];
-            GameManager.instance.PlayerScript.HealSta(cf * 100);
+            pla.HealSta(cf * 100);
             cf *= RStat[2];
             FillBar(2, cf);
         }
         BMount[2].x = BMount[2].y = 1;
         Bars[2].material.SetVector(f1, BMount[2]);
-        GameManager.instance.PlayerScript.HealSta(10000);
+        pla.HealSta(10000);
         StaFill = null;
     }
 

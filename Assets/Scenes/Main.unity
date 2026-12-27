@@ -52851,20 +52851,17 @@ MonoBehaviour:
   NormalHand:
     Name: "\uB9E8\uC190"
     obj: {fileID: 0}
-    ItemID: 0
     lv: 0
     InventAt: {x: 0, y: 0}
     Asset: {fileID: 11400000, guid: 8aa3cbf77e510cf4d97e5168ca6dd334, type: 2}
   Weapon:
   - Name: "\uC9C1\uAC80"
     obj: {fileID: 0}
-    ItemID: 0
     lv: 0
     InventAt: {x: 0, y: 0}
     Asset: {fileID: 11400000, guid: e3d7e223d9a9f2e4bba145c60cbb05b2, type: 2}
   - Name: "\uC2A4\uD0DC\uD504"
     obj: {fileID: 0}
-    ItemID: 0
     lv: 0
     InventAt: {x: 0, y: 0}
     Asset: {fileID: 11400000, guid: d66a93cfa07c2f2488f341f943682773, type: 2}
@@ -52940,6 +52937,7 @@ MonoBehaviour:
   Table: []
   RWeapon: []
   LWeapon: []
+  Consume: []
   Magic: []
   wInition: 0000000001000000
   mInition: 
@@ -123850,6 +123848,9 @@ MonoBehaviour:
   anim: {fileID: 8950587281718782314}
   Input: {fileID: -944628639613478452, guid: fb62ae272d83604429ab7e030012cd67, type: 3}
   ps:
+    wri: 0
+    wli: 0
+    mi: 0
     HP: 0
     ST: 0
     FP: 0
@@ -123868,8 +123869,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 4096
   GroundCheck: {fileID: 0}
-  wri: 0
-  wli: 0
   trail: {fileID: 1744615987}
   RHolder: {fileID: 1121794568}
   LHolder: {fileID: 1996369435}

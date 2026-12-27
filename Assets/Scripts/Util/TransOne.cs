@@ -59,16 +59,8 @@ public class TransOne : MonoBehaviour
 
         public Action cM;
 
-        public void Open()
-        {
-            GameManager.instance.tick.Cancle(Two);
-            GameManager.instance.tick.Regist(one);
-        }
-        public void Close()
-        {
-            GameManager.instance.tick.Cancle(one);
-            GameManager.instance.tick.Regist(Two);
-        }
+        public void Open() => GameManager.instance.tick.Regist(one);
+        public void Close() => GameManager.instance.tick.Regist(Two);
         public void CEnd() => cM?.Invoke();
         public void CancleAll() 
         { 

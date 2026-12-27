@@ -7,6 +7,7 @@ public class AttackClip
 {
     public float StUsement;
     public float FpUsement;
+    // FP 부족해도 사용 가능
     public bool CAWOF = true;
     public float StaggerRatio;
     [Tooltip("Attack,Delay")][FSA(2)] public float[] PlayTime;

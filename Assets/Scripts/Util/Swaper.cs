@@ -14,6 +14,8 @@ public class Swaper : MonoBehaviour
     Vector2[] SlotPos;
     Vector2[] SlotSize;
 
+    int sc, sI;
+
     private void Awake()
     {
         SlotPos = new Vector2[5]; for (int i = 0; i < 5; i++) SlotPos[i] = Backs[i].localPosition;
@@ -21,17 +23,27 @@ public class Swaper : MonoBehaviour
         foreach (var j in Backs) Ims.Add(j.GetComponent<Image>());
         gameObject.SetActive(false);
     }
-    List<Sprite> sprSet;
-    int sL, sI,isI;
-    public void Init(Transform at, List<Sprite> refSet, int StIndex, Action<int> ef = null, Action<int> ed = null, bool On = false)
+
+    //IReadOnlyList<Sprite> getter;
+
+    //public void Init(Transform at, List<Sprite> refSet, int StIndex, Action<int> ef = null, Action<int> ed = null, bool On = false)
+    //{
+    //    sc = refSet.Count; transform.position = at.position; sI = StIndex;
+    //    getter = refSet;
+    //    ChangeEffectFunc = ef; ChangeEndFunc = ed;
+    //    Ims[At(1)].sprite = getter[(sI + sc - 1) % sc]; Ims[At(2)].sprite = getter[sI]; Ims[At(3)].sprite = getter[(sI + 1) % sc];
+    //    if (On) GOn();
+    //}
+    Func<int, Sprite> getter;
+    public void Init(Func<int,Sprite> fc, int ct, int StIndex, Action<int> ef = null, Action<int> ed = null)
     {
-        sprSet = refSet; transform.position = at.position; sL = sprSet.Count; isI = sI = StIndex;
+        sc = ct; sI = StIndex;
+        getter = fc;
         ChangeEffectFunc = ef; ChangeEndFunc = ed;
-        Ims[At(1)].sprite = refSet[(sI + sL - 1) % sL]; Ims[At(2)].sprite = refSet[sI]; Ims[At(3)].sprite = refSet[(sI + 1)%sL];
-        if(On)GOn();
+        Ims[At(1)].sprite = getter((sI + sc - 1) % sc); Ims[At(2)].sprite = getter(sI); Ims[At(3)].sprite = getter((sI + 1) % sc);
     }
 
-    public void SlideWeapon(bool IsUp)
+    public void Slide(bool IsUp)
     {
         if(!gameObject.activeSelf) return;
         SlideCount += IsUp ? 1 : -1;
@@ -68,7 +80,7 @@ public class Swaper : MonoBehaviour
             IsRightNow = SlideCount > 0;
             t = 0;
             (s, e, dir,m,mn) = IsRightNow ? (0, 4, 1, At(1), At(2)) : (1, 5, -1, At(3), At(2));
-            Ims[At(s * 4)].sprite = sprSet[(sI + sL - 2 * dir)% sL];
+            Ims[At(s * 4)].sprite = getter((sI + sc - 2 * dir)% sc);
             while(t < 1)
             {
                 t += 0.05f;
@@ -79,7 +91,7 @@ public class Swaper : MonoBehaviour
                 yield return null;
             }
             Head = (Head + (IsRightNow ? 4 : 1)) % 5;
-            SlideCount -=dir; sI = (sI + sL - dir) % sL;
+            SlideCount -=dir; sI = (sI + sc - dir) % sc;
             ChangeEffectFunc?.Invoke(sI);
         }
         SliderCor = null;

@@ -1,9 +1,7 @@
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.VFX;
 
-public class Staff1 : WeaponScript
+public class Staff1 : Catalyst
 {
     [Header("Always visible")]
     [SerializeField] Transform[] cubes;
@@ -64,15 +62,18 @@ public class Staff1 : WeaponScript
         float mt = (MaxEnergy - energy) * 10 * rMe;
         et = et.SetTo(mt); et = et.SetAB(energy, MaxEnergy); ps.Play();
         GameManager.instance.tick.Regist(et);
+        base.ChargeStart();
     }
     public override void ChargeEnd()
     {
         GameManager.instance.tick.Cancle(et); ps.Stop();
+        base.ChargeEnd();
     }
 
     public override void AttackEnd()
     {
         if(ps.isPlaying) ps.Stop();
+        base.AttackEnd();
     }
     [SerializeField] Sprite gi;
     [SerializeField] Color gc;

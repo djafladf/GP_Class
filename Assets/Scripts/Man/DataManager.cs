@@ -25,12 +25,17 @@ public class DataManager : MonoBehaviour
     Dictionary<CurveState, AnimCurve> cvDict = new();
 
     // Item Table(All)
-    [HideInInspector] public List<ItemInfo> Table = new();
-    // Inventory
+    [HideInInspector] public List<Item> Table = new();
+    // Inventory(Consume및 Item은 임시)
     [HideInInspector] public List<WeaponScript> RWeapon = new();
     [HideInInspector] public List<WeaponScript> LWeapon = new();
-    //[HideInInspector] public List<ItemInfo<Item>> Consume = new();
+    [HideInInspector] public List<ObjScript<Item>> Consume = new();
     [HideInInspector] public List<MagicScript> Magic = new();
+    public Sprite GetRS(int i) => RWeapon[i].spr;
+    public Sprite GetLS(int i) => LWeapon[i].spr;
+    public Sprite GetCS(int i) => Consume[i].spr;
+    public Sprite GetMS(int i) => Magic[i].spr;
+
 
     [Header("Test")]
     [SerializeField] int[] wInition;
@@ -47,19 +52,13 @@ public class DataManager : MonoBehaviour
         foreach (var j in t) if (!cvDict.ContainsKey(j)) { var s = new AnimCurve { name = j }; s.ResetCombo(); cvDict.Add(j, s); curves.Add(s); }
 
         int id = 1;
-        NormalHand.obj = Instantiate(NormalHand.Asset.Obj); NormalHand.ItemID = 0; Table.Add(NormalHand);
-        foreach (var j in Weapon) { j.ItemID = id++; Table.Add(j); } foreach (var j in Armor) { j.ItemID = id++; Table.Add(j); } foreach (var j in item) { j.ItemID = id++; Table.Add(j); } foreach (var j in magic) { j.ItemID = id++; Table.Add(j); }
+        NormalHand.Asset.DBId = 0; Table.Add(NormalHand.Asset);
+        foreach (var j in Weapon) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in Armor) { j.Asset.DBId = id++; Table.Add(j.Asset); } 
+        foreach (var j in item) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in magic) { j.Asset.DBId = id++; Table.Add(j.Asset); }
         foreach (var j in wInition)
         {
-            if (j < -1 || j >= Weapon.Count) continue;
-            if (j == -1)
-            {
-                if (!NormalHand.obj.TryGetComponent(out WeaponScript hand))
-                    hand = NormalHand.obj.AddComponent<WeaponScript>();
-                hand.Init(NormalHand);
-                RWeapon.Add(hand);
-            }
-            else RWeapon.Add(MakeWeapon(j));
+            if (j < 0 || j >= Weapon.Count) continue;
+            RWeapon.Add(MakeWeapon(j));
         }
         foreach (var j in mInition)
         {
@@ -69,25 +68,25 @@ public class DataManager : MonoBehaviour
         GameManager.PStat.Money = 100000;
     }
 
+    Player pl;
     void Start()
     {
-        var player = GameManager.instance.PlayerScript;
+        pl = GameManager.instance.PlayerScript;
         if (RWeapon.Count == 0) return;
-        for (int i = 0; i < RWeapon.Count; i++)
-            player.AddWeapon(i, true);
+        for (int i = 0; i < RWeapon.Count; i++) pl.AddWeapon(i, true);
 
         GameManager.instance.UI.ApplyExetern(3, RWeapon[0].Info.Im);
     }
 
     public S Make<T,S>(int code) where T : Item where S : ObjScript<T>
     {
-        var item = ((ItemInfo<T>)Table[code]).Clone();
-        item.obj = Instantiate(item.Asset.Obj);
-        if (!item.obj.TryGetComponent(out S instance)) instance = item.obj.AddComponent<S>();
-        instance.Init(item);
+        var item = ((T)Table[code]); var newInfo = new ItemInfo<T>(); newInfo.Asset = item;
+        newInfo.obj = Instantiate(item.Obj);
+        if (!newInfo.obj.TryGetComponent(out S instance)) instance = newInfo.obj.AddComponent<S>();
+        instance.Init(newInfo);
         return instance;
     }
 
-    public WeaponScript MakeWeapon(int code) => Make<Weapon, WeaponScript>(Weapon[code].ItemID);
-    public MagicScript MakeMagic(int code) => Make<Magic, MagicScript>(magic[code].ItemID);
+    public WeaponScript MakeWeapon(int code) => Make<Weapon, WeaponScript>(Weapon[code].Asset.DBId);
+    public MagicScript MakeMagic(int code) => Make<Magic, MagicScript>(magic[code].Asset.DBId);
 }

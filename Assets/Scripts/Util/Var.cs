@@ -11,6 +11,8 @@ public class Event : UnityEvent<BaseEventData> { }
 [System.Serializable]
 public class PlayerState
 {
+    public int wri = 0, wli = 0;
+    public int mi = 0;
     public float HP, ST, FP;
     public bool OnCurve, OnCrounch, OnAir, OnDodge, TwoHanded, Running;
     public CurveState cCurve, nCurve;
@@ -29,9 +31,9 @@ public class PlayerState
     public float SpeedSet()
     {
         float sp = 1;
-        if (Running) sp += 1.5f;
-        if (OnCrounch) sp -= 0.4f;
-        if (cCurve == CurveState.charge) sp -= 0.4f;    
+        if (Running) sp *= 1.5f;
+        if (OnCrounch) sp -= 0.3f;
+        if (cCurve == CurveState.charge) sp -= 0.3f;    
 
         return sp;
     }
@@ -248,9 +250,9 @@ public class DamageType
 [System.Serializable]
 public class ItemInfo
 {
+    // 이거는 Inspec용. 실제 표기랑 상관없음.
     public string Name;
     [HideInInspector] public GameObject obj; // obj를 GameId로 쓸 거임
-    [HideInInspector] public int ItemID; // DB에서 분류용
     [HideInInspector] public int lv;
     [HideInInspector] public Vector2Int InventAt;
 }

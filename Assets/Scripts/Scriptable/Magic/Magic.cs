@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Magic", menuName = "Game/Magic")]
 public class Magic :  Item
 {
+    public float cDuration;
+
     public AttackClips ac;
     public bool IsLast = false;
 
