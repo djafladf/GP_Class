@@ -18,8 +18,8 @@ MonoBehaviour:
   Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}
   Im: {fileID: 21300000, guid: 813d1c85f3345d24e98634169fd697bc, type: 3}
   loco:
-  - {fileID: 11400000, guid: 3fb6948141590d04c85fe6dfc155a547, type: 2}
-  - {fileID: 11400000, guid: 3fb6948141590d04c85fe6dfc155a547, type: 2}
+  - {fileID: 11400000, guid: b81940a1ebed4770b54cfd55f25bf98c, type: 2}
+  - {fileID: 11400000, guid: b81940a1ebed4770b54cfd55f25bf98c, type: 2}
   AllowTH: 0
   AllowCH: 1
   CanFrom: 040000000a000000

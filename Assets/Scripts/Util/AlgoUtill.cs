@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -294,10 +295,18 @@ public static class EventUtil<T>
     }
 }
 
-public class LinkedSet<T>
+public class LinkedSet<T> : IEnumerable<T>
 {
     LinkedList<T> value = new();
     Dictionary<T, LinkedListNode<T>> Nodes = new();
+
+    public IEnumerator<T> GetEnumerator() { foreach (var v in value) yield return v; }
+    IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+    public void Clear()
+    {
+        value.Clear(); Nodes.Clear();
+    }
 
     public void Add(T item)
     {
@@ -333,6 +342,35 @@ public class LinkedSet<T>
         while(a-->0 && t != null) t = t.Next;
         if (t != null) var = t.Value; else var = default;
         return t != null;
+    }
+    public bool PopFirst(out T item)
+    {
+        var node = value.First;
+        if (node == null)
+        {
+            item = default;
+            return false;
+        }
+
+        item = node.Value;
+        Nodes.Remove(item);
+        value.RemoveFirst();
+        return true;
+    }
+
+    public bool PopLast(out T item)
+    {
+        var node = value.Last;
+        if (node == null)
+        {
+            item = default;
+            return false;
+        }
+
+        item = node.Value;
+        Nodes.Remove(item);
+        value.RemoveLast();
+        return true;
     }
 }
 

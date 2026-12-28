@@ -14,17 +14,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Magic
   Name: "\uC2A4\uD53C\uB9BF \uBC84\uC2A4\uD2B8"
   MaxCount: 1
+  DBId: 0
   Describe: "\u3147\u3145\u3147"
-  Obj: {fileID: 0}
+  Obj: {fileID: 1149913756712185366, guid: 4d43e1904682c2a4ca22374b718add10, type: 3}
   Im: {fileID: 6699089985201095850, guid: 9f17c251b39dba644acf782a6d479874, type: 3}
-  ac: {fileID: 0}
+  cDuration: 0
+  ac: {fileID: 11400000, guid: f2338d45245c45747ba91549af947e2a, type: 2}
   IsLast: 0
   PType: 
   PDamage: []
   PConst: []
-  EType: 
-  EDamage: []
-  EConst: []
+  EType: 06000000
+  EDamage:
+  - 75
+  EConst:
+  - 0.35
   Stagger: 0
-  LConst: []
-  RequireStat: []
+  LConst:
+  - 0
+  - 0.05
+  RequireStat:
+  - 0
+  - 10

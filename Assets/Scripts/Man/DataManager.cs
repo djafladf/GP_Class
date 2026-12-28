@@ -36,6 +36,8 @@ public class DataManager : MonoBehaviour
     public Sprite GetCS(int i) => Consume[i].spr;
     public Sprite GetMS(int i) => Magic[i].spr;
 
+    [Header("Setting")]
+    public string[] AttackTags;
 
     [Header("Test")]
     [SerializeField] int[] wInition;
@@ -55,6 +57,11 @@ public class DataManager : MonoBehaviour
         NormalHand.Asset.DBId = 0; Table.Add(NormalHand.Asset);
         foreach (var j in Weapon) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in Armor) { j.Asset.DBId = id++; Table.Add(j.Asset); } 
         foreach (var j in item) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in magic) { j.Asset.DBId = id++; Table.Add(j.Asset); }
+
+        TestField();
+    }
+    void TestField()
+    {
         foreach (var j in wInition)
         {
             if (j < 0 || j >= Weapon.Count) continue;
@@ -68,14 +75,20 @@ public class DataManager : MonoBehaviour
         GameManager.PStat.Money = 100000;
     }
 
+    void TestField2()
+    {
+        GameManager.instance.UI.ApplyExetern(3, RWeapon[0].Info.Im);
+        GameManager.instance.UI.ApplyExetern(0, Magic[0].Info.Im);
+    }
+
     Player pl;
     void Start()
     {
         pl = GameManager.instance.PlayerScript;
         if (RWeapon.Count == 0) return;
         for (int i = 0; i < RWeapon.Count; i++) pl.AddWeapon(i, true);
-
-        GameManager.instance.UI.ApplyExetern(3, RWeapon[0].Info.Im);
+        for (int i = 0; i < Magic.Count; i++) pl.AddMagic(i);
+        TestField2();
     }
 
     public S Make<T,S>(int code) where T : Item where S : ObjScript<T>

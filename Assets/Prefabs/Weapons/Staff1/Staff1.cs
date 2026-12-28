@@ -34,8 +34,14 @@ public class Staff1 : Catalyst
     int ei = 0;
     public void SetEnergy(float x)
     {
+        GameManager.instance.UI.CharPoint(1, Time.deltaTime);
+        ApplyEnergy(x);
+    }
+
+    void ApplyEnergy(float x)
+    {
         energy = x; if (energy >= MaxEnergy) StartInd = 1; if (energy <= 0) StartInd = 0;
-        GameManager.instance.UI.CharPoint(1, Time.deltaTime); GameManager.instance.UI.SetGage(energy * 0.5f);
+        GameManager.instance.UI.SetGage(energy * 0.5f);
         float eenergy = energy * 0.33f;
         clight.intensity = energy * 0.25f;
         Core.localScale = new Vector3(eenergy, eenergy, eenergy);
@@ -53,9 +59,9 @@ public class Staff1 : Catalyst
         }
     }
 
-    public override void AttackPrep()
+    protected override void OnCastSuccess()
     {
-        if(energy >= 2) SetEnergy(energy - 2);
+        if (energy >= 2) ApplyEnergy(energy - 2);
     }
     public override void ChargeStart()
     {
@@ -67,7 +73,6 @@ public class Staff1 : Catalyst
     public override void ChargeEnd()
     {
         GameManager.instance.tick.Cancle(et); ps.Stop();
-        base.ChargeEnd();
     }
 
     public override void AttackEnd()

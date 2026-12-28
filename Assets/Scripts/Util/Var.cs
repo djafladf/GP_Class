@@ -14,27 +14,30 @@ public class PlayerState
     public int wri = 0, wli = 0;
     public int mi = 0;
     public float HP, ST, FP;
-    public bool OnCurve, OnCrounch, OnAir, OnDodge, TwoHanded, Running;
+    public bool OnCrounch, OnAir, OnDodge, TwoHanded, Running, OnCasting;
     public CurveState cCurve, nCurve;
+
+    public bool OnCurve => cCurve != CurveState.none && !AllowCurve.Contains(cCurve);
+
+    public HashSet<CurveState> AllowCurve = new HashSet<CurveState>(new CurveState[]{ CurveState.cast, CurveState.charge});
 
     public void Reset()
     {
         HP = GameManager.PStat.RealStat[0]; FP = GameManager.PStat.RealStat[1]; ST = GameManager.PStat.RealStat[2];
-        OnCurve = false; OnCrounch = false; OnAir = false; OnDodge = false; Running = false;
-        cCurve = nCurve = CurveState.none;
+        OnCrounch = false; OnAir = false; OnDodge = false; Running = false; OnCasting = false;
+        cCurve = nCurve = CurveState.none; 
     }
     public void ResetLoco()
     {
         OnCrounch = false; OnAir = false; OnDodge = false; Running = false;
     }
 
+    public HashSet<CurveState> SlowCurve = new HashSet<CurveState>(new CurveState[] { CurveState.cast, CurveState.charge });
     public float SpeedSet()
     {
         float sp = 1;
-        if (Running) sp *= 1.5f;
-        if (OnCrounch) sp -= 0.3f;
-        if (cCurve == CurveState.charge) sp -= 0.3f;    
-
+        if (Running) sp *= 2.5f;
+        if (OnCrounch || SlowCurve.Contains(cCurve)) sp *= 0.75f;
         return sp;
     }
     public bool OnRun => cCurve == CurveState.none && Running;
@@ -189,6 +192,7 @@ public class SettingStatus
 public class AnimCurve
 {
     public CurveState name;
+    public CurveType Type => name == CurveState.castFail ? CurveType.Instant : CurveType.Normal;
     public string trigger;
     // Inspec¿ë
     public List<CurveState> ComboAbleInspec;
@@ -203,6 +207,13 @@ public class AnimCurve
     public void ResetCombo(List<CurveState> cbo) { Combo = new HashSet<CurveState>(cbo); ComboAbleInspec = cbo; }
 }
 
+public enum CurveType
+{
+    Normal,
+    Movable,
+    Instant
+}
+
 public enum CurveState
 {
     none,
@@ -214,8 +225,9 @@ public enum CurveState
     rebound,
     urgent,
     overpower,
-    swap,
-    charge
+    charge = 10, // Existing scene and weapon references.
+    cast = 11,
+    castFail = 12
 }
 
 public enum Physic

@@ -1,0 +1,158 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0b846492aeb50204cb8fca14704bf70b, type: 3}
+  m_Name: Magic1
+  m_EditorClassIdentifier: Assembly-CSharp::AttackClips
+  One:
+  - StUsement: 1
+    FpUsement: 1
+    CAWOF: 0
+    StaggerRatio: 0
+    PlayTime:
+    - 0.36
+    - 0.64
+    Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 1
+    FpUsement: 1
+    CAWOF: 0
+    StaggerRatio: 0
+    PlayTime:
+    - 0.28
+    - 0.64
+    Clip: {fileID: 7400000, guid: f4774154cfd18844d85bb5c88ff5f9d5, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  Two: []
+  Charging:
+  - StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.05
+    - 0.95
+    Clip: {fileID: 7400000, guid: c8b06f5a79ac5d6418059690fce7de7b, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.5
+    - 0.95
+    Clip: {fileID: 7400000, guid: b20b7971b5b062741819de5c2efdd758, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  RepeatLevel: 0000000000000000
+  OneDash:
+    StUsement: 11
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.89
+    - 0.95
+    Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
+    DType:
+      PType: 00000000
+      PRatio:
+      - 0
+      EType: 
+      ERatio: []
+  TwoDash:
+    StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.05
+    - 0.95
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  OneRoll:
+    StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.05
+    - 0.95
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  TwoRoll:
+    StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.05
+    - 0.95
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  Defense:
+  - {fileID: 0}
+  - {fileID: 0}
+  FailClip: {fileID: 7400000, guid: c16c7043e3d14c549a34a8fb9c96fd00, type: 2}
+  EtcClips:
+  - StUsement: 11
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0.6
+    - 0.8
+    Clip: {fileID: 7400000, guid: 1bc1fe86dd6e1e7408d4d0725c1226e3, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime:
+    - 0
+    - 0
+    Clip: {fileID: 7400000, guid: c16c7043e3d14c549a34a8fb9c96fd00, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []

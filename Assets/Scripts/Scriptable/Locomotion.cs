@@ -10,6 +10,7 @@ public class Locomotion : ScriptableObject, ISerializationCallbackReceiver
     [Tooltip("F B L R FL FR BL BR")][SerializeField] AnimationClip[] Roll;
     [Tooltip("Jump Fall Land")][SerializeField] AnimationClip[] Jump;
     [Tooltip("Id,W,WF,WB,WL,WR")][SerializeField] AnimationClip[] Crouch;
+    [Tooltip("ETC")] public AnimationClip[] Etc;
 
     [System.NonSerialized]
     public List<AnimationClip> AllClips;

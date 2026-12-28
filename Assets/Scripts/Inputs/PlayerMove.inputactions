@@ -38,22 +38,22 @@
                 },
                 {
                     "name": "RHand",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "a8383590-f83c-4b49-9e14-e3d78f4f0c35",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false,
+                    "initialStateCheck": true,
                     "priority": 0
                 },
                 {
                     "name": "LHand",
-                    "type": "Button",
+                    "type": "Value",
                     "id": "099b80f4-e239-4865-a66f-b790425f3015",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
-                    "initialStateCheck": false,
+                    "initialStateCheck": true,
                     "priority": 0
                 },
                 {

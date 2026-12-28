@@ -29,6 +29,10 @@ public class AttackClips : ScriptableObject
     public AttackClip OneRoll;
     public AttackClip TwoRoll;
     public AnimationClip[] Defense;
+    public AnimationClip FailClip;
+
+    // 일단 대충 짬통용
+    public AttackClip[] EtcClips;
 
     [System.NonSerialized]
     public List<AnimationClip> AllClips;

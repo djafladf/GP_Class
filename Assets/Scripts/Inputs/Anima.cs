@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum AnimLayer
 {
-    Left = 1, Right, Root, Upper
+    Left = 1, Right, Upper, Root
 }
 
 public class Anima : MonoBehaviour
@@ -90,6 +90,11 @@ public class Anima : MonoBehaviour
         }
     }
 
+    public void Play(string name, AnimLayer Layer, float st = 0f)
+    {
+        anim.Play(name, (int)Layer, st);
+    }
+
     public int GetHash(string name)
     {
         if (!Hash.ContainsKey(name)) Hash.Add(name, Animator.StringToHash(name));
@@ -104,6 +109,11 @@ public class Anima : MonoBehaviour
     public void SetTrigger(string name) => anim.SetTrigger(Param[name]);
     public void ResetTrigger(string name) => anim.ResetTrigger(Param[name]);
     public void ResetAllTrigger() { foreach (var j in Triggers) anim.ResetTrigger(j); }
+    public void SetUpperMask(float ct,bool PA = true)
+    {
+        SetLayer(AnimLayer.Root, ct * 0.5f); SetLayer(AnimLayer.Upper, ct);
+        if (ct == 0 && PA) anim.Play("None",(int)AnimLayer.Upper,0f);
+    }
     void OnDisable()
     {
         ResetAllTrigger();

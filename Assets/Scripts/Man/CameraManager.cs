@@ -10,7 +10,7 @@ public class CameraManager : MonoBehaviour
     [SerializeField] List<Transform> LockOrbs; // Mid, Aim;
 
 
-    Camera MainCam;
+    public Camera MainCam;
     private void Awake()
     {
         GameManager.instance.Camera = this;
@@ -76,10 +76,16 @@ public class CameraManager : MonoBehaviour
         //}
         //for (int i = l; i < EPins.Count; i++) EPins[i].SetActive(false);
     }
-
-    Vector3 _f, _r;
     public void CamFront(ref Vector3 Dir, ref Vector3 _nd)
     {
+        Vector3 _f, _r;
+        _f = MainCam.transform.forward; _f.y = 0; _f.Normalize();
+        _r = MainCam.transform.right; _r.y = 0; _r.Normalize();
+        _nd = (_f * Dir.y + _r * Dir.x);
+    }
+    public void CamFront(Vector3 Dir, ref Vector3 _nd)
+    {
+        Vector3 _f, _r;
         _f = MainCam.transform.forward; _f.y = 0; _f.Normalize();
         _r = MainCam.transform.right; _r.y = 0; _r.Normalize();
         _nd = (_f * Dir.y + _r * Dir.x);

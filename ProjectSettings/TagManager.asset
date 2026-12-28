@@ -8,6 +8,10 @@ TagManager:
   - MapBorder
   - EnemyAttack
   - GainArea
+  - 0
+  - 1
+  - 2
+  - 3
   layers:
   - Default
   - TransparentFX
@@ -20,7 +24,7 @@ TagManager:
   - InteractField
   - EnemyAttack
   - UnBreakAble
-  - PlayerAttack
+  - Attack
   - Platform
   - 
   - 

@@ -1,6 +1,62 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class Magic1
+
+public class Magic1 : MagicScript
 {
-    
+    [SerializeField] GameObject Ball;
+    [SerializeField] GameObject BackPlate;
+    LinkedSet<MagicBall> unused = new(), onused = new();
+    Player pl;
+
+    public override void Init(ItemInfo<Magic> item)
+    {
+        base.Init(item);
+        for (int i = 0; i < 10; i++) { var t = Instantiate(Ball).TryGetComponent<MagicBall>(out var tt); tt?.Set(i, UseEnd, true); unused.Add(tt); }
+    }
+
+    // 첫 공격시 Effect용 뒷판 생성(Charge 모션 나감)
+    // 다음 공격부터 Magic Ball 발사.
+    public override void AttackPrep(int i)
+    {
+        Use(); return;
+        if (i == 0) BackPlate.SetActive(true);
+        else Use();
+    }
+
+    // 이일단은 10개로 제한함
+    public void Use() 
+    {
+        if (!unused.PopFirst(out var e)) return;
+        float rad = Random.Range(1.047f, 2.094f);
+        float dist = Random.Range(1f, 1.5f);
+        Vector3 te = transform.position + Vector3.up + (transform.forward * Mathf.Cos(rad) + Vector3.up * Mathf.Sin(rad)) * dist;
+
+        Vector3 dir = default;
+        var cam = GameManager.instance.Camera.MainCam.transform;
+        
+        if (GameManager.instance.Camera.CurLock == null) dir = (cam.position + cam.forward * 50f - te).normalized;
+        else dir = GameManager.instance.Camera.CurLock.position - te;
+        dir.Normalize();
+        
+        e.Init(dir,te); onused.Add(e); 
+    }
+    public void UseEnd(MagicBall i) { i.gameObject.SetActive(false); onused.Remove(i); unused.Add(i); }
+
+    public override void Activate()
+    {
+        if (pl == null) pl = GameManager.instance.PlayerScript;
+        transform.localPosition = new Vector3(0, 0, -2);
+        transform.localScale = new Vector3(1, 0.5f, 1);
+    }
+
+    public override void Deactivate()
+    {
+        //BackPlate.SetActive(false);
+        foreach (var j in onused) unused.Add(j); onused.Clear();
+    }
+    private void OnDestroy()
+    {
+        foreach (var j in unused) Destroy(j.gameObject); foreach (var j in onused) Destroy(j.gameObject);
+    }
 }

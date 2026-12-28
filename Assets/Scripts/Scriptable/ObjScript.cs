@@ -11,7 +11,6 @@ public abstract class ObjScript<T> : MonoBehaviour where T : Item
     {
         Item = item;
     }
-    public virtual AttackClip Exceed(PlayerState st) { return null; }
     public virtual void Activate() { }
     public virtual void Deactivate() { }
 }
