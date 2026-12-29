@@ -30,12 +30,18 @@ public class Magic1 : MagicScript
         if (!unused.PopFirst(out var e)) return;
         float rad = Random.Range(1.047f, 2.094f);
         float dist = Random.Range(1f, 1.5f);
-        Vector3 te = transform.position + Vector3.up + (transform.forward * Mathf.Cos(rad) + Vector3.up * Mathf.Sin(rad)) * dist;
+        Vector3 te = transform.position + (transform.forward * Mathf.Cos(rad) + Vector3.up * Mathf.Sin(rad)) * dist;
 
         Vector3 dir = default;
+        var pl = GameManager.instance.Player;
         var cam = GameManager.instance.Camera.MainCam.transform;
-        
-        if (GameManager.instance.Camera.CurLock == null) dir = (cam.position + cam.forward * 50f - te).normalized;
+        if (GameManager.instance.Camera.CurLock == null)
+        {
+            Vector3 aim = (cam.position + cam.forward * 35f - te).normalized;
+            Vector3 horizontal = Vector3.ProjectOnPlane(aim, Vector3.up);
+            Vector3 forward = Vector3.RotateTowards(pl.forward, horizontal.normalized, 30f * Mathf.Deg2Rad, 0);
+            dir = (forward.normalized * horizontal.magnitude + Vector3.up * aim.y).normalized;
+        }
         else dir = GameManager.instance.Camera.CurLock.position - te;
         dir.Normalize();
         
@@ -57,6 +63,6 @@ public class Magic1 : MagicScript
     }
     private void OnDestroy()
     {
-        foreach (var j in unused) Destroy(j.gameObject); foreach (var j in onused) Destroy(j.gameObject);
+        foreach (var j in unused) if(j != null) Destroy(j.gameObject); foreach (var j in onused) if(j != null) Destroy(j.gameObject);
     }
 }

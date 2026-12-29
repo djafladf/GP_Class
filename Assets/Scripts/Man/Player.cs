@@ -195,7 +195,7 @@ public class Player : MonoBehaviour
         curve.sted[1] = attack.PlayTime is { Length: >= 2 } ? attack.PlayTime[1] : 0.9f;
         curve.StUsement[0] = weapon is Catalyst ? 0f : attack.StUsement;
         // Wait for release before replacing a clip that may still be playing.
-        if (state == CurveState.rattack && ps.OnCasting && weapon is Catalyst { HasPendingCast: true }) return true;
+        if (state == CurveState.rattack && ps.OnCasting && weapon is Catalyst) return true;
         StateL = IsAttack(ps.cCurve) ? StateL ^ 1 : 0;
         anim.ChangeClip(attack.Clip, $"Attack{StateL + 1}"); anim.ChangeClip(attack.Clip, "Rebound");
         return true;
@@ -543,7 +543,7 @@ public class Player : MonoBehaviour
 
     void ResetAttackCombo()
     {
-        if (Right is Catalyst catalyst && catalyst.HasPendingCast) catalyst.AttackEnd();
+        if (Right is Catalyst catalyst) catalyst.AttackEnd();
         Right?.ResetCombo();
         //Left?.ResetCombo();
         StateL = 1;

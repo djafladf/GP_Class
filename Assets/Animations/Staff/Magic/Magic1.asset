@@ -18,8 +18,8 @@ MonoBehaviour:
     CAWOF: 0
     StaggerRatio: 0
     PlayTime:
-    - 0.36
-    - 0.64
+    - 0.65
+    - 0.9
     Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
     DType:
       PType: 
@@ -31,8 +31,8 @@ MonoBehaviour:
     CAWOF: 0
     StaggerRatio: 0
     PlayTime:
-    - 0.28
-    - 0.64
+    - 0.65
+    - 0.9
     Clip: {fileID: 7400000, guid: f4774154cfd18844d85bb5c88ff5f9d5, type: 2}
     DType:
       PType: 

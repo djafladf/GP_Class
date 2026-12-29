@@ -52883,7 +52883,7 @@ MonoBehaviour:
   AttackTags:
   - 0
   - 1
-  wInition: 0000000001000000
+  wInition: 0100000000000000
   mInition: 00000000
 --- !u!1 &1349167448
 GameObject:

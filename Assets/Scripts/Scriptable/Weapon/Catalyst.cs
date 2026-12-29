@@ -16,8 +16,6 @@ public class Catalyst : WeaponScript
         }
     }
 
-    public bool HasPendingCast => CurrentMagic?.HasPendingCast == true;
-
     private void Start()
     {
         dt = GameManager.instance.Data; pl = GameManager.instance.PlayerScript;
@@ -41,7 +39,7 @@ public class Catalyst : WeaponScript
     public bool BeginMagicCharge()
     {
         var magic = CurrentMagic;
-        if (!magic || !magic.HasPendingCast || !magic.AllowCH) return false;
+        if (!magic || !magic.AllowCH) return false;
         magic.ChargeStart();
         return true;
     }
@@ -52,15 +50,11 @@ public class Catalyst : WeaponScript
         if (!magic) return;
         if (release) magic.ChargeRelease();
         magic.ChargeEnd();
-        if (!release) magic.FinishCast(AttackLevel);
     }
 
     public override AttackClip Exceed(PlayerState state)
     {
         var magic = CurrentMagic;
-        if (state.cCurve == CurveState.cast) return magic ? magic.PendingCast : null;
-        if (magic && magic.HasPendingCast) return null;
-
         bool followUp = state.cCurve == CurveState.rattack;
         int next = 0;
         if (followUp)
@@ -68,8 +62,8 @@ public class Catalyst : WeaponScript
             if (!magic || !magic.Info.ac) return null;
             next = NextLevel(magic.Info.ac, false, AttackLevel + 1);
         }
-
-        var attack = magic ? magic.PrepareCast(state, next, followUp) : null;
+        var attack = magic ? magic.GetNextInfo(next) : null;
+        // 실패 세팅?
         if (attack == null)
         {
             if (followUp) return null;
@@ -85,7 +79,7 @@ public class Catalyst : WeaponScript
     public override void AttackPrep()
     {
         var magic = CurrentMagic; AttackFailed = false;
-        if (magic && magic.Released) return;
+        //if (magic) return;
         if (!magic || !magic.TryCast(pl, AttackLevel))
         {
             AttackFailed = true;
@@ -104,7 +98,6 @@ public class Catalyst : WeaponScript
             pl.CastFail();
             return;
         }
-        CurrentMagic?.FinishCast(AttackLevel);
     }
     public override void AttackFail()
     {
