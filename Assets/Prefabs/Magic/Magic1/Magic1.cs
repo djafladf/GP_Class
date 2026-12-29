@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 
 public class Magic1 : MagicScript
@@ -12,20 +14,20 @@ public class Magic1 : MagicScript
     public override void Init(ItemInfo<Magic> item)
     {
         base.Init(item);
-        for (int i = 0; i < 10; i++) { var t = Instantiate(Ball).TryGetComponent<MagicBall>(out var tt); tt?.Set(i, UseEnd, true); unused.Add(tt); }
+        for (int i = 0; i < 8; i++) { var t = Instantiate(Ball).TryGetComponent<MagicBall>(out var tt); tt?.Set(i, UseEnd, true); unused.Add(tt); }
     }
 
     // 첫 공격시 Effect용 뒷판 생성(Charge 모션 나감)
     // 다음 공격부터 Magic Ball 발사.
-    public override void AttackPrep(int i)
+    public override void AttackPrep(Action<Transform, Vector3> extra,int i)
     {
-        Use(); return;
+        Use(extra); return;
         if (i == 0) BackPlate.SetActive(true);
-        else Use();
+        else Use(extra);
     }
 
     // 이일단은 10개로 제한함
-    public void Use() 
+    public void Use(Action<Transform, Vector3> ext) 
     {
         if (!unused.PopFirst(out var e)) return;
         float rad = Random.Range(1.047f, 2.094f);
@@ -35,14 +37,17 @@ public class Magic1 : MagicScript
         Vector3 dir = default;
         var pl = GameManager.instance.Player;
         var cam = GameManager.instance.Camera.MainCam.transform;
-        if (GameManager.instance.Camera.CurLock == null)
+        var tg = GameManager.instance.Camera.CurLock;
+        if (tg == null)
         {
             Vector3 aim = (cam.position + cam.forward * 35f - te).normalized;
+            
             Vector3 horizontal = Vector3.ProjectOnPlane(aim, Vector3.up);
             Vector3 forward = Vector3.RotateTowards(pl.forward, horizontal.normalized, 30f * Mathf.Deg2Rad, 0);
-            dir = (forward.normalized * horizontal.magnitude + Vector3.up * aim.y).normalized;
+            dir = (forward.normalized * horizontal.magnitude + Vector3.up * aim.y);
+            ext?.Invoke(null,te + dir.normalized * 35f );
         }
-        else dir = GameManager.instance.Camera.CurLock.position - te;
+        else { ext?.Invoke(tg, Vector3.one); dir = tg.position - te; }
         dir.Normalize();
         
         e.Init(dir,te); onused.Add(e); 

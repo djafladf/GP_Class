@@ -3,7 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using static TransOne.OneSet;
 
 public static class MathUtil
 {
@@ -50,6 +49,7 @@ public static class MathUtil
         return int.MinValue;
     }
 }
+#region TOner
 public enum Ease
 {
     Linear,
@@ -140,12 +140,12 @@ public class TOne<T>
     LinkType lkType = LinkType.None; // def, dis, dis a des
 
     public TOne() { type = true; }
-    public TOne(float to) { st = 0; dp = 1f / to; type = true; }
+    public TOne(float to) { st = 0; dp = (to == 0 ? 0 : 1f / to); type = true; }
     public TOne(float to, Action<T> act, T aa, T bb)
     {
-        st = 0; dp = 1f / to; action = act; a = aa; b = bb; type = true;
+        st = 0; dp = (to == 0 ? 0 : 1f / to); action = act; a = aa; b = bb; type = true;
     }
-    public TOne<T> SetTo(float to) { dp = 1f / to; return this; }
+    public TOne<T> SetTo(float to) { dp = (to == 0 ? 0 : 1f / to); return this; }
     public TOne<T> SetAB(T A, T B) { a = A; b = B; return this; }
     public TOne<T> SetEase(Ease ease) { es = ease; cv = null; return this; }
     public TOne<T> SetEase(AnimationCurve ac) { es = Ease.Custom; cv = ac; return this; }
@@ -250,7 +250,8 @@ public class Notone<T> : ITick
         }
     }
 }
-
+#endregion
+#region Button
 public static class EventUtil
 {
     static void AddButtonEvent(EventTrigger eventTrigger, EventTriggerType Type, Action<PointerEventData> Event)
@@ -294,7 +295,8 @@ public static class EventUtil<T>
         if (ClickPointer != null) AddEvent(eventTrigger, EventTriggerType.PointerClick, ClickPointer, i);
     }
 }
-
+#endregion
+#region Struct
 public class LinkedSet<T> : IEnumerable<T>
 {
     LinkedList<T> value = new();
@@ -373,11 +375,6 @@ public class LinkedSet<T> : IEnumerable<T>
         return true;
     }
 }
-
-/// <summary>
-/// Reserve System
-/// </summary>
-/// <typeparam name="T"> </typeparam>
 public class ReserveSystem<T>
 {
     public Dictionary<int, T> Content = new();
@@ -449,7 +446,6 @@ public class ReserveSystem<T>
         return true;
     }
 }
-
 public class PriorityQueue<T>
 {
     List<T> ele = new List<T>();
@@ -509,8 +505,6 @@ public class PriorityQueue<T>
         return top;
     }
 }
-
-
 public class PriorityQueue<T1,T2>
 {
     List<(T1,T2)> ele = new List<(T1,T2)>();
@@ -563,4 +557,51 @@ public class PriorityQueue<T1,T2>
         return top;
     }
 }
+public class PoolSystem<T> where T : MonoBehaviour
+{
+    LinkedSet<T> unused = new(), onused = new();
+    Func<IEnumerable<T>, T> collect;
+    public PoolSystem(int n, Func<T> inst,Action<T, int, Action<T>> init,Func<IEnumerable<T>, T> collect = null)
+    {
+        this.collect = collect;
+        Action<T> release = Return;
 
+        for (int i = 0; i < n; i++)
+        {
+            T obj = inst();
+            init?.Invoke(obj, i, release);
+            obj.gameObject.SetActive(false);
+            unused.Add(obj);
+        }
+    }
+    public T Get()
+    {
+        if (!unused.PopFirst(out var e)) return Collect();
+        return e;
+    }
+    public void Return(T obj)
+    {
+        if (!onused.Remove(obj)) return;
+
+        obj.gameObject.SetActive(false);
+        unused.Add(obj);
+    }
+
+    public T Collect()
+    {
+        T obj = collect?.Invoke(onused);
+        if (!obj || !onused.Remove(obj)) return null;
+        obj.gameObject.SetActive(false); onused.Add(obj);
+        return obj;
+    }
+
+    public void ReturnAll()
+    {
+        while (onused.PopFirst(out var e))
+        {
+            e.gameObject.SetActive(false);
+            unused.Add(e);
+        }
+    }
+}
+#endregion

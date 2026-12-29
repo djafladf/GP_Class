@@ -440,9 +440,9 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "bf8c6cebcf12436c8cf4aa8cd9a18aca"
+                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
                 },
-                "m_SlotId": 0
+                "m_SlotId": 11
             },
             "m_InputSlot": {
                 "m_Node": {
@@ -646,11 +646,25 @@
                 },
                 "m_SlotId": 0
             }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "bf8c6cebcf12436c8cf4aa8cd9a18aca"
+                },
+                "m_SlotId": 0
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
+                },
+                "m_SlotId": 10
+            }
         }
     ],
     "m_VertexContext": {
         "m_Position": {
-            "x": 222.00001525878907,
+            "x": 222.00001525878906,
             "y": -13.999982833862305
         },
         "m_Blocks": [
@@ -1173,6 +1187,12 @@
         },
         {
             "m_Id": "f925bde50479404bac589beecbbb8375"
+        },
+        {
+            "m_Id": "cd782d83eafb412c951517c1b6659c8e"
+        },
+        {
+            "m_Id": "a30245acbcce4d75b5dfda48f71eb85c"
         }
     ],
     "synonyms": [
@@ -1190,7 +1210,7 @@
     "m_FunctionName": "RefractDiamond",
     "m_FunctionSource": "",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "// Offset is relative to screen height. Preserve the existing diamond boundary.\nconst float refraction = 0.012;\nfloat phase = frac(cycle);\nfloat2 delta = warped - uv;\nfloat2 offset = 0.0;\nfloat amount = 0.0;\nif (phase >= 0.45 && phase < 0.65)\n{\n    float u = (phase - 0.45) / 0.20;\n    float env = smoothstep(0.0, 0.26, u) * (1.0 - smoothstep(0.74, 1.0, u));\n    float2 ripple = sin(uv.yx * float2(31.0, 24.0) + u * float2(8.0, -5.0));\n    offset = env * (0.17 * ripple + 5.0 * delta);\n    amount = env * 0.55;\n}\nelse if (phase >= 0.80 && phase < 0.90)\n{\n    float u = (phase - 0.80) * 10.0;\n    float env = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.62, 1.0, u));\n    float row = floor(uv.y * 32.0);\n    float tick = floor(u * 11.0);\n    float shift = frac((row + 7.0 * floor(cycle)) * 0.618034 + tick * 0.381966) - 0.5;\n    offset = env * (float2(shift * 1.35, 0.23 * sin(uv.x * 29.0 + tick)) + 8.0 * delta);\n    amount = env * 0.94;\n}\nfloat insideMask = 1.0 - smoothstep(0.27, 0.30, diamond);\nfloat lens = insideMask * amount * (1.0 - step(2.0, activity));\nfloat2 aspect = float2(_ScreenParams.y / max(_ScreenParams.x, 1.0), 1.0);\nsampleUV = saturate(screenUV + clamp(offset, -1.8, 1.8) * refraction * aspect);\nopacity = max(saturate(ring), lens);\nshowScene = step(0.001, lens);"
+    "m_FunctionBody": "// Offset is relative to screen height. Preserve the existing diamond boundary.\nconst float refraction = 0.014;\nfloat phase = frac(cycle);\nfloat2 delta = warped - uv;\nfloat2 offset = 0.0;\nfloat amount = 0.0;\nif (phase >= 0.45 && phase < 0.65)\n{\n    float u = (phase - 0.45) / 0.20;\n    float env = smoothstep(0.0, 0.26, u) * (1.0 - smoothstep(0.74, 1.0, u));\n    float2 ripple = sin(uv.yx * float2(31.0, 24.0) + u * float2(8.0, -5.0));\n    offset = env * (0.17 * ripple + 5.0 * delta);\n    amount = env * 0.55;\n}\nelse if (phase >= 0.80 && phase < 0.90)\n{\n    float u = (phase - 0.80) * 10.0;\n    float env = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.62, 1.0, u));\n    float row = floor(uv.y * 32.0);\n    float tick = floor(u * 11.0);\n    float shift = frac((row + 7.0 * floor(cycle)) * 0.618034 + tick * 0.381966) - 0.5;\n    offset = env * (float2(shift * 1.35, 0.23 * sin(uv.x * 29.0 + tick)) + 8.0 * delta);\n    amount = env * 0.94;\n}\nfloat insideMask = 1.0 - smoothstep(0.27, 0.30, diamond);\nfloat lens = insideMask * amount * (1.0 - step(2.0, activity));\nfloat2 aspect = float2(_ScreenParams.y / max(_ScreenParams.x, 1.0), 1.0);\nsampleUV = saturate(screenUV + clamp(offset, -1.8, 1.8) * refraction * aspect);\nopacity = max(saturate(ring), lens);\nshowScene = step(0.001, lens);\n// A narrow violet bevel and a moving highlight contained within the ink.\nfloat bevel = 1.0 - smoothstep(0.003, 0.019, abs(diamond - 0.318));\nfloat glint = 1.0 - smoothstep(0.0, 0.064, abs(uv.y - 0.21 - 0.58 * phase));\nedgeInk = ink + float3(0.24, 0.012, 0.022) * saturate(ring) * (0.035 + bevel * (0.38 + glint) + glint * 0.15);\n"
 }
 
 {
@@ -1668,10 +1688,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -369.0000305175781,
-            "y": 402.0,
-            "width": 185.00003051757813,
-            "height": 141.99993896484376
+            "x": -370.0000305175781,
+            "y": 410.0000305175781,
+            "width": 185.00006103515626,
+            "height": 118.00003051757813
         }
     },
     "m_Slots": [
@@ -4195,5 +4215,53 @@
     },
     "m_Labels": [],
     "m_Space": 0
+}
+
+
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "cd782d83eafb412c951517c1b6659c8e",
+    "m_Id": 10,
+    "m_DisplayName": "ink",
+    "m_SlotType": 0,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "ink",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "a30245acbcce4d75b5dfda48f71eb85c",
+    "m_Id": 11,
+    "m_DisplayName": "edgeInk",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "edgeInk",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
 }
 

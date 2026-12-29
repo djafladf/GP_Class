@@ -12,7 +12,7 @@ public class Event : UnityEvent<BaseEventData> { }
 public class PlayerState
 {
     public int wri = 0, wli = 0;
-    public int mi = 0;
+    public int mi = 0, ci = 0;
     public float HP, ST, FP;
     public bool OnCrounch, OnAir, OnDodge, TwoHanded, Running, OnCasting;
     public CurveState cCurve, nCurve;

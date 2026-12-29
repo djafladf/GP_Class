@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class MagicScript : ObjScript<Magic>
@@ -18,18 +19,18 @@ public class MagicScript : ObjScript<Magic>
 
     public virtual bool CanCast(AttackClip attack, PlayerState state) => state.ST >= attack.StUsement && state.FP >= attack.FpUsement;
 
-    public bool TryCast(Player player, int level)
+    public bool TryCast(Catalyst from, Player player, int level)
     {
         var attack = GetNextInfo(level);
         if (attack == null || !CanCast(attack, player.GetState())) return false;
-        player.SpendCastCost(attack); AttackPrep(level);
+        player.SpendCastCost(attack); AttackPrep(from.Extra,level);
         return true;
     }
     public virtual void NormalCast() => cPower = 0;
 
     public virtual void CastStart() { }
     public virtual void CastEnd() { }
-    public virtual void AttackPrep(int i) { }
+    public virtual void AttackPrep(Action<Transform,Vector3> extra,int i) { }
     public virtual void AttackEnd(int i) { }
     public virtual void ChargeRelease() => cPower = ChargeRatio;
     public virtual void ChargeStart() { charging = true; cTime = Time.time; }

@@ -5,7 +5,6 @@ namespace MagicArsenal
 {
     public class MagicRotation : MonoBehaviour
     {
- 
         [Header("Rotate axises by degrees per second")]
         public Vector3 rotateVector = Vector3.zero;
  

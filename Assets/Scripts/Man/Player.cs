@@ -515,7 +515,7 @@ public class Player : MonoBehaviour
     {
     }
     #endregion
-
+    #region Attack
     // R, L
     public void AttackStart(int aid)
     {
@@ -526,10 +526,19 @@ public class Player : MonoBehaviour
         if (ps.cCurve != CurveState.cast) (aid == 0 ? Right : Left)?.AttackEnd();
     }
 
+    public float ConsumeFP(float amount)
+    {
+        if (amount <= 0f || ps.FP <= 0f) return 0f;
+        float paid = Mathf.Min(amount, ps.FP);
+        ps.FP -= paid;
+        ui.CharPoint(1, paid);
+        return paid;
+    }
+
     public void SpendCastCost(AttackClip attack)
     {
         if (attack.StUsement > 0f) { ps.ST -= attack.StUsement; ui.CharPoint(2, attack.StUsement); }
-        if (attack.FpUsement > 0f) { ps.FP -= attack.FpUsement; ui.CharPoint(1, attack.FpUsement); }
+        ConsumeFP(attack.FpUsement);
     }
 
     bool OnFailMotion = false;
@@ -634,6 +643,7 @@ public class Player : MonoBehaviour
         }
         ps.cCurve = CurveState.none;
     }
+    #endregion
     #endregion
     #endregion
 

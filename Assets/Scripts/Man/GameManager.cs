@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+// 라우터 + SceneLoad
 [DefaultExecutionOrder(-1000)]
 public class GameManager : MonoBehaviour
 {

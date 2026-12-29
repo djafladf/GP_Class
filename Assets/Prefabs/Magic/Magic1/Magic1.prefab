@@ -45,6 +45,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c8e829c62779f140867417ae537c903, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Magic1
+  CurPlaying:
+    StUsement: 0
+    FpUsement: 0
+    CAWOF: 1
+    StaggerRatio: 0
+    PlayTime: []
+    Clip: {fileID: 0}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
   Ball: {fileID: 9010604915079829530, guid: c38d1ef6af705244c9ba894060590840, type: 3}
   BackPlate: {fileID: 3680087468752534291}
 --- !u!1 &3680087468752534291

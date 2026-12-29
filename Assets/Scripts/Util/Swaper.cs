@@ -35,9 +35,10 @@ public class Swaper : MonoBehaviour
     //    if (On) GOn();
     //}
     Func<int, Sprite> getter;
-    public void Init(Func<int,Sprite> fc, int ct, int StIndex, Action<int> ef = null, Action<int> ed = null)
+    public void Init(Func<int,Sprite> fc, int ct, int StIndex, Action<int> ef = null, Action<int,Sprite> ed = null)
     {
         sc = ct; sI = StIndex;
+        if (ct == 0) return;
         getter = fc;
         ChangeEffectFunc = ef; ChangeEndFunc = ed;
         Ims[At(1)].sprite = getter((sI + sc - 1) % sc); Ims[At(2)].sprite = getter(sI); Ims[At(3)].sprite = getter((sI + 1) % sc);
@@ -52,13 +53,15 @@ public class Swaper : MonoBehaviour
 
     public void AutoClose()
     {
-        ChangeEndFunc?.Invoke(sI);
+        ChangeEndFunc?.Invoke(sI,getter(sI));
         gameObject.SetActive(false);
     }
-    public void GOn()
+    public bool GOn()
     {
+        if (sc == 0) return false;
         gameObject.SetActive(true);
         Invoke("AutoClose", 2);
+        return true;
     }
 
     int Head = 0;
@@ -66,7 +69,7 @@ public class Swaper : MonoBehaviour
     float t = 0;
 
     Action<int> ChangeEffectFunc;
-    Action<int> ChangeEndFunc;
+    Action<int,Sprite> ChangeEndFunc;
 
     Coroutine SliderCor;
     IEnumerator Slider()

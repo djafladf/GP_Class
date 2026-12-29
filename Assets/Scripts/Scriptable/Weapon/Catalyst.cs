@@ -80,7 +80,7 @@ public class Catalyst : WeaponScript
     {
         var magic = CurrentMagic; AttackFailed = false;
         //if (magic) return;
-        if (!magic || !magic.TryCast(pl, AttackLevel))
+        if (!magic || !magic.TryCast(this, pl, AttackLevel))
         {
             AttackFailed = true;
             var clip = magic && magic.Info.ac ? magic.Info.ac.FailClip : null;
@@ -88,7 +88,7 @@ public class Catalyst : WeaponScript
         }
         else OnCastSuccess();
     }
-
+    public virtual void Extra(Transform t, Vector3 v) { }
     protected virtual void OnCastSuccess() { }
     public override void AttackEnd()
     {

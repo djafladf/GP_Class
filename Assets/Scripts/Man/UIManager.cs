@@ -37,14 +37,14 @@ public class UIManager : MonoBehaviour
         if (gageMaterials == null) return;
         foreach (var mat in gageMaterials) if (mat != null) Destroy(mat);
     }
-    #region Weapon
-    [Header("Weapon Settings")]
+    #region Equipment
+    [Header("Equipment Settings")]
     [SerializeField] public Swaper swp;
     [SerializeField] public GameObject[] MiniInven; // Magic, L, Consume, R;
     [SerializeField] Image[] MiniSpr;
     [SerializeField] public Pallet plt;
     [SerializeField] Transform WLiner;
-    [HideInInspector] public bool DynSwap = false;
+    public bool DynSwap = false;
 
     public bool TogglePalet(bool o)
     {
@@ -55,21 +55,19 @@ public class UIManager : MonoBehaviour
     }
     public void SetSwp(int id)
     {
-        if (id == 0 || id == 2) return; // 미완
-        swpLi = id; 
-        WLiner.transform.position = swp.transform.position = MiniInven[swpLi].transform.position; 
+        swpLi = id;
+        WLiner.transform.position = swp.transform.position = MiniInven[swpLi].transform.position;
         if (id == 0) swp.Init(data.GetMS, data.Magic.Count, pla.GetState().mi, null, ApplyMini); // Magic 자체가 미완
         if (id == 1) swp.Init(data.GetLS, data.LWeapon.Count, pla.GetState().wli, pla.JustChangeLWeapon, ApplyMini);
-        //if (id == 2) swp.Init(MiniInven[swpLi].transform, data.GetLS, data.RWeapon.Count, pla.GetState().wri, pla.JustChangeLWeapon, ApplyMini, DynSwap);
-        if (id == 3) swp.Init(data.GetRS,data.RWeapon.Count,pla.GetState().wri, pla.JustChangeRWeapon, ApplyMini);
-        if (DynSwap) swp.GOn();
+        if (id == 2) swp.Init(data.GetCS, data.Consume.Count, pla.GetState().ci, null, ApplyMini);
+        if (id == 3) swp.Init(data.GetRS, data.RWeapon.Count, pla.GetState().wri, pla.JustChangeRWeapon, ApplyMini);
+        if (DynSwap) if (swp.GOn()) for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false);
     }
 
     public bool Slide(bool iu)
     {
-        if (swpLi != 3) return false;  // 이거는 일단 Test용(나머지 0,1,2는 안만들어져서)
         if (plt.IsOpen) return false;
-        if (!swp.gameObject.activeInHierarchy) { swp.GOn(); for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false); }
+        if (!swp.gameObject.activeInHierarchy) { if(!swp.GOn()) return false; for (int i = 0; i < 4; i++) if (i != swpLi) MiniInven[i].SetActive(false); }
         swp.Slide(iu);
         return true;
     }
@@ -77,11 +75,11 @@ public class UIManager : MonoBehaviour
 
     public void ApplyExetern(int id, Sprite sp) => MiniSpr[id].sprite = sp;
     int swpLi;
-    public void ApplyMini(int id)
+    public void ApplyMini(int id,Sprite sp)
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
-        pla.RealChangeRWeapon();
-        MiniSpr[swpLi].sprite = data.RWeapon[id].Info.Im;
+        MiniSpr[swpLi].sprite = sp;
+        if (swpLi == 3) pla.RealChangeRWeapon();
     }
     #endregion
     #region direct
@@ -202,20 +200,16 @@ public class UIManager : MonoBehaviour
 
     void RefreshStatBars()
     {
-        // UpdateState restores HP and stamina only. Keep the existing FP fill.
         if (StaFill != null)
         {
             StopCoroutine(StaFill); StaFill = null;
         }
         for (int i = 0; i < 3; i++)
         {
-            if (i != 1)
-            {
-                if (BarCols[i] != null) StopCoroutine(BarCols[i]);
-                BarCols[i] = null;
-                BarRefresh[i] = 0f;
-                BMount[i] = Vector2.one;
-            }
+            if (BarCols[i] != null) StopCoroutine(BarCols[i]);
+            BarCols[i] = null;
+            BarRefresh[i] = 0f;
+            BMount[i] = Vector2.one;
             float max = GameManager.PStat.RealStat[i];
             RStat[i] = (i == 0 ? 500f : 100f) / max;
             float width = (i == 0 ? 0.4f : 2f) * max;
