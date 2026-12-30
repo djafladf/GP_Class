@@ -25,24 +25,23 @@ public class Staff1 : Catalyst
     TOne<float> et;
 
     [SerializeField] GameObject Mis;
-    
 
+    PoolSystem<Missile> mPool;
     public override void Init(ItemInfo<Weapon> item)
     {
         base.Init(item);
         energy = 0; rMe = MaxEnergy > 0f ? 1f / MaxEnergy : 0f;
         SetFragmentCharge(0f);
         et = new TOne<float>().SetAction(SetEnergy).SetEase(Ease.Linear).SetQuitLerp(false);
-        for (int i = 0; i < 25; i++) 
-        { var t = Instantiate(Mis).TryGetComponent<Missile>(out var tt); tt?.Set(UseEnd, true); unused.Add(tt); }
+        mPool = new PoolSystem<Missile>(25, () => Instantiate(Mis).GetComponent<Missile>(), 
+            (i, obj, ret) => obj.Set(i, UseEnd, true));
     }
-    public void UseEnd(Missile i) { i.gameObject.SetActive(false); onused.Remove(i); unused.Add(i); }
+    public void UseEnd(Missile i) => mPool.Return(i);
 
     Color cC;
     int ei = 0;
     public void SetEnergy(float x)
     {
-        // A full charge takes 10 seconds at 1 FP per second.
         float cost = (x - energy) * 10f * rMe;
         if (cost <= 0f) return;
         var player = GameManager.instance.PlayerScript;
@@ -71,13 +70,9 @@ public class Staff1 : Catalyst
             vfx.SetFloat(mID2, energy + 1);
         }
     }
-
-    LinkedSet<Missile> unused = new(), onused = new();
     int side = 1;
     public override void Extra(Transform t, Vector3 v)
     {
-        
-
         if (energy >= 0.5f)
         {
             StartCoroutine(Shot(t, v));
@@ -89,11 +84,11 @@ public class Staff1 : Catalyst
         int x = Mathf.CeilToInt(energy * 0.4f);
         for (int i = 0; i < x; i++)
         {
-            if (!unused.PopFirst(out var e)) yield break;
+            if (!mPool.Get(out var e)) yield break;
             e.transform.position = Core.position;
             var pl = GameManager.instance.Player; side *= -1;
             Vector3 init = pl.right * side * Random.Range(3f, 4f) + Vector3.up * Random.Range(1.5f, 2.5f) + pl.forward * 4f;
-            e.Init(init, t, v); onused.Add(e);
+            e.Init(init, t, v);
             yield return GameManager.DotOne;
         }
     }
@@ -139,5 +134,10 @@ public class Staff1 : Catalyst
         {
             cubes[j].Rotate(rates[j] * dt * spin);
         }
+    }
+
+    private void OnDestroy()
+    {
+        mPool.Clear();
     }
 }

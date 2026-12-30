@@ -137,7 +137,7 @@ public class Player : MonoBehaviour
     /// </summary>
     int SetAnimCurve(CurveState state)
     {
-        if (OffCount > 0 || _OnChangeWeapon || state == CurveState.none) return 0;
+        if (OffCount > 0 || ps.OnSwap || state == CurveState.none) return 0;
         if (ps.cCurve != CurveState.none && !data.GetCurve(ps.cCurve).Combo.Contains(state)) return 0;
         if (ps.OnCurve) return ui.ComboAdd(ps.cCurve, state);
         
@@ -383,7 +383,7 @@ public class Player : MonoBehaviour
         GameManager.instance.OnCutScene(false);
         ps.Reset();
         ui.FadeInOut(t:3); anim.SetTrigger("Rest");
-        RHolder.gameObject.SetActive(false); LHolder.gameObject.SetActive(false); BHolder.gameObject.SetActive(false);
+        foreach (var j in Holders) j.gameObject.SetActive(false);
     }
     public void RestEndStart()
     {
@@ -395,7 +395,7 @@ public class Player : MonoBehaviour
     public void RestEnd()
     {
         cFire = null;
-        RHolder.gameObject.SetActive(true); LHolder.gameObject.SetActive(true); BHolder.gameObject.SetActive(true);
+        foreach (var j in Holders) j.gameObject.SetActive(true);
         GameManager.instance.CECancle(RestKey); GameManager.instance.OnCutScene();
         ui.FadeInOut(1,1); ui.ToggleInUI(true);
         cam.ResetSetting();
@@ -427,17 +427,16 @@ public class Player : MonoBehaviour
     #endregion
     #region Weapon
     #region Swap
-    bool _OnChangeWeapon = false;
     WeaponScript Right => data.RWeapon[ps.wri]; WeaponScript Left => data.LWeapon[ps.wli];
     public TrailContainer trail;
-    public Transform RHolder, LHolder, BHolder;
+    public Transform[] Holders; // R, L , B, M;
     float CatchScroll = -1f;
     bool opv = false;
     public void AddWeapon(int id, bool right)
     {
         var slots = right ? data.RWeapon : data.LWeapon;
         var weapon = slots[id]; var info = weapon.Info;
-        weapon.transform.SetParent(right ? RHolder : LHolder); weapon.transform.localPosition = Vector3.zero;
+        weapon.transform.SetParent(right ? Holders[0] : Holders[1]); weapon.transform.localPosition = Vector3.zero;
         weapon.transform.localEulerAngles = info.InitRot;weapon.gameObject.SetActive(id == (right ? ps.wri : ps.wli));
         if (!right) return;
         anim.ChangeClip(id * 2, info.loco[0]);
@@ -452,7 +451,8 @@ public class Player : MonoBehaviour
     public void AddMagic(int id)
     {
         var magic = data.Magic[id]; var info = magic.Info;
-        magic.transform.SetParent(BHolder);
+        magic.transform.SetParent(Holders[info.hat]);
+        magic.transform.localScale = Vector3.one; magic.transform.localPosition = Vector3.zero;
         if (id == ps.mi) magic.Activate();
     }
 
@@ -475,7 +475,7 @@ public class Player : MonoBehaviour
     {
         if (Time.time - CatchScroll < 0.1f || ps.cCurve != CurveState.none) return;
         var scrollV = value.Get<float>(); if (scrollV == 0) return;
-        if (ui.Slide(scrollV > 0)) { CatchScroll = Time.time; _OnChangeWeapon = true; }
+        if (ui.Slide(scrollV > 0)) { CatchScroll = Time.time; ps.OnSwap = true; }
     }
     void OnDouble(InputValue value)
     {
@@ -497,22 +497,26 @@ public class Player : MonoBehaviour
     }
     public void JustChangeLWeapon(int dr)
     {
-        if (ps.wli == dr) return;
-        Left.ResetCombo(); Left.gameObject.SetActive(false); ps.wli = dr; Left.gameObject.SetActive(true);
     }
     // 진짜 변경용
     public void RealChangeRWeapon(bool ccc = true)
     {
-        _OnChangeWeapon = false;
         if (ps.wri == cwri && ccc) return;
-        if (ps.cCurve == CurveState.charge || ps.cCurve == CurveState.cast || ct > 0f) ChargeEnd(true);
-        Right.ResetCombo(); Right.Deactivate(); ps.wri = cwri; Right.Activate();
+        ChargeEnd(true); Right.ResetCombo(); Right.Deactivate(); 
+        ps.wri = cwri; Right.Activate();
         ps.TwoHanded = false; anim.ResetLayer();
         Right.gameObject.SetActive(true); data.GetCurve(CurveState.rattack).ResetCombo(Right.Info.CanFrom);
         anim.ChangeWeapon(ps.wri); anim.ChangeClip(Right.Info.ac.Charging[0].Clip,"Charge");
     }
     public void RealChangeLWeapon()
     {
+    }
+    int cmi = 0;
+    public void cmSub(int dr) => cmi = dr;
+    public void ChangeMagic()
+    {
+        if (ps.mi == cmi) return; 
+        data.Magic[ps.mi]?.Deactivate(); ps.mi = cmi; data.Magic[ps.mi]?.Activate();
     }
     #endregion
     #region Attack
@@ -580,7 +584,7 @@ public class Player : MonoBehaviour
         if (OffCount > 0 || OnRebound) return;
         if (value.isPressed)
         {
-            if (ps.cCurve == CurveState.cast || _OnChangeWeapon) return;
+            if (ps.cCurve == CurveState.cast || ps.OnSwap) return;
             ps.OnCasting = Right is Catalyst catalyst && catalyst.CanMagicCharge();
             if (SetAnimCurve(CurveState.rattack) == 0) ps.OnCasting = false;
             return;
@@ -611,7 +615,7 @@ public class Player : MonoBehaviour
             if (ps.cCurve == CurveState.charge) ChargeEnd();
             return;
         }
-        if (ps.cCurve == CurveState.none && !_OnChangeWeapon && Right.Info.AllowCH) ChargeSetting();
+        if (ps.cCurve == CurveState.none && !ps.OnSwap && Right.Info.AllowCH) ChargeSetting();
     }
 
     void ChargeSetting(bool WCharge = true)
@@ -624,6 +628,7 @@ public class Player : MonoBehaviour
 
     void ChargeEnd(bool instant = false, bool release = false)
     {
+        
         if (ps.cCurve == CurveState.charge) Right.ChargeEnd();
         else if (ps.cCurve == CurveState.cast)
         {

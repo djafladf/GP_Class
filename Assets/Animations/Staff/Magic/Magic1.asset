@@ -20,6 +20,19 @@ MonoBehaviour:
     PlayTime:
     - 0.65
     - 0.9
+    Clip: {fileID: 7400000, guid: 271e2ba6caf270542b0f186181073d9f, type: 2}
+    DType:
+      PType: 
+      PRatio: []
+      EType: 
+      ERatio: []
+  - StUsement: 1
+    FpUsement: 1
+    CAWOF: 0
+    StaggerRatio: 0
+    PlayTime:
+    - 0.65
+    - 0.9
     Clip: {fileID: 7400000, guid: c4785979578fd834caf4773ba9c661b8, type: 2}
     DType:
       PType: 
@@ -67,7 +80,7 @@ MonoBehaviour:
       PRatio: []
       EType: 
       ERatio: []
-  RepeatLevel: 0000000000000000
+  RepeatLevel: 0100000000000000
   OneDash:
     StUsement: 11
     FpUsement: 0

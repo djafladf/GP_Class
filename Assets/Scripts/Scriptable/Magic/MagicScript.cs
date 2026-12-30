@@ -6,6 +6,7 @@ public class MagicScript : ObjScript<Magic>
     float cTime;
     bool charging;
     protected float cPower { get; private set; }
+    public virtual int StartInd => 0;
     public bool AllowCH => Info.cDuration > 0f;
     public float ChargeRatio => charging && AllowCH? Mathf.Clamp01((Time.time - cTime) / Info.cDuration): 0f;
     public AttackClip CurPlaying;

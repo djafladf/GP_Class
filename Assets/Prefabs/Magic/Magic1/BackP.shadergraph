@@ -97,9 +97,6 @@
             "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
         },
         {
-            "m_Id": "5525436fefa24b409c7a8841048ffaf1"
-        },
-        {
             "m_Id": "bf8c6cebcf12436c8cf4aa8cd9a18aca"
         },
         {
@@ -127,20 +124,6 @@
                     "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
                 },
                 "m_SlotId": 2
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "0970351ac3594afbbab45a5ed7895465"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
-                },
-                "m_SlotId": 5
             }
         },
         {
@@ -236,37 +219,9 @@
             },
             "m_InputSlot": {
                 "m_Node": {
-                    "m_Id": "5525436fefa24b409c7a8841048ffaf1"
-                },
-                "m_SlotId": 1
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
-                },
-                "m_SlotId": 9
-            },
-            "m_InputSlot": {
-                "m_Node": {
                     "m_Id": "a4f0043f371f48f7ad096402184d82d7"
                 },
                 "m_SlotId": 2
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "14bb01df60474167ad65794d72cbd780"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "5525436fefa24b409c7a8841048ffaf1"
-                },
-                "m_SlotId": 0
             }
         },
         {
@@ -426,6 +381,20 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
+                    "m_Id": "b4863283afb449d8b10f63e27d1b83f3"
+                },
+                "m_SlotId": 1
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
+                },
+                "m_SlotId": 5
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
                     "m_Id": "bc46fe273e284a659b0715c44cacdbaf"
                 },
                 "m_SlotId": 1
@@ -440,9 +409,9 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
+                    "m_Id": "bf8c6cebcf12436c8cf4aa8cd9a18aca"
                 },
-                "m_SlotId": 11
+                "m_SlotId": 0
             },
             "m_InputSlot": {
                 "m_Node": {
@@ -646,25 +615,11 @@
                 },
                 "m_SlotId": 0
             }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "bf8c6cebcf12436c8cf4aa8cd9a18aca"
-                },
-                "m_SlotId": 0
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "137b0649a3ce4c7881516326ef9d0dee"
-                },
-                "m_SlotId": 10
-            }
         }
     ],
     "m_VertexContext": {
         "m_Position": {
-            "x": 222.00001525878906,
+            "x": 222.00001525878907,
             "y": -13.999982833862305
         },
         "m_Blocks": [
@@ -831,54 +786,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "06c46c0c46214aac8df6dd754812fe13",
-    "m_Id": 1,
-    "m_DisplayName": "B",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "B",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "e00": 2.0,
-        "e01": 2.0,
-        "e02": 2.0,
-        "e03": 2.0,
-        "e10": 2.0,
-        "e11": 2.0,
-        "e12": 2.0,
-        "e13": 2.0,
-        "e20": 2.0,
-        "e21": 2.0,
-        "e22": 2.0,
-        "e23": 2.0,
-        "e30": 2.0,
-        "e31": 2.0,
-        "e32": 2.0,
-        "e33": 2.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.ScreenPositionNode",
     "m_ObjectId": "0828c2defb6a4b09b3e57043260bb0c6",
     "m_Group": {
@@ -982,10 +889,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -138.99996948242188,
-            "y": 349.0,
-            "width": 208.00003051757813,
-            "height": 302.00006103515627
+            "x": -138.99998474121095,
+            "y": 290.0000305175781,
+            "width": 207.9999542236328,
+            "height": 302.0000305175781
         }
     },
     "m_Slots": [
@@ -1061,9 +968,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -682.0,
-            "y": 756.0,
-            "width": 178.99996948242188,
+            "x": -682.0000610351563,
+            "y": 756.0000610351563,
+            "width": 179.00003051757813,
             "height": 142.00006103515626
         }
     },
@@ -1151,10 +1058,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 69.0,
-            "y": 564.0,
-            "width": 246.0,
-            "height": 238.0
+            "x": 105.00000762939453,
+            "y": 551.0000610351563,
+            "width": 246.00003051757813,
+            "height": 262.0
         }
     },
     "m_Slots": [
@@ -1187,12 +1094,6 @@
         },
         {
             "m_Id": "f925bde50479404bac589beecbbb8375"
-        },
-        {
-            "m_Id": "cd782d83eafb412c951517c1b6659c8e"
-        },
-        {
-            "m_Id": "a30245acbcce4d75b5dfda48f71eb85c"
         }
     ],
     "synonyms": [
@@ -1210,7 +1111,7 @@
     "m_FunctionName": "RefractDiamond",
     "m_FunctionSource": "",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "// Offset is relative to screen height. Preserve the existing diamond boundary.\nconst float refraction = 0.014;\nfloat phase = frac(cycle);\nfloat2 delta = warped - uv;\nfloat2 offset = 0.0;\nfloat amount = 0.0;\nif (phase >= 0.45 && phase < 0.65)\n{\n    float u = (phase - 0.45) / 0.20;\n    float env = smoothstep(0.0, 0.26, u) * (1.0 - smoothstep(0.74, 1.0, u));\n    float2 ripple = sin(uv.yx * float2(31.0, 24.0) + u * float2(8.0, -5.0));\n    offset = env * (0.17 * ripple + 5.0 * delta);\n    amount = env * 0.55;\n}\nelse if (phase >= 0.80 && phase < 0.90)\n{\n    float u = (phase - 0.80) * 10.0;\n    float env = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.62, 1.0, u));\n    float row = floor(uv.y * 32.0);\n    float tick = floor(u * 11.0);\n    float shift = frac((row + 7.0 * floor(cycle)) * 0.618034 + tick * 0.381966) - 0.5;\n    offset = env * (float2(shift * 1.35, 0.23 * sin(uv.x * 29.0 + tick)) + 8.0 * delta);\n    amount = env * 0.94;\n}\nfloat insideMask = 1.0 - smoothstep(0.27, 0.30, diamond);\nfloat lens = insideMask * amount * (1.0 - step(2.0, activity));\nfloat2 aspect = float2(_ScreenParams.y / max(_ScreenParams.x, 1.0), 1.0);\nsampleUV = saturate(screenUV + clamp(offset, -1.8, 1.8) * refraction * aspect);\nopacity = max(saturate(ring), lens);\nshowScene = step(0.001, lens);\n// A narrow violet bevel and a moving highlight contained within the ink.\nfloat bevel = 1.0 - smoothstep(0.003, 0.019, abs(diamond - 0.318));\nfloat glint = 1.0 - smoothstep(0.0, 0.064, abs(uv.y - 0.21 - 0.58 * phase));\nedgeInk = ink + float3(0.24, 0.012, 0.022) * saturate(ring) * (0.035 + bevel * (0.38 + glint) + glint * 0.15);\n"
+    "m_FunctionBody": "// Offset is relative to screen height. Preserve the existing diamond boundary.\nconst float refraction = 0.014;\nfloat phase = frac(cycle);\nfloat2 delta = warped - uv;\nfloat2 offset = 0.0;\nfloat amount = 0.0;\nif (phase >= 0.45 && phase < 0.65)\n{\n    float u = (phase - 0.45) / 0.20;\n    float env = smoothstep(0.0, 0.26, u) * (1.0 - smoothstep(0.74, 1.0, u));\n    float2 ripple = sin(uv.yx * float2(31.0, 24.0) + u * float2(8.0, -5.0));\n    offset = env * (0.17 * ripple + 5.0 * delta);\n    amount = env * 0.55;\n}\nelse if (phase >= 0.80 && phase < 0.90)\n{\n    float u = (phase - 0.80) * 10.0;\n    float env = smoothstep(0.0, 0.08, u) * (1.0 - smoothstep(0.62, 1.0, u));\n    float row = floor(uv.y * 32.0);\n    float tick = floor(u * 11.0);\n    float shift = frac((row + 7.0 * floor(cycle)) * 0.618034 + tick * 0.381966) - 0.5;\n    offset = env * (float2(shift * 1.35, 0.23 * sin(uv.x * 29.0 + tick)) + 8.0 * delta);\n    amount = env * 0.94;\n}\nfloat insideMask = 1.0 - smoothstep(0.320, 0.350, diamond);\nfloat lens = insideMask * amount;\nfloat2 aspect = float2(_ScreenParams.y / max(_ScreenParams.x, 1.0), 1.0);\nsampleUV = saturate(screenUV + clamp(offset, -1.8, 1.8) * refraction * aspect);\nopacity = max(saturate(ring) * (1.0 - saturate(activity)), lens);\nshowScene = step(0.001, lens);"
 }
 
 {
@@ -1225,9 +1126,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 264.0000305175781,
-            "y": 364.0000305175781,
-            "width": 137.99996948242188,
+            "x": 282.00006103515627,
+            "y": 403.0000305175781,
+            "width": 138.00003051757813,
             "height": 77.0
         }
     },
@@ -1688,10 +1589,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -370.0000305175781,
-            "y": 410.0000305175781,
-            "width": 185.00006103515626,
-            "height": 118.00003051757813
+            "x": -373.0000305175781,
+            "y": 364.0000305175781,
+            "width": 185.00001525878907,
+            "height": 118.0
         }
     },
     "m_Slots": [
@@ -1899,54 +1800,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "33d830b2dae74402af0027b10b7b3462",
-    "m_Id": 2,
-    "m_DisplayName": "Out",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "Out",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "e00": 0.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 0.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 0.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 0.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "3424ea11170044989552923f10c9a694",
     "m_Id": 0,
@@ -2041,49 +1894,6 @@
         "w": 0.0
     },
     "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.MultiplyNode",
-    "m_ObjectId": "5525436fefa24b409c7a8841048ffaf1",
-    "m_Group": {
-        "m_Id": ""
-    },
-    "m_Name": "Multiply",
-    "m_DrawState": {
-        "m_Expanded": true,
-        "m_Position": {
-            "serializedVersion": "2",
-            "x": 157.00003051757813,
-            "y": 246.00003051757813,
-            "width": 130.0,
-            "height": 118.0
-        }
-    },
-    "m_Slots": [
-        {
-            "m_Id": "6e969be9eb6b41ec9ee93804e2f1ba91"
-        },
-        {
-            "m_Id": "06c46c0c46214aac8df6dd754812fe13"
-        },
-        {
-            "m_Id": "33d830b2dae74402af0027b10b7b3462"
-        }
-    ],
-    "synonyms": [
-        "multiplication",
-        "times",
-        "x"
-    ],
-    "m_Precision": 0,
-    "m_PreviewExpanded": false,
-    "m_DismissedVersion": 0,
-    "m_PreviewMode": 0,
-    "m_CustomColors": {
-        "m_SerializableColors": []
-    }
 }
 
 {
@@ -2265,54 +2075,6 @@
 
 {
     "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.DynamicValueMaterialSlot",
-    "m_ObjectId": "6e969be9eb6b41ec9ee93804e2f1ba91",
-    "m_Id": 0,
-    "m_DisplayName": "A",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "A",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "e00": 0.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 0.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 0.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 0.0
-    },
-    "m_DefaultValue": {
-        "e00": 1.0,
-        "e01": 0.0,
-        "e02": 0.0,
-        "e03": 0.0,
-        "e10": 0.0,
-        "e11": 1.0,
-        "e12": 0.0,
-        "e13": 0.0,
-        "e20": 0.0,
-        "e21": 0.0,
-        "e22": 1.0,
-        "e23": 0.0,
-        "e30": 0.0,
-        "e31": 0.0,
-        "e32": 0.0,
-        "e33": 1.0
-    }
-}
-
-{
-    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.PropertyNode",
     "m_ObjectId": "71cf9b486f444dc6a4610fa223384c1f",
     "m_Group": {
@@ -2430,8 +2192,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -593.0,
-            "y": 292.0000305175781,
+            "x": -605.0000610351563,
+            "y": 299.0000305175781,
             "width": 185.0,
             "height": 142.0
         }
@@ -2516,7 +2278,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 0.6000000238418579,
+    "m_Value": 0.7200000286102295,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -2664,7 +2426,7 @@
     "m_Hidden": false,
     "m_ShaderOutputName": "_a",
     "m_StageCapability": 3,
-    "m_Value": 0.30000001192092898,
+    "m_Value": 0.3499999940395355,
     "m_DefaultValue": 0.0,
     "m_Labels": [],
     "m_LiteralMode": false
@@ -3311,9 +3073,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 299.0000305175781,
-            "y": 785.0000610351563,
-            "width": 102.99996948242188,
+            "x": 248.0,
+            "y": 850.0,
+            "width": 103.0,
             "height": 34.0
         }
     },
@@ -3441,10 +3203,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 620.0000610351563,
-            "y": 592.0,
+            "x": 523.0,
+            "y": 656.0,
             "width": 126.0,
-            "height": 118.00006103515625
+            "height": 118.0
         }
     },
     "m_Slots": [
@@ -3633,11 +3395,11 @@
     "m_CustomColors": {
         "m_SerializableColors": []
     },
-    "m_SourceType": 1,
+    "m_SourceType": 0,
     "m_FunctionName": "GlitchUV",
-    "m_FunctionSource": "",
+    "m_FunctionSource": "1fb9ea572a8e41a3b61069b9b3741046",
     "m_FunctionSourceUsePragmas": true,
-    "m_FunctionBody": "const float strength = 0.12;\nconst float gain = 1.5;\nfloat phase = frac(cycle);\nfloat beat = floor(cycle);\nresult = uv;\nactivity = 0.0;\n// 0-45%: normal float. 65-75%: full stop.\nif ((phase >= 0.45 && phase < 0.65) || (phase >= 0.8 && phase < 0.90))\n{\n    bool subtle = phase < 0.65;\n    float u = subtle ? (phase - 0.45) / 0.20 : (phase - 0.75) / 0.15;\n    float tick = floor(u * (subtle ? 9.0 : 14.0));\n    float3 h = frac(float3(beat + 1.0, tick + 1.0, subtle ? 1.0 : 2.0) * float3(0.1031, 0.11369, 0.13787));\n    h += dot(h, h.yzx + 19.19);\n    float3 r = frac((h.xxy + h.yzz) * h.zyx);\n    float dir = r.z < 0.5 ? -1.0 : 1.0;\n    float band = 1.0 - step(0.018 + 0.039 * r.y, abs(uv.y - (0.27 + 0.46 * r.x)));\n    if (subtle)\n    {\n        // Only erode the inside and outside edges of the existing diamond ring.\n        float dist = dot(abs(uv - 0.5), rcp(max(abs(float2(hSize, wSize)), 0.0001)));\n        float rim = smoothstep(0.031, 0.065, abs(dist - 0.375));\n        float tremor = gain * (0.06 + 0.12 * r.y) * smoothstep(0.0, 0.35, u) * (1.0 - smoothstep(0.84, 1.0, u));\n        result.x += strength * tremor * dir * band;\n        activity = tremor * rim * 3;\n    }\n    else\n    {\n        float power = gain * (0.56 + 0.44 * frac((beat + 1.0) * 0.75488)) * (0.50 + 0.50 * r.y);\n        float slice = 1.0 - step(0.012 + 0.034 * r.x, abs(uv.x - (0.16 + 0.68 * r.z)));\n        float echo = 1.0 - step(0.018, abs(uv.y - (0.73 - 0.46 * r.x)));\n        float2 tear = float2((band - 0.55 * echo) * dir, slice * sign(r.x - 0.5) * 0.74);\n        tear.x *= step(0.18, r.z);\n        tear.y *= step(r.z, 0.75);\n        // Ease out the last few tears before returning to the undistorted shape.\n        float release = smoothstep(0.72, 1.0, u);\n        result += strength * power * tear * (1.0 - release);\n        float cut = 3.0 + floor(frac(beat * 0.618034 + 0.31) * 7.0);\n        activity = tick == cut ? 7.5 : lerp(power * 0.78, gain * 0.10, release) * 0.75f;\n    }\n}\nelse if (phase >= 0.90)\n{\n    // Only the remaining grain fades. No second position kick.\n    activity = gain * 0.10 * (1.0 - smoothstep(0.90, 1.0, phase));\n}"
+    "m_FunctionBody": ""
 }
 
 {
@@ -4044,10 +3806,10 @@
         "m_Expanded": false,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 307.00006103515627,
-            "y": 854.0000610351563,
-            "width": 118.99996948242188,
-            "height": 76.99993896484375
+            "x": 391.0,
+            "y": 807.0,
+            "width": 119.0,
+            "height": 77.0
         }
     },
     "m_Slots": [
@@ -4215,53 +3977,5 @@
     },
     "m_Labels": [],
     "m_Space": 0
-}
-
-
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
-    "m_ObjectId": "cd782d83eafb412c951517c1b6659c8e",
-    "m_Id": 10,
-    "m_DisplayName": "ink",
-    "m_SlotType": 0,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "ink",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_Labels": []
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
-    "m_ObjectId": "a30245acbcce4d75b5dfda48f71eb85c",
-    "m_Id": 11,
-    "m_DisplayName": "edgeInk",
-    "m_SlotType": 1,
-    "m_Hidden": false,
-    "m_ShaderOutputName": "edgeInk",
-    "m_StageCapability": 3,
-    "m_Value": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0
-    },
-    "m_Labels": []
 }
 

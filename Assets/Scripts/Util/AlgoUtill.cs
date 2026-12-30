@@ -50,6 +50,7 @@ public static class MathUtil
     }
 }
 #region TOner
+// 애는 기니까 분리해둠
 public enum Ease
 {
     Linear,
@@ -561,7 +562,13 @@ public class PoolSystem<T> where T : MonoBehaviour
 {
     LinkedSet<T> unused = new(), onused = new();
     Func<IEnumerable<T>, T> collect;
-    public PoolSystem(int n, Func<T> inst,Action<T, int, Action<T>> init,Func<IEnumerable<T>, T> collect = null)
+    /// <param name="n"> Pool Count </param>
+    /// <param name="inst"> Instantiate Func </param>
+    /// <param name="init"> Init Func(ind,obj,release) </param>
+    /// <param name="collect"> Collect Func </param>
+    public PoolSystem(int n, Func<T> inst,
+        Action<int,T, Action<T>> init,
+        Func<IEnumerable<T>, T> collect = null)
     {
         this.collect = collect;
         Action<T> release = Return;
@@ -569,23 +576,30 @@ public class PoolSystem<T> where T : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             T obj = inst();
-            init?.Invoke(obj, i, release);
+            init?.Invoke(i,obj,release);
             obj.gameObject.SetActive(false);
             unused.Add(obj);
         }
     }
-    public T Get()
+    public bool Get(out T e)
     {
-        if (!unused.PopFirst(out var e)) return Collect();
-        return e;
+        if (!unused.PopFirst(out e)) e = Collect();
+        if(e != null) onused.Add(e);
+        return e != null;
     }
     public void Return(T obj)
     {
         if (!onused.Remove(obj)) return;
-
         obj.gameObject.SetActive(false);
         unused.Add(obj);
     }
+
+    public void Clear()
+    {
+        foreach(var j in unused) if(j != null) UnityEngine.Object.Destroy(j);
+        foreach(var j in onused) if (j != null) UnityEngine.Object.Destroy(j);
+    }
+
 
     public T Collect()
     {
@@ -593,15 +607,6 @@ public class PoolSystem<T> where T : MonoBehaviour
         if (!obj || !onused.Remove(obj)) return null;
         obj.gameObject.SetActive(false); onused.Add(obj);
         return obj;
-    }
-
-    public void ReturnAll()
-    {
-        while (onused.PopFirst(out var e))
-        {
-            e.gameObject.SetActive(false);
-            unused.Add(e);
-        }
     }
 }
 #endregion

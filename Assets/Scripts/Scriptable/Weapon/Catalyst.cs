@@ -56,7 +56,7 @@ public class Catalyst : WeaponScript
     {
         var magic = CurrentMagic;
         bool followUp = state.cCurve == CurveState.rattack;
-        int next = 0;
+        int next = magic ? magic.StartInd : 0;
         if (followUp)
         {
             if (!magic || !magic.Info.ac) return null;

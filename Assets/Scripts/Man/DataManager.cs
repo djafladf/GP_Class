@@ -25,6 +25,7 @@ public class DataManager : MonoBehaviour
     Dictionary<CurveState, AnimCurve> cvDict = new();
 
     // Item Table(All)
+    [SerializeField] public Sprite EmptySprite;
     [HideInInspector] public List<Item> Table = new();
     // Inventory(Consume및 Item은 임시)
     [HideInInspector] public List<WeaponScript> RWeapon = new();
@@ -34,7 +35,7 @@ public class DataManager : MonoBehaviour
     public Sprite GetRS(int i) => RWeapon[i].spr;
     public Sprite GetLS(int i) => LWeapon[i].spr;
     public Sprite GetCS(int i) => Consume[i].spr;
-    public Sprite GetMS(int i) => Magic[i].spr;
+    public Sprite GetMS(int i) => Magic[i] == null ? EmptySprite : Magic[i].spr;
 
     [Header("Setting")]
     public string[] AttackTags;
@@ -71,7 +72,7 @@ public class DataManager : MonoBehaviour
         {
             if (j < 0 || j >= magic.Count) continue;
             Magic.Add(MakeMagic(j));
-        }
+        } Magic.Add(null);
         GameManager.PStat.Money = 100000;
     }
 
@@ -87,7 +88,7 @@ public class DataManager : MonoBehaviour
         pl = GameManager.instance.PlayerScript;
         if (RWeapon.Count == 0) return;
         for (int i = 0; i < RWeapon.Count; i++) pl.AddWeapon(i, true);
-        for (int i = 0; i < Magic.Count; i++) pl.AddMagic(i);
+        for (int i = 0; i < Magic.Count; i++) { if(Magic[i] != null) pl.AddMagic(i); }
         TestField2();
     }
 

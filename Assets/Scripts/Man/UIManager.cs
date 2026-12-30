@@ -57,7 +57,7 @@ public class UIManager : MonoBehaviour
     {
         swpLi = id;
         WLiner.transform.position = swp.transform.position = MiniInven[swpLi].transform.position;
-        if (id == 0) swp.Init(data.GetMS, data.Magic.Count, pla.GetState().mi, null, ApplyMini); // Magic 자체가 미완
+        if (id == 0) swp.Init(data.GetMS, data.Magic.Count, pla.GetState().mi, pla.cmSub, ApplyMini); // Magic 자체가 미완
         if (id == 1) swp.Init(data.GetLS, data.LWeapon.Count, pla.GetState().wli, pla.JustChangeLWeapon, ApplyMini);
         if (id == 2) swp.Init(data.GetCS, data.Consume.Count, pla.GetState().ci, null, ApplyMini);
         if (id == 3) swp.Init(data.GetRS, data.RWeapon.Count, pla.GetState().wri, pla.JustChangeRWeapon, ApplyMini);
@@ -79,6 +79,8 @@ public class UIManager : MonoBehaviour
     {
         for (int i = 0; i < 4; i++) MiniInven[i].SetActive(true);
         MiniSpr[swpLi].sprite = sp;
+        pla.GetState().OnSwap = false;
+        if (swpLi == 0) pla.ChangeMagic();
         if (swpLi == 3) pla.RealChangeRWeapon();
     }
     #endregion

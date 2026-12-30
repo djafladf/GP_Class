@@ -5,6 +5,7 @@ public class Item : ScriptableObject
     public string Name;
     public int MaxCount;
     public int DBId;
+    [Range(0, 4)] public int hat;
 
     // 표기용
     public string Describe;

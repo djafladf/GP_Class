@@ -37,9 +37,10 @@ public class Missile : MonoBehaviour
         float s = Mathf.Min(mSpeed, lv.magnitude + acc * dt);
         rig.linearVelocity = lv.normalized * s;
     }
-
-    public virtual void Set(Action<Missile> f, bool IsP)
+    int initi;
+    public virtual void Set(int i,Action<Missile> f, bool IsP)
     {
+        initi = i;
         ReturnFunc = f; tag = IsP ? GameManager.instance.Data.AttackTags[0] : GameManager.instance.Data.AttackTags[1];
         AttackT = IsP ? 0 : 1;
         rig = GetComponent<Rigidbody>(); col = GetComponent<Collider>();

@@ -15,6 +15,7 @@ MonoBehaviour:
   Name: "\uC2A4\uD53C\uB9BF \uBC84\uC2A4\uD2B8"
   MaxCount: 1
   DBId: 3
+  hat: 3
   Describe: "\u3147\u3145\u3147"
   Obj: {fileID: 1149913756712185366, guid: 4d43e1904682c2a4ca22374b718add10, type: 3}
   Im: {fileID: 21300000, guid: 35af099d9007b6a46958661779f18182, type: 3}
