@@ -14,11 +14,11 @@ public class DataManager : MonoBehaviour
     [Header("Inform")]
     [SerializeField] public Theresia Theresia;
     public Color[] RarityColor;
-    public ItemInfo<Weapon> NormalHand;
-    public List<ItemInfo<Weapon>> Weapon;
-    public List<ItemInfo<Armor>> Armor;
-    public List<ItemInfo<Item>> item;
-    public List<ItemInfo<Magic>> magic;
+    public Weapon NormalHand;
+    public List<Weapon> Weapon;
+    public List<Armor> armor;
+    public List<Item> item;
+    public List<Magic> magic;
     [SerializeField] List<AnimCurve> curves;
     [SerializeField] public List<Locomotion> LType, LTypeTH;
     public AnimCurve GetCurve(CurveState name) => cvDict[name];
@@ -30,12 +30,19 @@ public class DataManager : MonoBehaviour
     // Inventory(Consume및 Item은 임시)
     [HideInInspector] public List<WeaponScript> RWeapon = new();
     [HideInInspector] public List<WeaponScript> LWeapon = new();
+    [HideInInspector] public List<ObjScript<Item>> Armor = new();
+    [HideInInspector] public List<ObjScript<Item>> Relic = new();
     [HideInInspector] public List<ObjScript<Item>> Consume = new();
     [HideInInspector] public List<MagicScript> Magic = new();
+
+    public IReadOnlyList<ObjScript>[] Equip;
+
     public Sprite GetRS(int i) => RWeapon[i].spr;
     public Sprite GetLS(int i) => LWeapon[i].spr;
     public Sprite GetCS(int i) => Consume[i].spr;
     public Sprite GetMS(int i) => Magic[i] == null ? EmptySprite : Magic[i].spr;
+    public Sprite GetES(int i) => Relic[i].spr;
+    public Sprite GetAS(int i) => Armor[i].spr;
 
     [Header("Setting")]
     public string[] AttackTags;
@@ -54,10 +61,9 @@ public class DataManager : MonoBehaviour
         var t = Enum.GetValues(typeof(CurveState)).Cast<CurveState>().ToList();
         foreach (var j in t) if (!cvDict.ContainsKey(j)) { var s = new AnimCurve { name = j }; s.ResetCombo(); cvDict.Add(j, s); curves.Add(s); }
 
-        int id = 1;
-        NormalHand.Asset.DBId = 0; Table.Add(NormalHand.Asset);
-        foreach (var j in Weapon) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in Armor) { j.Asset.DBId = id++; Table.Add(j.Asset); } 
-        foreach (var j in item) { j.Asset.DBId = id++; Table.Add(j.Asset); } foreach (var j in magic) { j.Asset.DBId = id++; Table.Add(j.Asset); }
+        Table.Add(NormalHand); Table.AddRange(Weapon); Table.AddRange(armor); Table.AddRange(item); Table.AddRange(magic);
+        for (int i = 0; i < Table.Count; i++) Table[i].DBId = i;
+        Equip = new IReadOnlyList<ObjScript>[] { RWeapon, LWeapon, Armor, Relic, Consume };
 
         TestField();
     }
@@ -94,13 +100,13 @@ public class DataManager : MonoBehaviour
 
     public S Make<T,S>(int code) where T : Item where S : ObjScript<T>
     {
-        var item = ((T)Table[code]); var newInfo = new ItemInfo<T>(); newInfo.Asset = item;
-        newInfo.obj = Instantiate(item.Obj);
-        if (!newInfo.obj.TryGetComponent(out S instance)) instance = newInfo.obj.AddComponent<S>();
-        instance.Init(newInfo);
+        var asset = (T)Table[code];
+        var obj = Instantiate(asset.Obj);
+        if (!obj.TryGetComponent(out S instance)) instance = obj.AddComponent<S>();
+        instance.Init(asset);
         return instance;
     }
 
-    public WeaponScript MakeWeapon(int code) => Make<Weapon, WeaponScript>(Weapon[code].Asset.DBId);
-    public MagicScript MakeMagic(int code) => Make<Magic, MagicScript>(magic[code].Asset.DBId);
+    public WeaponScript MakeWeapon(int code) => Make<Weapon, WeaponScript>(Weapon[code].DBId);
+    public MagicScript MakeMagic(int code) => Make<Magic, MagicScript>(magic[code].DBId);
 }

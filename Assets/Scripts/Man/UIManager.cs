@@ -277,8 +277,8 @@ public class UIManager : MonoBehaviour
         float a, b;
         for (int i = 0; i < _to; i++)
         {
-            a = cLst[i].Info.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].Item.lv));
-            b = cLst[i].Info.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].Item.lv));
+            a = cLst[i].Info.Stat((AfStat.RealStat[9], AfStat.RealStat[10], cLst[i].Level));
+            b = cLst[i].Info.Stat((GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10], cLst[i].Level));
             AfterTexts[indt].text = $"{Mathf.FloorToInt(a)}";
             if (apply)
             {

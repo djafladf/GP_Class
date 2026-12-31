@@ -14,7 +14,7 @@ public class Magic1 : MagicScript
     Player pl;
 
     public override int StartInd => BackPlate[1].activeSelf ? 1 : 0;
-    public override void Init(ItemInfo<Magic> item)
+    public override void Init(Magic item)
     {
         base.Init(item);
         bPool = new PoolSystem<MagicBall>(8, 

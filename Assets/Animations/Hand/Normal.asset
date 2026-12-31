@@ -20,8 +20,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 6c6d590cdae356b4b94d0844cac797f8, type: 2}
     DType:
-      PType: 02000000
-      PRatio:
+      AType: 02000000
+      ARatio:
       - 1
       EType: 
       ERatio: []
@@ -33,8 +33,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 6c6d590cdae356b4b94d0844cac797f8, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      AType: 
+      ARatio: []
       EType: 
       ERatio: []
   - StUsement: 11
@@ -44,8 +44,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 87374b468fc1c5f419840437886bb3ec, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      AType: 
+      ARatio: []
       EType: 
       ERatio: []
   Charging: []
@@ -58,8 +58,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 03dae5bc919fb3d4883e90994ce9d754, type: 2}
     DType:
-      PType: 02000000
-      PRatio:
+      AType: 02000000
+      ARatio:
       - 0.9
       EType: 
       ERatio: []
@@ -71,8 +71,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 8720ed8664dddb24cbd983c41a5d3d25, type: 2}
     DType:
-      PType: 02000000
-      PRatio:
+      AType: 02000000
+      ARatio:
       - 0.9
       EType: 
       ERatio: []
@@ -84,8 +84,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 80803e8588dd17b4683586a6c7cfaec6, type: 2}
     DType:
-      PType: 02000000
-      PRatio:
+      AType: 02000000
+      ARatio:
       - 0.8
       EType: 
       ERatio: []
@@ -97,8 +97,8 @@ MonoBehaviour:
     - 0.95
     Clip: {fileID: 7400000, guid: 80803e8588dd17b4683586a6c7cfaec6, type: 2}
     DType:
-      PType: 
-      PRatio: []
+      AType: 
+      ARatio: []
       EType: 
       ERatio: []
   Defense:

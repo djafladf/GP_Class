@@ -9,7 +9,7 @@ public class Magic :  Item
     public AttackClips ac;
     public bool IsLast = false;
 
-    public Physic[] PType;
+    public AttackType[] PType;
     public float[] PDamage;
     public float[] PConst;
 

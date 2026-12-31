@@ -11,15 +11,16 @@ public class Event : UnityEvent<BaseEventData> { }
 [System.Serializable]
 public class PlayerState
 {
+    public int version = 0;
     public int wri = 0, wli = 0;
     public int mi = 0, ci = 0;
     public float HP, ST, FP;
     public bool OnCrounch, OnAir, OnDodge, TwoHanded, Running, OnCasting,OnSwap;
     public CurveState cCurve, nCurve;
-
     public bool OnCurve => cCurve != CurveState.none && !AllowCurve.Contains(cCurve);
-
     public HashSet<CurveState> AllowCurve = new HashSet<CurveState>(new CurveState[]{ CurveState.cast, CurveState.charge});
+
+    public void UpdateVersion() => version++;
 
     public void Reset()
     {
@@ -230,12 +231,21 @@ public enum CurveState
     castFail = 12
 }
 
-public enum Physic
+public enum AttackType
 {
     normal,
     slash,
     strike,
-    pierce
+    pierce,
+    magic
+}
+public enum AttackTypeKR
+{
+    표준,
+    참격,
+    타격,
+    관통,
+    마력
 }
 public enum Elemental
 {
@@ -253,28 +263,11 @@ public enum Elemental
 [System.Serializable]
 public class DamageType
 {
-    public Physic[] PType;
-    public float[] PRatio;
+    public AttackType[] AType;
+    public float[] ARatio;
     public Elemental[] EType;
     public float[] ERatio;
 }
-
-[System.Serializable]
-public class ItemInfo
-{
-    // 이거는 Inspec용. 실제 표기랑 상관없음.
-    public string Name;
-    [HideInInspector] public GameObject obj; // obj를 GameId로 쓸 거임
-    [HideInInspector] public int lv;
-    [HideInInspector] public Vector2Int InventAt;
-}
-[System.Serializable]
-public class ItemInfo<T> : ItemInfo where T : Item
-{
-    public T Asset;
-    public ItemInfo<T> Clone()  => (ItemInfo<T>)MemberwiseClone();
-}
-
 
 public class Surface
 {

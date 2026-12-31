@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   Name: "\uBB38\uBA85\uC758 \uC874\uC18D(\uC2A4\uD0DC\uD504)"
   MaxCount: 1
+  DBId: 2
+  hat: 0
+  Weight: 0
   Describe: "\uBAB0\uB77C\uC789"
   Obj: {fileID: 1286005671938393506, guid: 49c94c4e224448a49b3b57612d8fa665, type: 3}
   Im: {fileID: 21300000, guid: 813d1c85f3345d24e98634169fd697bc, type: 3}
@@ -25,10 +28,10 @@ MonoBehaviour:
   CanFrom: 040000000a000000
   InitRot: {x: 0, y: -260, z: 160}
   ac: {fileID: 11400000, guid: 31d8447c0b923b44b852a3bc6a2b22e8, type: 2}
-  PType: 00000000
-  PDamage:
+  PType: 04000000
+  ADamage:
   - 110
-  PConst:
+  AConst:
   - 0.35
   EType: 
   EDamage: []

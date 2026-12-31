@@ -6,57 +6,85 @@ public class Weapon : Item, ISerializationCallbackReceiver
 {
     public Locomotion[] loco;
     public bool AllowTH = true,AllowCH = false;
-    
     public List<CurveState> CanFrom;
     public Vector3 InitRot;
-
     /// Clip Info
-    // 점프는 현재 버그로 인해 잠시 보류
     public AttackClips ac;
 
-    // 일단 이 Field는 표기용
-    // 애초에 공격 시스템이 없으니 일단은 보류
-    // Damage Type (Physic)
-    Dictionary<Physic, (float, float)> PReal;
-    public Physic[] PType;
-    public float[] PDamage; // 기본 Damage
-    public float[] PConst;  // 근력 보정치
+    // 실제 Damage용
+    Dictionary<AttackType, (float, float)> PReal;
+    public AttackType[] PType;
+    public float[] ADamage; // 기본 Damage
+    public float[] AConst;  // 근력, 적응(마력만) 기본 보정치
 
-    // Elemental Type
+    // 부가 효과들
     Dictionary<Elemental, (float, float)> EReal;
     public Elemental[] EType;
     public float[] EDamage; // 기본 Damage
     public float[] EConst;  // 적응 보정치
 
     public float[] RequireStat; // 근, 적
-    public float[] Reduce; // One , Two
+    public float[] Reduce; // One , Two (One은 방패에서만 씀)
 
     public float Stagger;
     public float[] LConst; // Level에 따른 (근,적) 보정치 상승량
     //
     public int returnCount(bool IsTwo) { return IsTwo ? ac.Two.Count : ac.One.Count; }
+    
 
-    public float Stat((float, float, float) stat)
+    public (
+        (float cor, int damage, int bonus) physical,
+        (float cor, int damage, int bonus) magic
+    ) WStat(int lev)
+        => WStat(lev, GameManager.PStat.RealStat[9], GameManager.PStat.RealStat[10]);
+
+    private (
+        (float cor, int damage, int bonus) physical,
+        (float cor, int damage, int bonus) magic
+    ) WStat(float lev, float strength, float adaptability)
     {
-        float lv = (LConst[0] * stat.Item3); // 렙에 따른 증폭값
-        float PRein = (1+lv) * (1 + stat.Item1 * (PConst[0] + lv * 0.4f) * 0.02f);
-        float PD = PDamage[0] * PRein;
-        if (EType.Length > 0)
+        float lv = LConst[0] * lev, lv2 = LConst[1] * lev;
+        float stat = strength * 0.02f, stat2 = adaptability * 0.02f;
+        float cor = 0, damage = 0, bonus = 0;
+        float cor2 = 0, damage2 = 0, bonus2 = 0;
+        float p = 0, m = 0;
+        for (int i = 0; i < ADamage.Length; i++)
         {
-            lv = (LConst[1] * stat.Item3);
-            float ERein = (1 + lv) * (1 + stat.Item2 * (EConst[0] + lv) * 0.02f);
-            float ED = EDamage[0] * ERein;
-            PD += ED;
+            if (PType[i] == AttackType.magic)
+            {
+                float dm = ADamage[i] * (1 + lv2);
+                float st = AConst[i] + lv2 * 0.4f;
+                damage2 += dm; bonus2 += dm * stat2 * st; cor2 += st;
+                m++;
+            }
+            else
+            {
+                float dm = ADamage[i] * (1 + lv);
+                float st = AConst[i] + lv * 0.4f;
+                damage += dm; bonus += dm * stat * st; cor += st;
+                p++;
+            }
         }
+        p = 1f / Mathf.Max(1, p); m = 1f / Mathf.Max(1, m);
+        return ((cor * p, Mathf.FloorToInt(damage * p), Mathf.FloorToInt(bonus * p)), 
+                (cor2 * m, Mathf.FloorToInt(damage2 * m), Mathf.FloorToInt(bonus2 * m)));
+    }
 
-        return PD;
+    public float Stat((float strength, float adaptability, float level) stat)
+    {
+        var (phy, mag) = WStat(stat.level, stat.strength, stat.adaptability);
+        float physical = phy.damage + phy.bonus;
+        float magic = mag.damage + mag.bonus;
+        if (physical == 0f) return magic;
+        if (magic == 0f) return physical;
+        return (physical + magic) * 0.5f;
     }
 
     public void OnBeforeSerialize() { }
     public void OnAfterDeserialize()
     {
         PReal = new(); EReal = new();
-        for (int i = 0; i < PDamage.Length; i++) PReal[PType[i]] = (PDamage[i], PConst[i]);
+        for (int i = 0; i < ADamage.Length; i++) PReal[PType[i]] = (ADamage[i], AConst[i]);
         for (int i = 0; i < EDamage.Length; i++) EReal[EType[i]] = (EDamage[i], EConst[i]);
     }
 }

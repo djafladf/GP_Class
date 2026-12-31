@@ -41,6 +41,21 @@ public class WeaponScript : ObjScript<Weapon>
     }
 
     public virtual AttackClip ChargeClip() => Info.ac.Charging.Count > 1 ? Info.ac.Charging[1] : null;
+
+    ((float cor, float damage, float bonus) physical, (float cor, float damage, float bonus) magic) sData;
+    public virtual  ((float cor, float damage, float bonus) physical, (float cor, float damage, float bonus) magic)
+        GetData()
+    {
+        var cv = GameManager.instance.PlayerScript.GetState().version;
+        if (cv != LastVersion) RefreshData();
+        cv = LastVersion;
+        return sData;
+    }
+    public override void RefreshData()
+    {
+        sData = Info.WStat(Level);
+    }
+
     public virtual void AttackPrep() { }
     public virtual void AttackEnd() { }
     public virtual void DefenseMethod() { }

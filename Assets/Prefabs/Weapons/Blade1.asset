@@ -26,10 +26,10 @@ MonoBehaviour:
   InitRot: {x: 20, y: -160, z: 90}
   ac: {fileID: 11400000, guid: d36706065f7abac4fa70823a2ab2f1b3, type: 2}
   PType: 0100000003000000
-  PDamage:
+  ADamage:
   - 110
   - 110
-  PConst:
+  AConst:
   - 0.35
   - 0.35
   EType: 

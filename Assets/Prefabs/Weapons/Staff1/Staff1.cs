@@ -27,7 +27,7 @@ public class Staff1 : Catalyst
     [SerializeField] GameObject Mis;
 
     PoolSystem<Missile> mPool;
-    public override void Init(ItemInfo<Weapon> item)
+    public override void Init(Weapon item)
     {
         base.Init(item);
         energy = 0; rMe = MaxEnergy > 0f ? 1f / MaxEnergy : 0f;
